@@ -14,3 +14,8 @@ queue-file: queues.yml
 allowed-servers:
   dev-1: dev-1
   dev-2: dev-2
+
+motd:
+  line-1: "&a&lLogix"
+  line-2: "&7Factions  &8|  &f%online% online"
+  restarting: "&cA factions server is restarting"

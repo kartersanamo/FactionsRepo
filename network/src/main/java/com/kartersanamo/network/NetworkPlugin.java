@@ -2,6 +2,7 @@ package com.kartersanamo.network;
 
 import com.kartersanamo.network.commands.HubCommand;
 import com.kartersanamo.network.commands.RebootCommand;
+import com.kartersanamo.network.listeners.MOTDListener;
 import com.kartersanamo.network.listeners.RebootListener;
 import com.kartersanamo.network.managers.RebootManager;
 import com.kartersanamo.network.managers.ServerManager;
@@ -52,6 +53,7 @@ public class NetworkPlugin extends Plugin {
         getProxy().getPluginManager().registerCommand(this, new RebootCommand(this, rebootManager));
         getProxy().getPluginManager().registerCommand(this, new HubCommand(serverManager));
         getProxy().getPluginManager().registerListener(this, new RebootListener(this, rebootManager, serverManager));
+        getProxy().getPluginManager().registerListener(this, new MOTDListener(this, rebootManager));
         rebootManager.recoverQueues();
         rebootManager.startSchedulePolling();
         getLogger().info("Network reboot command registered.");
