@@ -5,12 +5,16 @@ import com.kartersanamo.core.commands.FeedCommand;
 import com.kartersanamo.core.commands.FlyCommand;
 import com.kartersanamo.core.commands.HealCommand;
 import com.kartersanamo.core.commands.TeleportPositionCommand;
+import com.kartersanamo.core.commands.gamemode.GamemodeCommand;
 import com.kartersanamo.core.item.CustomItems;
 import com.kartersanamo.core.menu.MenuManager;
 import com.kartersanamo.core.util.BungeeUtil;
 import lombok.Getter;
+import org.bukkit.GameMode;
 import org.bukkit.World;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.Arrays;
 
 @Getter
 public class CorePlugin extends JavaPlugin {
@@ -31,9 +35,15 @@ public class CorePlugin extends JavaPlugin {
         commandManager.registerCommand(new HealCommand());
         commandManager.registerCommand(new FlyCommand());
         commandManager.registerCommand(new TeleportPositionCommand());
+        commandManager.registerCommand(new GamemodeCommand());
         commandManager.getCommandCompletions().registerCompletion("worlds", _ ->
                 getServer().getWorlds().stream()
                         .map(World::getName)
+                        .toList()
+        );
+        commandManager.getCommandCompletions().registerCompletion("gamemodes", _ ->
+                Arrays.stream(GameMode.values())
+                        .map(mode -> mode.name().toLowerCase())
                         .toList()
         );
 
