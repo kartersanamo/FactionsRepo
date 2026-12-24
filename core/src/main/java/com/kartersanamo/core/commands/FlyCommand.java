@@ -18,11 +18,11 @@ public class FlyCommand extends BaseCommand {
         if (inFlight) {
             player.setAllowFlight(false);
             player.setFlying(false);
-            player.sendMessage(MessageUtil.prefix("You have successfully enabled flight."));
+            player.sendMessage(MessageUtil.prefix("You have successfully disabled flight."));
         } else {
             player.setAllowFlight(true);
             player.setFlying(true);
-            player.sendMessage(MessageUtil.prefix("You have successfully disabled flight."));
+            player.sendMessage(MessageUtil.prefix("You have successfully enabled flight."));
         }
     }
 }
