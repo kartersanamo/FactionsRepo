@@ -1,12 +1,7 @@
 package com.kartersanamo.home.commands;
 
 import co.aikar.commands.BaseCommand;
-import co.aikar.commands.annotation.CommandAlias;
-import co.aikar.commands.annotation.CommandCompletion;
-import co.aikar.commands.annotation.CommandPermission;
-import co.aikar.commands.annotation.Default;
-import co.aikar.commands.annotation.Optional;
-import co.aikar.commands.annotation.Syntax;
+import co.aikar.commands.annotation.*;
 import com.kartersanamo.home.HomePlugin;
 import com.kartersanamo.home.managers.HomeManager;
 import com.kartersanamo.home.menus.AdminMenu;
@@ -14,7 +9,7 @@ import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
-@CommandAlias("adminhomes|ahomes")
+@CommandAlias("adminhomes")
 @CommandPermission("home.admin")
 public class AdminHomesCommand extends BaseCommand {
 

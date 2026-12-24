@@ -9,7 +9,7 @@ import com.kartersanamo.home.HomePlugin;
 import com.kartersanamo.home.managers.HomeManager;
 import org.bukkit.entity.Player;
 
-@CommandAlias("deletehome|delhome|dh")
+@CommandAlias("deletehome|delhome")
 public class DeleteHomeCommand extends BaseCommand {
 
     private final HomeManager homeManager;

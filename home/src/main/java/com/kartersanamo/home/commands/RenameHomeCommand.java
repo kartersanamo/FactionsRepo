@@ -10,7 +10,7 @@ import com.kartersanamo.home.managers.HomeManager;
 import com.kartersanamo.home.models.Home;
 import org.bukkit.entity.Player;
 
-@CommandAlias("renamehome|changename")
+@CommandAlias("renamehome")
 public class RenameHomeCommand extends BaseCommand {
 
     private final HomeManager homeManager;

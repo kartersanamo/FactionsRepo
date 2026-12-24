@@ -1,5 +1,7 @@
 package com.kartersanamo.core;
 
+import co.aikar.commands.BukkitCommandManager;
+import com.kartersanamo.core.commands.FeedCommand;
 import com.kartersanamo.core.item.CustomItems;
 import com.kartersanamo.core.menu.MenuManager;
 import com.kartersanamo.core.util.BungeeUtil;
@@ -19,6 +21,8 @@ public class CorePlugin extends JavaPlugin {
         this.menuManager = MenuManager.getInstance(this);
         CustomItems.install(this);
         BungeeUtil.register(this);
+        BukkitCommandManager commandManager = new BukkitCommandManager(this);
+        commandManager.registerCommand(new FeedCommand());
         getLogger().info("CorePlugin has been enabled!");
     }
 

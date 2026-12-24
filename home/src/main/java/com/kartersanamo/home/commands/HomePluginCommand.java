@@ -1,17 +1,12 @@
 package com.kartersanamo.home.commands;
 
 import co.aikar.commands.BaseCommand;
-import co.aikar.commands.annotation.CommandAlias;
-import co.aikar.commands.annotation.CommandPermission;
-import co.aikar.commands.annotation.Default;
-import co.aikar.commands.annotation.Optional;
-import co.aikar.commands.annotation.Subcommand;
-import co.aikar.commands.annotation.Syntax;
+import co.aikar.commands.annotation.*;
 import com.kartersanamo.home.HomePlugin;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-@CommandAlias("homeplugin|h0m3")
+@CommandAlias("homeplugin")
 public class HomePluginCommand extends BaseCommand {
 
     private final HomePlugin plugin;
