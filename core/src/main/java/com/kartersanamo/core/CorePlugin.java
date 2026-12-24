@@ -11,7 +11,6 @@ import com.kartersanamo.core.menu.MenuManager;
 import com.kartersanamo.core.util.BungeeUtil;
 import lombok.Getter;
 import org.bukkit.GameMode;
-import org.bukkit.World;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
@@ -51,11 +50,6 @@ public class CorePlugin extends JavaPlugin {
         commandManager.registerCommand(new GamemodeCreativeCommand());
         commandManager.registerCommand(new GamemodeSpectatorCommand());
         commandManager.registerCommand(new GamemodeSurvivalCommand());
-        commandManager.getCommandCompletions().registerCompletion("worlds", _ ->
-                getServer().getWorlds().stream()
-                        .map(World::getName)
-                        .toList()
-        );
         commandManager.getCommandCompletions().registerCompletion("gamemodes", _ ->
                 Arrays.stream(GameMode.values())
                         .map(mode -> mode.name().toLowerCase())
