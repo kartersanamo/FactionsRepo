@@ -8,7 +8,10 @@ import org.bukkit.potion.PotionEffectType;
 
 public class SpeedsterSet extends ArmorSet {
     public SpeedsterSet() {
-        super("speedster", "&b&lSpeedster", Material.FEATHER);
+        super("speedster",
+                "&b&lSpeedster",
+                Material.FEATHER
+        );
     }
 
     @Override
