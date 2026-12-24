@@ -12,7 +12,7 @@ public class GamemodeCommand extends BaseCommand {
 
     @Default
     @Syntax("<gameMode>")
-    @CommandCompletion("@gamemode")
+    @CommandCompletion("@gamemodes")
     public void onGamemode(Player player, GameMode gameMode) {
         player.setGameMode(gameMode);
         player.sendMessage(MessageUtil.prefix("Your gamemode has been updated to %s.", gameMode));
