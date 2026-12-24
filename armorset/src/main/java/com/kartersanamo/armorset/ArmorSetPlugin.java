@@ -6,6 +6,8 @@ import com.kartersanamo.armorset.sets.SpeedsterSet;
 import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.stream.Collectors;
+
 public class ArmorSetPlugin extends JavaPlugin {
 
     @Getter
@@ -23,12 +25,22 @@ public class ArmorSetPlugin extends JavaPlugin {
         armorSetManager.register(new SpeedsterSet());
         armorSetManager.register(new MinerSet());
 
+        getServer().getPluginManager().registerEvents(new ArmorSetListener(armorSetManager), this);
+        armorSetManager.refreshAll();
+
         BukkitCommandManager commandManager = new BukkitCommandManager(this);
         commandManager.registerCommand(new ArmorSetCommand());
+        commandManager.getCommandCompletions().registerCompletion("armorsets", _ ->
+                armorSetManager.getAll().stream()
+                        .map(set -> set.id)
+                        .collect(Collectors.toList())
+        );
     }
 
     @Override
     public void onDisable() {
-        // plugin cleanup stuff here
+        if (armorSetManager != null) {
+            armorSetManager.unequipAll();
+        }
     }
 }

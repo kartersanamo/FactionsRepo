@@ -13,7 +13,7 @@ public class ArmorSetsMenu extends Menu {
         super(
                 "armorSets",
                 "All Available Armor Sets",
-                Math.max(1, (armorSetManager.getArmorSetCount() + 8) / 9) * 9
+                Math.max(1, (armorSetManager.getAll().size() + 8) / 9) * 9
         );
         this.armorSetManager = armorSetManager;
         build();
@@ -21,7 +21,7 @@ public class ArmorSetsMenu extends Menu {
 
     private void build() {
         int slot = 0;
-        for (ArmorSet set : armorSetManager.armorSets) {
+        for (ArmorSet set : armorSetManager.getAll()) {
             ItemStack setItem = new ItemBuilder(set.getDisplayItem())
                     .name(ColorUtil.translate(set.getDisplayName()))
                     .lore(set.getDescription())

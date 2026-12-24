@@ -3,3 +3,4 @@ version: 1.0.0
 main: com.kartersanamo.armorset.ArmorSetPlugin
 author: Karter Sanamo
 description: ArmorSet plugin intended for factions.
+depend: [ Core ]
