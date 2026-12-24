@@ -9,6 +9,6 @@ public final class MessageUtil {
     }
 
     public static String prefix(String message) {
-        return ServerBrandingUtil.getPrimaryColor() + "" + ChatColor.BOLD + "[!] " + ServerBrandingUtil.getSecondaryColor() + message;
+        return ServerBrandingUtil.getSecondaryColor() + "" + ChatColor.BOLD + "[!] " + ServerBrandingUtil.getPrimaryColor() + message;
     }
 }
