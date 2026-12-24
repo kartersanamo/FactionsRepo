@@ -9,7 +9,7 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 
-@CommandAlias("teleportposition|tppos")
+@CommandAlias("tppos")
 @CommandPermission("core.commands.teleportposition")
 public class TeleportPositionCommand extends BaseCommand {
 
