@@ -8,7 +8,13 @@ public final class MessageUtil {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
     }
 
-    public static String prefix(String message) {
-        return ServerBrandingUtil.getSecondaryColor() + "" + ChatColor.BOLD + "[!] " + ServerBrandingUtil.getPrimaryColor() + message;
+    public static String prefix(String message, Object... args) {
+        return ServerBrandingUtil.getSecondaryColor() + "" + ChatColor.BOLD + "[!] "
+                + ServerBrandingUtil.getPrimaryColor() + String.format(message, args);
+    }
+
+    public static String error(String message, Object... args) {
+        return ServerBrandingUtil.getErrorColor() + "" + ChatColor.BOLD + "[!] "
+                + ServerBrandingUtil.getErrorColor() + String.format(message, args);
     }
 }

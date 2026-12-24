@@ -10,6 +10,8 @@ public final class ServerBrandingUtil {
     @Getter
     private static final ChatColor secondaryColor = ChatColor.DARK_GREEN;
     @Getter
+    private static final ChatColor errorColor = ChatColor.RED;
+    @Getter
     private static final String serverName = "Logix";
     @Getter
     private static final String serverVersion = "1.0.0";
