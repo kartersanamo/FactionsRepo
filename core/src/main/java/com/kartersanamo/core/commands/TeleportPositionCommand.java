@@ -15,7 +15,7 @@ public class TeleportPositionCommand extends BaseCommand {
 
     @Default
     @Syntax("<x> <y> <z> <yaw> <pitch> [world]")
-    @CommandCompletion("* * * * * @worlds") // puts default completion on first six
+    @CommandCompletion("* * * * * @worlds") // puts default completion on first five
     public void onTeleportPosition(Player player, double x, double y, double z, @Optional Float yaw, @Optional Float pitch, @Default() String worldStr) {
         World world;
         if (worldStr.isEmpty()) {
