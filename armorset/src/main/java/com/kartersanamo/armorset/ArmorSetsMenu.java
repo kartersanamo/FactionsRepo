@@ -7,7 +7,7 @@ import org.bukkit.inventory.ItemStack;
 
 public class ArmorSetsMenu extends Menu {
 
-    private ArmorSetManager armorSetManager;
+    private final ArmorSetManager armorSetManager;
 
     public ArmorSetsMenu(ArmorSetManager armorSetManager) {
         super(
@@ -15,6 +15,7 @@ public class ArmorSetsMenu extends Menu {
                 "All Available Armor Sets",
                 Math.max(1, (armorSetManager.getArmorSetCount() + 8) / 9) * 9
         );
+        this.armorSetManager = armorSetManager;
         build();
     }
 
