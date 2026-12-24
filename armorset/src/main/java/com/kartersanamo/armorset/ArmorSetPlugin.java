@@ -1,5 +1,6 @@
 package com.kartersanamo.armorset;
 
+import co.aikar.commands.BukkitCommandManager;
 import com.kartersanamo.armorset.sets.MinerSet;
 import com.kartersanamo.armorset.sets.SpeedsterSet;
 import lombok.Getter;
@@ -21,6 +22,9 @@ public class ArmorSetPlugin extends JavaPlugin {
         armorSetManager = new ArmorSetManager();
         armorSetManager.register(new SpeedsterSet());
         armorSetManager.register(new MinerSet());
+
+        BukkitCommandManager commandManager = new BukkitCommandManager(this);
+        commandManager.registerCommand(new ArmorSetCommand());
     }
 
     @Override

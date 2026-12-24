@@ -1,5 +1,6 @@
 package com.kartersanamo.armorset;
 
+import co.aikar.commands.BaseCommand;
 import co.aikar.commands.annotation.CommandAlias;
 import co.aikar.commands.annotation.CommandPermission;
 import co.aikar.commands.annotation.Default;
@@ -8,7 +9,7 @@ import org.bukkit.entity.Player;
 
 @CommandAlias("armorset|armorsets")
 @CommandPermission("armorset.command.armorset")
-public class ArmorSetCommand {
+public class ArmorSetCommand extends BaseCommand {
 
     @Default
     public void onArmorSet(Player player) {
