@@ -26,13 +26,15 @@ public class EnchantManager {
         return byId.values();
     }
 
-    public ItemStack addToItem(ItemStack item, Enchant enchant) {
+    public ItemStack addToItem(ItemStack item, Enchant enchant, int level) {
         if (item == null || item.getType() == Material.AIR || enchant == null || !enchant.canApply(item)) {
             return null;
         }
-        int current = EnchantNBT.getLevel(item, enchant.id);
-        int next = current <= 0 ? 1 : Math.min(enchant.maxLevel, current + 1);
-        return EnchantNBT.syncLore(EnchantNBT.set(item, enchant.id, next), this);
+        if (EnchantNBT.getLevel(item, enchant.id) > 0) {
+            return null;
+        }
+        int applied = Math.max(1, Math.min(enchant.maxLevel, level));
+        return EnchantNBT.syncLore(EnchantNBT.set(item, enchant.id, applied), this);
     }
 
     public ItemStack removeFromItem(ItemStack item, Enchant enchant) {

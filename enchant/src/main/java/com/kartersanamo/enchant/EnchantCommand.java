@@ -24,7 +24,7 @@ public class EnchantCommand extends BaseCommand {
     @Subcommand("add")
     @CommandCompletion("@enchant")
     @Description("Adds an enchantment to the item held")
-    public void onAdd(Player player, String enchantId) {
+    public void onAdd(Player player, String enchantId, @Optional Integer level) {
         Enchant enchant = enchantManager.get(enchantId);
         if (enchant == null) {
             player.sendMessage("Unknown enchantment.");
@@ -35,7 +35,16 @@ public class EnchantCommand extends BaseCommand {
             player.sendMessage("Hold an item first.");
             return;
         }
-        ItemStack updated = enchantManager.addToItem(hand, enchant);
+        if (EnchantNBT.getLevel(hand, enchant.id) > 0) {
+            player.sendMessage("That enchant is already on this item.");
+            return;
+        }
+        int applied = level == null ? enchant.maxLevel : level;
+        if (applied < 1 || applied > enchant.maxLevel) {
+            player.sendMessage("Level must be between 1 and " + enchant.maxLevel + ".");
+            return;
+        }
+        ItemStack updated = enchantManager.addToItem(hand, enchant, applied);
         if (updated == null) {
             player.sendMessage("That enchant cannot go on this item.");
             return;
