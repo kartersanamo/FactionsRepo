@@ -4,6 +4,7 @@ import com.kartersanamo.core.config.PluginConfig;
 import com.kartersanamo.core.config.PluginMessages;
 import com.kartersanamo.core.item.CustomItems;
 import com.kartersanamo.hub.item.HubItems;
+import com.kartersanamo.hub.listeners.DoubleJumpListener;
 import com.kartersanamo.hub.listeners.PlayerJoinListener;
 import com.kartersanamo.hub.listeners.PlayerListener;
 import com.kartersanamo.hub.listeners.WorldListener;
@@ -39,6 +40,7 @@ public class HubPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new PlayerJoinListener(), this);
         getServer().getPluginManager().registerEvents(new PlayerListener(), this);
         getServer().getPluginManager().registerEvents(new WorldListener(), this);
+        getServer().getPluginManager().registerEvents(new DoubleJumpListener(), this);
 
         getServer().getWorlds().forEach(this::correctWeather);
 
