@@ -19,6 +19,7 @@ public class PlayerJoinListener implements Listener {
         player.setGameMode(GameMode.ADVENTURE);
         player.setHealth(player.getMaxHealth());
         player.setFoodLevel(20);
+        player.setAllowFlight(true); // used for double jump
 
         player.getInventory().clear();
         HubItems.SERVER_SELECTOR.give(player, 4);
