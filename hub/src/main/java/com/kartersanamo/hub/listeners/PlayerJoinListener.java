@@ -17,6 +17,8 @@ public class PlayerJoinListener implements Listener {
         HubPlugin.messages().sendList(player, "welcome-messages", "%player%", player.getName());
 
         player.setGameMode(GameMode.ADVENTURE);
+        player.setHealth(player.getMaxHealth());
+        player.setFoodLevel(20);
 
         player.getInventory().clear();
         HubItems.SERVER_SELECTOR.give(player, 4);
