@@ -1,0 +1,6 @@
+name: Enchant
+version: 1.0.0
+main: com.kartersanamo.enchant.EnchantPlugin
+author: Karter Sanamo
+description: Custom enchantment plugin intended for factions.
+depend: [ Core ]
