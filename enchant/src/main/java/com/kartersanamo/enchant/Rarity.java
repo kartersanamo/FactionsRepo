@@ -3,14 +3,14 @@ package com.kartersanamo.enchant;
 import lombok.Getter;
 
 public enum Rarity {
-    COMMON("&7&l&n"),
-    UNIQUE("&a&l&n"),
-    RARE("&b&l&n"),
-    MYTHIC("&a&l&n"),
-    LEGENDARY("&6&l&n"),
-    SOUL("&c&l&n"),
-    CURSED("&4&l&n"),
-    HEROIC("&d&l&n");
+    COMMON("&7&l"),
+    UNIQUE("&a&l"),
+    RARE("&b&l"),
+    MYTHIC("&a&l"),
+    LEGENDARY("&6&l"),
+    SOUL("&c&l"),
+    CURSED("&4&l"),
+    HEROIC("&d&l");
 
     @Getter
     private final String color;
