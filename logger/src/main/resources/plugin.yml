@@ -1,0 +1,5 @@
+name: Logger
+version: 1.0.0
+main: com.kartersanamo.logger.LoggerPlugin
+author: Karter Sanamo
+description: Plugin for all kinds of logging.
