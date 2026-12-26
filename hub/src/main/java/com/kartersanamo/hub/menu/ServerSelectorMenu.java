@@ -25,6 +25,7 @@ public class ServerSelectorMenu extends Menu {
         RealmStatus realm = RealmClient.status();
         String displayName = primaryColor + realm.game() + ChatColor.GRAY + ": " + secondaryColor + realm.theme()
                 + " " + ChatColor.GRAY + "(" + realm.version() + ")";
+        String joinFooterLine1 = ChatColor.WHITE + "Click to join " + primaryColor + realm.game() + ChatColor.GRAY + ": " + secondaryColor + realm.theme();
         ItemStack factionsServer = new ItemBuilder(Material.NETHER_STAR)
                 .name(displayName)
                 .lore("&7",
@@ -45,7 +46,8 @@ public class ServerSelectorMenu extends Menu {
                         "&7",
                         ChatColor.WHITE + "Age: " + TimeUtil.formatAge(realm.startedAt()),
                         "&7",
-                        joinFooter("factions"))
+                        joinFooterLine1,
+                        joinFooterLine2("factions"))
                 .build();
 
         setItem(4, factionsServer);
@@ -59,7 +61,8 @@ public class ServerSelectorMenu extends Menu {
                             "&7intended use of this server is for testing",
                             "&7changes and should not be used as a real server.",
                             "&7",
-                            joinFooter("dev-1"))
+                            joinFooterLine1,
+                            joinFooterLine2("dev-1"))
                     .build();
             setItem(7, devServer1);
             setClickHandler(7, event -> connectPlayer(event, "dev-1"));
@@ -73,20 +76,17 @@ public class ServerSelectorMenu extends Menu {
                             "&7intended use of this server is for testing",
                             "&7changes and should not be used as a real server.",
                             "&7",
-                            joinFooter("dev-2"))
+                            joinFooterLine1,
+                            joinFooterLine2("dev-2"))
                     .build();
             setItem(8, devServer2);
             setClickHandler(8, event -> connectPlayer(event, "dev-2"));
         }
     }
 
-    private String joinFooter(String server) {
-        ChatColor primaryColor = Brand.getPrimaryColor();
+    private String joinFooterLine2(String server) {
         ChatColor secondaryColor = Brand.getSecondaryColor();
-        RealmStatus realm = RealmClient.status();
-        return ChatColor.WHITE + "Click to join " + primaryColor + realm.game() + ChatColor.GRAY + ": " + secondaryColor + realm.theme() + " \n" +
-                ChatColor.WHITE + "There's " + secondaryColor + BungeeUtil.getPlayerCount(server) + ChatColor.WHITE + " other players active!";
-
+        return ChatColor.WHITE + "There's " + secondaryColor + BungeeUtil.getPlayerCount(server) + ChatColor.WHITE + " other players active!";
     }
 
     private void connectPlayer(InventoryClickEvent event, String server) {
