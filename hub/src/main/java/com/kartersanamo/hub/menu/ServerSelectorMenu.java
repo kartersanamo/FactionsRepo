@@ -1,11 +1,7 @@
 package com.kartersanamo.hub.menu;
 
 import com.kartersanamo.core.menu.Menu;
-import com.kartersanamo.core.util.BungeeUtil;
-import com.kartersanamo.core.util.ItemBuilder;
-import com.kartersanamo.core.util.Brand;
-import com.kartersanamo.core.util.TimeUtil;
-import com.kartersanamo.hub.HubPlugin;
+import com.kartersanamo.core.util.*;
 import com.kartersanamo.hub.realm.RealmClient;
 import com.kartersanamo.hub.realm.RealmStatus;
 import org.bukkit.ChatColor;
@@ -15,9 +11,11 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
 
 public class ServerSelectorMenu extends Menu {
+    private final Player player;
 
-    public ServerSelectorMenu() {
+    public ServerSelectorMenu(Player player) {
         super("server-selector-menu", "Server Selector", 9);
+        this.player = player;
         build();
     }
 
@@ -27,7 +25,7 @@ public class ServerSelectorMenu extends Menu {
         RealmStatus realm = RealmClient.status();
         String displayName = primaryColor + realm.game() + ChatColor.GRAY + ": " + secondaryColor + realm.theme()
                 + " " + ChatColor.GRAY + "(" + realm.version() + ")";
-        ItemStack devServer1 = new ItemBuilder(Material.NETHER_STAR)
+        ItemStack factionsServer = new ItemBuilder(Material.NETHER_STAR)
                 .name(displayName)
                 .lore("&7",
                         "&fCompete to the top to be the victorious faction",
@@ -47,17 +45,48 @@ public class ServerSelectorMenu extends Menu {
                         "&7",
                         ChatColor.WHITE + "Age: " + TimeUtil.formatAge(realm.startedAt()),
                         "&7",
-                        ChatColor.WHITE + "Click to join " + primaryColor + realm.game() + ChatColor.GRAY + ": " + secondaryColor + realm.theme() + " ",
-                        ChatColor.WHITE + "There's " + secondaryColor + BungeeUtil.getPlayerCount("factions") + ChatColor.WHITE + " other players active!")
+                        joinFooter("factions"))
                 .build();
-        ItemStack devServer2 = new ItemBuilder(Material.COMPASS)
-                .name("&aDev Server #2")
-                .lore("&7Click to join the Dev Server #2")
-                .build();
-        setItem(0, devServer1);
-        setItem(1, devServer2);
-        setClickHandler(0, event -> connectPlayer(event, "dev-1"));
-        setClickHandler(1, event -> connectPlayer(event, "dev-2"));
+
+        setItem(4, factionsServer);
+        setClickHandler(4, event -> connectPlayer(event, "factions"));
+
+        if (player.hasPermission("hub.server.dev1")) {
+            ItemStack devServer1 = new ItemBuilder(Material.COMPASS)
+                    .name(primaryColor + "Dev Server #1" + " " + ChatColor.GRAY + "(" + realm.version() + ")")
+                    .lore("&7",
+                            "&7This is the dev server #1 for factions. The",
+                            "&7intended use of this server is for testing",
+                            "&7changes and should not be used as a real server.",
+                            "&7",
+                            joinFooter("dev-1"))
+                    .build();
+            setItem(7, devServer1);
+            setClickHandler(7, event -> connectPlayer(event, "dev-1"));
+        }
+
+        if (player.hasPermission("hub.server.dev2")) {
+            ItemStack devServer2 = new ItemBuilder(Material.COMPASS)
+                    .name(primaryColor + "Dev Server #2" + " " + ChatColor.GRAY + "(" + realm.version() + ")")
+                    .lore("&7",
+                            "&7This is the dev server #2 for factions. The",
+                            "&7intended use of this server is for testing",
+                            "&7changes and should not be used as a real server.",
+                            "&7",
+                            joinFooter("dev-2"))
+                    .build();
+            setItem(8, devServer2);
+            setClickHandler(8, event -> connectPlayer(event, "dev-2"));
+        }
+    }
+
+    private String joinFooter(String server) {
+        ChatColor primaryColor = Brand.getPrimaryColor();
+        ChatColor secondaryColor = Brand.getSecondaryColor();
+        RealmStatus realm = RealmClient.status();
+        return ChatColor.WHITE + "Click to join " + primaryColor + realm.game() + ChatColor.GRAY + ": " + secondaryColor + realm.theme() + " \n" +
+                ChatColor.WHITE + "There's " + secondaryColor + BungeeUtil.getPlayerCount(server) + ChatColor.WHITE + " other players active!";
+
     }
 
     private void connectPlayer(InventoryClickEvent event, String server) {
@@ -67,9 +96,9 @@ public class ServerSelectorMenu extends Menu {
             return;
         }
         player.closeInventory();
-        HubPlugin.messages().send(player, "connecting", "%server%", server);
+        ChatUtil.send(player, ColorUtil.translate("&aConnecting to " + server + "..."));
         if (!BungeeUtil.connect(player, server)) {
-            HubPlugin.messages().error(player, "connect-failed", "%server%", server);
+            ChatUtil.send(player, ColorUtil.translate("&2&lHub &8&l|&r &cFailed to connect to " + server + "."));
         }
     }
 }

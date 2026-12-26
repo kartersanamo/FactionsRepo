@@ -1,8 +1,8 @@
 package com.kartersanamo.hub.item;
 
 import com.kartersanamo.core.item.CustomItem;
-import com.kartersanamo.core.util.ItemBuilder;
 import com.kartersanamo.core.util.Brand;
+import com.kartersanamo.core.util.ItemBuilder;
 import com.kartersanamo.hub.menu.ServerSelectorMenu;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -55,7 +55,7 @@ public final class ServerSelector extends CustomItem {
 
     @Override
     public void onUse(Player player) {
-        ServerSelectorMenu menu = new ServerSelectorMenu();
+        ServerSelectorMenu menu = new ServerSelectorMenu(player);
         menu.open(player);
     }
 }
