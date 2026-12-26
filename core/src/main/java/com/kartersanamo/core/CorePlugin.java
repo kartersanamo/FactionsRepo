@@ -28,6 +28,7 @@ public class CorePlugin extends JavaPlugin {
         this.menuManager = MenuManager.getInstance(this);
         CustomItems.install(this);
         BungeeUtil.register(this);
+        getServer().getScheduler().runTaskTimer(this, BungeeUtil::refreshPlayerCounts, 40L, 40L);
         registerCommands();
 
         getLogger().info("CorePlugin has been enabled!");

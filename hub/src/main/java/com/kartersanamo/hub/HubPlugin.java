@@ -10,6 +10,7 @@ import com.kartersanamo.hub.listeners.PlayerListener;
 import com.kartersanamo.hub.listeners.WorldListener;
 import lombok.Getter;
 import org.bukkit.World;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 @Getter
@@ -43,6 +44,7 @@ public class HubPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new DoubleJumpListener(), this);
 
         getServer().getWorlds().forEach(this::correctWeather);
+        getServer().getScheduler().runTaskTimer(this, this::refreshScoreboards, 40L, 40L);
 
         getLogger().info("Hub has been enabled!");
     }
@@ -57,5 +59,11 @@ public class HubPlugin extends JavaPlugin {
         world.setThundering(false);
         world.setGameRuleValue("doDaylightCycle", "false");
         world.setTime(0L);
+    }
+
+    private void refreshScoreboards() {
+        for (Player player : getServer().getOnlinePlayers()) {
+            HubScoreboard.setScoreboard(player);
+        }
     }
 }

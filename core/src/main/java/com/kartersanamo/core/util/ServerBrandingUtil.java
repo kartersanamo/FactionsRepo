@@ -25,6 +25,8 @@ public final class ServerBrandingUtil {
     private static final String termsOfService = "https://kartersanamo.com/terms";
     @Getter
     private static final String privacyPolicy = "https://kartersanamo.com/privacy";
+    @Getter
+    private static final String serverIP = "play.kartersanamo.com";
 
     public static String[] placeholders() {
         return new String[]{
@@ -36,7 +38,8 @@ public final class ServerBrandingUtil {
                 "%website%", serverWebsite,
                 "%discord%", serverDiscord,
                 "%terms%", termsOfService,
-                "%privacy%", privacyPolicy
+                "%privacy%", privacyPolicy,
+                "%ip%", serverIP
         };
     }
 
