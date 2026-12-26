@@ -37,6 +37,10 @@ public final class ServerStatus implements PluginMessageListener {
         };
     }
 
+    public static boolean isOnline(String server) {
+        return ONLINE.equals(state(server));
+    }
+
     public static void request() {
         request(firstOnlinePlayer());
     }

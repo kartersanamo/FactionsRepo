@@ -1,7 +1,8 @@
 package com.kartersanamo.hub;
 
-import com.kartersanamo.core.util.BungeeUtil;
 import com.kartersanamo.core.util.Brand;
+import com.kartersanamo.core.util.BungeeUtil;
+import com.kartersanamo.hub.server.ServerStatus;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -92,10 +93,10 @@ public class HubScoreboard {
         setLine(board, 9, primaryColor + " | Rank: " + ChatColor.WHITE + "Developer");
         setLine(board, 8, ChatColor.GRAY + "");
         setLine(board, 7, secondaryColor + "Server " + ChatColor.WHITE + "(" + BungeeUtil.getNetworkPlayerCount() + ")");
-        setLine(board, 6, primaryColor + " | Factions: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("factions"));
-        setLine(board, 5, primaryColor + " | Hub: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("hub"));
-        setLine(board, 4, primaryColor + " | Dev 1: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("dev-1"));
-        setLine(board, 3, primaryColor + " | Dev 2: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("dev-2"));
+        setLine(board, 6, (ServerStatus.isOnline("factions") ? primaryColor : ChatColor.RED) + " | Factions: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("factions"));
+        setLine(board, 5, (ServerStatus.isOnline("hub") ? primaryColor : ChatColor.RED) + " | Hub: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("hub"));
+        setLine(board, 4, (ServerStatus.isOnline("dev-1") ? primaryColor : ChatColor.RED) + " | Dev 1: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("dev-1"));
+        setLine(board, 3, (ServerStatus.isOnline("dev-2") ? primaryColor : ChatColor.RED) + " | Dev 2: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("dev-2"));
         setLine(board, 2, ChatColor.WHITE + "");
         setLine(board, 1, ChatColor.GRAY + Brand.getServerIP());
     }
