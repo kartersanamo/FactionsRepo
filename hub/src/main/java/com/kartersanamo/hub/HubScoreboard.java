@@ -5,44 +5,146 @@ import com.kartersanamo.core.util.ServerBrandingUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import org.bukkit.scoreboard.DisplaySlot;
-import org.bukkit.scoreboard.Objective;
-import org.bukkit.scoreboard.Score;
-import org.bukkit.scoreboard.ScoreboardManager;
+import org.bukkit.scoreboard.*;
 
 public class HubScoreboard {
 
-    public static void setScoreboard(Player player) {
-        ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
-        org.bukkit.scoreboard.Scoreboard board = scoreboardManager.getNewScoreboard();
-        ChatColor primaryColor = ServerBrandingUtil.getPrimaryColor();
-        ChatColor secondaryColor = ServerBrandingUtil.getSecondaryColor();
+    private static final String OBJECTIVE_NAME = "hubBoard";
+    private static final int LINE_COUNT = 10;
+    private static final int TEAM_TEXT_LIMIT = 16;
+    private static final String[] ENTRIES = {
+            null,
+            ChatColor.BLACK.toString(),
+            ChatColor.DARK_BLUE.toString(),
+            ChatColor.DARK_GREEN.toString(),
+            ChatColor.DARK_AQUA.toString(),
+            ChatColor.DARK_RED.toString(),
+            ChatColor.DARK_PURPLE.toString(),
+            ChatColor.GOLD.toString(),
+            ChatColor.GRAY.toString(),
+            ChatColor.DARK_GRAY.toString(),
+            ChatColor.BLUE.toString()
+    };
 
-        Objective objective = board.registerNewObjective("hubBoard", "dummy");
+    public static void setScoreboard(Player player) {
+        if (player == null || !player.isOnline()) {
+            return;
+        }
+
+        Scoreboard board = player.getScoreboard();
+        if (isHubBoard(board)) {
+            updateLines(player, board);
+            return;
+        }
+
+        player.setScoreboard(createBoard(player));
+    }
+
+    public static void updateScoreboard(Player player) {
+        if (player == null || !player.isOnline()) {
+            return;
+        }
+
+        Scoreboard board = player.getScoreboard();
+        if (!isHubBoard(board)) {
+            setScoreboard(player);
+            return;
+        }
+        updateLines(player, board);
+    }
+
+    private static boolean isHubBoard(Scoreboard board) {
+        ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
+        if (board == null || scoreboardManager == null || board.equals(scoreboardManager.getMainScoreboard())) {
+            return false;
+        }
+        Objective objective = board.getObjective(OBJECTIVE_NAME);
+        return objective != null
+                && objective.getDisplaySlot() == DisplaySlot.SIDEBAR
+                && board.getTeam(teamName(1)) != null;
+    }
+
+    private static Scoreboard createBoard(Player player) {
+        ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
+        Scoreboard board = scoreboardManager.getNewScoreboard();
+        ChatColor primaryColor = ServerBrandingUtil.getPrimaryColor();
+
+        Objective objective = board.registerNewObjective(OBJECTIVE_NAME, "dummy");
         objective.setDisplayName(primaryColor + "" + ChatColor.BOLD + ServerBrandingUtil.getServerName());
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
-        Score line10 = objective.getScore(secondaryColor + "" + ChatColor.BOLD + player.getName());
-        Score line9 = objective.getScore(primaryColor + " | Rank: " + ChatColor.WHITE + "Developer");
-        Score line8 = objective.getScore(ChatColor.GRAY + "");
-        Score line7 = objective.getScore(secondaryColor + "Server " + ChatColor.WHITE + "(" + BungeeUtil.getNetworkPlayerCount() + ")");
-        Score line6 = objective.getScore(primaryColor + " | Factions: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("factions"));
-        Score line5 = objective.getScore(primaryColor + " | Hub: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("hub"));
-        Score line4 = objective.getScore(primaryColor + " | Dev 1: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("dev-1"));
-        Score line3 = objective.getScore(primaryColor + " | Dev 2: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("dev-2"));
-        Score line2 = objective.getScore(ChatColor.WHITE + "");
-        Score line1 = objective.getScore(ChatColor.GRAY + ServerBrandingUtil.getServerIP());
-        line10.setScore(10);
-        line9.setScore(9);
-        line8.setScore(8);
-        line7.setScore(7);
-        line6.setScore(6);
-        line5.setScore(5);
-        line4.setScore(4);
-        line3.setScore(3);
-        line2.setScore(2);
-        line1.setScore(1);
+        for (int line = 1; line <= LINE_COUNT; line++) {
+            String entry = ENTRIES[line];
+            Team team = board.registerNewTeam(teamName(line));
+            team.addEntry(entry);
+            objective.getScore(entry).setScore(line);
+        }
 
-        player.setScoreboard(board);
+        updateLines(player, board);
+        return board;
+    }
+
+    private static void updateLines(Player player, Scoreboard board) {
+        ChatColor primaryColor = ServerBrandingUtil.getPrimaryColor();
+        ChatColor secondaryColor = ServerBrandingUtil.getSecondaryColor();
+
+        setLine(board, 10, secondaryColor + "" + ChatColor.BOLD + player.getName());
+        setLine(board, 9, primaryColor + " | Rank: " + ChatColor.WHITE + "Developer");
+        setLine(board, 8, ChatColor.GRAY + "");
+        setLine(board, 7, secondaryColor + "Server " + ChatColor.WHITE + "(" + BungeeUtil.getNetworkPlayerCount() + ")");
+        setLine(board, 6, primaryColor + " | Factions: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("factions"));
+        setLine(board, 5, primaryColor + " | Hub: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("hub"));
+        setLine(board, 4, primaryColor + " | Dev 1: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("dev-1"));
+        setLine(board, 3, primaryColor + " | Dev 2: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("dev-2"));
+        setLine(board, 2, ChatColor.WHITE + "");
+        setLine(board, 1, ChatColor.GRAY + ServerBrandingUtil.getServerIP());
+    }
+
+    private static void setLine(Scoreboard board, int line, String text) {
+        Team team = board.getTeam(teamName(line));
+        if (team == null) {
+            return;
+        }
+
+        String[] parts = splitTeamText(text);
+        if (!parts[0].equals(team.getPrefix())) {
+            team.setPrefix(parts[0]);
+        }
+        if (!parts[1].equals(team.getSuffix())) {
+            team.setSuffix(parts[1]);
+        }
+    }
+
+    private static String[] splitTeamText(String text) {
+        if (text == null) {
+            text = "";
+        }
+        if (text.length() <= TEAM_TEXT_LIMIT) {
+            return new String[]{text, ""};
+        }
+
+        int split = TEAM_TEXT_LIMIT;
+        while (split > 0) {
+            if (text.charAt(split - 1) == ChatColor.COLOR_CHAR) {
+                split--;
+                continue;
+            }
+
+            String prefix = text.substring(0, split);
+            String rest = text.substring(split);
+            String suffix = rest.charAt(0) == ChatColor.COLOR_CHAR
+                    ? rest
+                    : ChatColor.getLastColors(prefix) + rest;
+            if (suffix.length() <= TEAM_TEXT_LIMIT) {
+                return new String[]{prefix, suffix};
+            }
+            split--;
+        }
+
+        return new String[]{text.substring(0, Math.min(TEAM_TEXT_LIMIT, text.length())), ""};
+    }
+
+    private static String teamName(int line) {
+        return "hub" + line;
     }
 }

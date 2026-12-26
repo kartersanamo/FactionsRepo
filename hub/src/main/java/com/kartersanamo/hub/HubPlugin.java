@@ -63,7 +63,7 @@ public class HubPlugin extends JavaPlugin {
 
     private void refreshScoreboards() {
         for (Player player : getServer().getOnlinePlayers()) {
-            HubScoreboard.setScoreboard(player);
+            HubScoreboard.updateScoreboard(player);
         }
     }
 }
