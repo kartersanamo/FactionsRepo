@@ -3,6 +3,7 @@ package com.kartersanamo.hub.listeners;
 import com.kartersanamo.core.util.BungeeUtil;
 import com.kartersanamo.hub.HubPlugin;
 import com.kartersanamo.hub.HubScoreboard;
+import com.kartersanamo.hub.HubTab;
 import com.kartersanamo.hub.item.HubItems;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
@@ -26,6 +27,7 @@ public class PlayerJoinListener implements Listener {
         player.getInventory().clear();
 
         HubScoreboard.setScoreboard(player);
+        HubTab.update(player);
         HubPlugin.getInstance().getServer().getScheduler().runTaskLater(
                 HubPlugin.getInstance(),
                 BungeeUtil::refreshPlayerCounts,
