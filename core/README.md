@@ -1,7 +1,7 @@
 # core
 
 Shared Bukkit library used by other modules: menus, custom items, Bungee connect, teleport warmup, chat input, and YAML
-config/messages.
+config.
 
 ## Build
 
@@ -13,16 +13,15 @@ Install `core/target/Core.jar`. Other plugins should depend on this module with 
 
 Main class: `com.kartersanamo.core.CorePlugin`.
 
-## Config and messages API
+## Config API
 
-Each child plugin creates one `PluginConfig` and one `PluginMessages` in `onEnable`. Static accessors on the plugin class keep call sites short.
+Each child plugin creates one `PluginConfig` in `onEnable`. Static accessors on the plugin class keep call sites short.
+Player-facing text is hardcoded in each plugin.
 
 ```java
 pluginConfig = new PluginConfig(this);       // config.yml
-pluginMessages = new PluginMessages(this);   // messages.yml
 
 int max = HomePlugin.config().getInt("home.max-number", 10);
-HomePlugin.messages().info(player, "home-set", "%name%", name);
 HomePlugin.config().playEffect(player, "effects.set-home");
 ```
 
@@ -30,13 +29,11 @@ HomePlugin.config().playEffect(player, "effects.set-home");
 |------------------|---------------------------------------------------------------------------------------------------------|
 | `YamlFile`       | Load/save any YAML in the plugin data folder, copy jar defaults, typed getters                          |
 | `PluginConfig`   | `config.yml` plus `playEffect(player, path)` for sound/particle groups                                  |
-| `PluginMessages` | `messages.yml` with color, placeholders, `send` / `sendList` / `error` / `info` / `success` / `warning` |
 
-Reload both with `pluginConfig.reload()` and `pluginMessages.reload()`. Player data files can use `new YamlFile(plugin, "homes/" + uuid + ".yml")` without a jar resource.
+Reload with `pluginConfig.reload()`. Player data files can use `new YamlFile(plugin, "homes/" + uuid + ".yml")` without
+a jar resource.
 
-Call-site placeholders are applied first, then `Brand` values (`%p_color%`, `%s_color%`, `%server%`,
-`%website%`, `%discord%`, and the rest). A call-site `%server%` therefore still wins for connect messages. `send` /
-`sendList` make the phrases "terms of service" and "privacy policy" open the branding URLs.
+`ChatUtil.send` makes the phrases "terms of service" and "privacy policy" open the branding URLs.
 
 ## Custom items
 

@@ -1,6 +1,6 @@
 package com.kartersanamo.hub.listeners;
 
-import com.kartersanamo.core.util.BungeeUtil;
+import com.kartersanamo.core.util.*;
 import com.kartersanamo.hub.HubPlugin;
 import com.kartersanamo.hub.HubScoreboard;
 import com.kartersanamo.hub.HubTab;
@@ -15,10 +15,39 @@ import org.bukkit.event.player.PlayerRespawnEvent;
 
 public class PlayerJoinListener implements Listener {
 
+    private static final String[] WELCOME_MESSAGES = {
+            "%p_color%(!) By connecting to %server%, you agree that you are at least 13 years of age, and agree to our %s_color%&nterms of service&r %p_color%and &r%s_color%&nprivacy policy&r%p_color%. (!)",
+            "",
+            "&f&l&m---------------------------------------",
+            "",
+            "&fWelcome to %s_color%&l%server%&r&f, %p_color%%player%&f!",
+            "Use the compass to select a server to join.",
+            "",
+            "&f▸ %s_color%&lWEBSITE: &r%p_color%%website%",
+            "&f▸ %s_color%&lDISCORD: &r%p_color%%discord%",
+            "",
+            "&f&l&m---------------------------------------"
+    };
+
+    private static void sendWelcome(Player player) {
+        for (String line : WELCOME_MESSAGES) {
+            String formatted = PlaceholderUtil.replace(
+                    line.replace("%player%", player.getName()),
+                    Brand.placeholders()
+            );
+            ChatUtil.send(player, ColorUtil.translate(formatted));
+        }
+    }
+
+    @EventHandler
+    public void onPlayerRespawn(PlayerRespawnEvent event) {
+        HubItems.SERVER_SELECTOR.give(event.getPlayer(), 4);
+    }
+
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
-        HubPlugin.messages().sendList(player, "welcome-messages", "%player%", player.getName());
+        sendWelcome(player);
 
         player.setGameMode(GameMode.ADVENTURE);
         player.setHealth(player.getMaxHealth());
@@ -39,10 +68,5 @@ public class PlayerJoinListener implements Listener {
         );
 
         HubItems.SERVER_SELECTOR.give(player, 4);
-    }
-
-    @EventHandler
-    public void onPlayerRespawn(PlayerRespawnEvent event) {
-        HubItems.SERVER_SELECTOR.give(event.getPlayer(), 4);
     }
 }

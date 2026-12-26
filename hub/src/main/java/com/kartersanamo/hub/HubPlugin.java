@@ -1,7 +1,6 @@
 package com.kartersanamo.hub;
 
 import com.kartersanamo.core.config.PluginConfig;
-import com.kartersanamo.core.config.PluginMessages;
 import com.kartersanamo.core.item.CustomItems;
 import com.kartersanamo.hub.item.HubItems;
 import com.kartersanamo.hub.listeners.DoubleJumpListener;
@@ -19,7 +18,6 @@ public class HubPlugin extends JavaPlugin {
 
     private static HubPlugin plugin;
     private PluginConfig pluginConfig;
-    private PluginMessages pluginMessages;
 
     public static HubPlugin getInstance() {
         return plugin;
@@ -29,15 +27,10 @@ public class HubPlugin extends JavaPlugin {
         return plugin.pluginConfig;
     }
 
-    public static PluginMessages messages() {
-        return plugin.pluginMessages;
-    }
-
     @Override
     public void onEnable() {
         plugin = this;
         pluginConfig = new PluginConfig(this);
-        pluginMessages = new PluginMessages(this);
         CustomItems.register(this, HubItems.class);
         getServer().getPluginManager().registerEvents(new PlayerJoinListener(), this);
         getServer().getPluginManager().registerEvents(new PlayerListener(), this);

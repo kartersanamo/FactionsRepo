@@ -23,7 +23,6 @@ import java.util.logging.Level;
 public class NetworkPlugin extends Plugin {
 
     private Configuration config;
-    private Configuration messages;
 
     @Getter
     private static NetworkPlugin instance;
@@ -35,7 +34,6 @@ public class NetworkPlugin extends Plugin {
         instance = this;
 
         saveDefault("config.yml");
-        saveDefault("messages.yml");
         reloadFiles();
 
         File requestDir = new File(getDataFolder(), config.getString("request-dir", "restart-requests"));
@@ -68,7 +66,6 @@ public class NetworkPlugin extends Plugin {
 
     public void reloadFiles() {
         config = loadYaml("config.yml");
-        messages = loadYaml("messages.yml");
     }
 
     public Configuration config() {
@@ -76,9 +73,37 @@ public class NetworkPlugin extends Plugin {
     }
 
     public String message(String key, String... replacements) {
-        String text = messages.getString(key, key);
-        String prefix = messages.getString("prefix", "");
-        text = text.replace("%prefix%", prefix);
+        String text = switch (key) {
+            case "no-permission" -> "%prefix%You do not have permission to reboot servers.";
+            case "players-only" -> "%prefix%Only a player on a backend server can use this command.";
+            case "usage" -> "%prefix%Usage: &e/reboot <30s|5m|1h|cancel>";
+            case "console-usage" -> "%prefix%Usage: &e/reboot <30s|5m|1h|cancel> <dev-1|dev-2>";
+            case "unknown-server" -> "%prefix%You are not connected to a backend server.";
+            case "server-not-allowed" -> "%prefix%Reboot is only available on &edev-1 &7and &edev-2&7.";
+            case "invalid-duration" ->
+                    "%prefix%Invalid duration. Use &e30s&7, &e5m&7, or &e1h&7. Minimum %min%, maximum %max%.";
+            case "already-scheduled" ->
+                    "%prefix%A reboot is already scheduled for &e%server%&7. Use &e/reboot cancel&7 first.";
+            case "restart-in-progress" -> "%prefix%&e%server% &7is already restarting.";
+            case "nothing-to-cancel" -> "%prefix%There is no pending reboot for &e%server%&7.";
+            case "too-late-to-cancel" ->
+                    "%prefix%The reboot for &e%server% &7has already started and cannot be cancelled.";
+            case "cancelled" -> "%prefix%The reboot for &e%server% &7has been cancelled.";
+            case "scheduled" ->
+                    "%prefix%&e%server% &7will reboot in &c%time%&7. Finish what you are doing and wait to be moved to hub.";
+            case "one-minute" -> "%prefix%&e%server% &7will reboot in &c1 minute&7.";
+            case "countdown" -> "%prefix%&e%server% &7rebooting in &c%seconds%s&7.";
+            case "restarting" ->
+                    "%prefix%&e%server% &7is restarting now. You have been moved to hub and will be returned when it is ready.";
+            case "queued-waiting" ->
+                    "%prefix%&e%server% &7is still restarting. Wait on hub; you will be sent back automatically.";
+            case "returned" -> "%prefix%&e%server% &7is back. Sending you now.";
+            case "failed" -> "%prefix%&e%server% &7did not come back in time. Stay on hub and tell an admin.";
+            case "server-unavailable" -> "%prefix%&e%server% &7is restarting. You cannot join it yet.";
+            case "hub-missing" -> "%prefix%Hub server &e%hub% &7is not configured on the proxy.";
+            default -> key;
+        };
+        text = text.replace("%prefix%", "&8[&cReboot&8] &7");
         for (int i = 0; i + 1 < replacements.length; i += 2) {
             text = text.replace(replacements[i], replacements[i + 1]);
         }

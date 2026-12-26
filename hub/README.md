@@ -15,9 +15,9 @@ Main class: `com.kartersanamo.hub.HubPlugin`.
 ## Runtime
 
 - Config: `plugins/Hub/config.yml`
-- Messages: `plugins/Hub/messages.yml`
 
-On join, Hub sends `welcome-messages` with `%player%` and branding placeholders, clears the inventory, and gives
+On join, Hub sends the hardcoded welcome lines with `%player%` and branding placeholders, clears the inventory, and
+gives
 `HubItems.SERVER_SELECTOR` in slot 4. "terms of service" and "privacy policy" in that message open the URLs from
 `Brand`. Items are identified with Core NBT ids, not material type.
 

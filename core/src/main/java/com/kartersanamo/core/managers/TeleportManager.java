@@ -1,7 +1,7 @@
 package com.kartersanamo.core.managers;
 
 import com.kartersanamo.core.config.PluginConfig;
-import com.kartersanamo.core.config.PluginMessages;
+import com.kartersanamo.core.util.ColorUtil;
 import com.kartersanamo.core.util.LocationUtil;
 import com.kartersanamo.core.util.ParticleUtil;
 import com.kartersanamo.core.util.SoundUtil;
@@ -17,15 +17,15 @@ import java.util.UUID;
 
 public class TeleportManager {
 
+    private static final String PREFIX = "&8&l[&4&lHome&8&l] ";
+
     private final Plugin plugin;
     private final PluginConfig config;
-    private final PluginMessages messages;
     private final Map<UUID, BukkitTask> tasks = new HashMap<>();
 
-    public TeleportManager(Plugin plugin, PluginConfig config, PluginMessages messages) {
+    public TeleportManager(Plugin plugin, PluginConfig config) {
         this.plugin = plugin;
         this.config = config;
-        this.messages = messages;
     }
 
     public void teleportToLocation(Player player, Location toLocation) {
@@ -48,7 +48,7 @@ public class TeleportManager {
                     cancel();
                     return;
                 }
-                messages.info(player, "teleport-countdown", "%seconds%", String.valueOf(timeLeft));
+                player.sendMessage(ColorUtil.translate(PREFIX + "&7You will be teleported in " + timeLeft + "..."));
                 if (config.getEffect("teleport.delay.particle") != null) {
                     ParticleUtil.spawnCircle(
                             player.getLocation(),
@@ -90,9 +90,13 @@ public class TeleportManager {
             );
         }
         if (target == null) {
-            messages.info(player, "teleport-success-location", "%location%", LocationUtil.format(toLocation));
+            player.sendMessage(ColorUtil.translate(
+                    PREFIX + "&7You have been teleported to " + LocationUtil.format(toLocation)
+            ));
         } else {
-            messages.info(player, "teleport-success-player", "%player%", target.getName());
+            player.sendMessage(ColorUtil.translate(
+                    PREFIX + "&7You have been teleported to " + target.getName()
+            ));
         }
         removeTeleport(player.getUniqueId());
     }
@@ -104,7 +108,7 @@ public class TeleportManager {
         }
         task.cancel();
         removeTeleport(player.getUniqueId());
-        messages.error(player, "teleport-cancelled-moved");
+        player.sendMessage(ColorUtil.translate(PREFIX + "&cYou moved! Cancelling your teleportation request."));
     }
 
     public boolean isPlayerTeleporting(Player player) {

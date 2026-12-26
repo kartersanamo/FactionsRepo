@@ -1,6 +1,5 @@
 package com.kartersanamo.core.managers;
 
-import com.kartersanamo.core.config.PluginMessages;
 import com.kartersanamo.core.util.ColorUtil;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -15,13 +14,13 @@ import java.util.function.Consumer;
 
 public class ChatInputManager implements Listener {
 
+    private static final String CANCEL_KEYWORD = "cancel";
+
     private final Plugin plugin;
-    private final PluginMessages messages;
     private final Map<UUID, ChatInputSession> activeSessions;
 
-    public ChatInputManager(Plugin plugin, PluginMessages messages) {
+    public ChatInputManager(Plugin plugin) {
         this.plugin = plugin;
-        this.messages = messages;
         this.activeSessions = new HashMap<>();
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
     }
@@ -29,9 +28,7 @@ public class ChatInputManager implements Listener {
     public void awaitInput(Player player, String prompt, Consumer<String> handler, Runnable cancelHandler) {
         UUID uuid = player.getUniqueId();
         player.sendMessage(ColorUtil.translate(prompt));
-
-        String keyword = messages.getOr("chatinput-cancel-keyword", "cancel");
-        player.sendMessage(messages.get("chatinput-cancel-hint", "%keyword%", keyword));
+        player.sendMessage(ColorUtil.translate("&7Type '&c" + CANCEL_KEYWORD + "&7' to cancel"));
         activeSessions.put(uuid, new ChatInputSession(handler, cancelHandler));
     }
 
@@ -45,9 +42,8 @@ public class ChatInputManager implements Listener {
 
         event.setCancelled(true);
         String message = event.getMessage().trim();
-        String keyword = messages.getOr("chatinput-cancel-keyword", "cancel");
 
-        if (message.equalsIgnoreCase(keyword)) {
+        if (message.equalsIgnoreCase(CANCEL_KEYWORD)) {
             activeSessions.remove(player.getUniqueId());
             if (session.cancelHandler() != null) {
                 plugin.getServer().getScheduler().runTask(plugin, session.cancelHandler());
