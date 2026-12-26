@@ -4,7 +4,7 @@
 # only the matching Docker Compose service. Does not expose docker.sock to the proxy.
 set -euo pipefail
 
-ALLOWED_SERVICES="dev-1 dev-2"
+ALLOWED_SERVICES="dev-1 dev-2 factions"
 COMPOSE_DIR="${COMPOSE_DIR:-${HOME}/Factions}"
 COMPOSE_FILE="${COMPOSE_FILE:-${COMPOSE_DIR}/docker-compose.yml}"
 REQUEST_DIR="${REQUEST_DIR:-${HOME}/Factions/proxy-plugins/Network/restart-requests}"
