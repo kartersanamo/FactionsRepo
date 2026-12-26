@@ -3,6 +3,7 @@ package com.kartersanamo.home.menus;
 import com.kartersanamo.core.menu.Menu;
 import com.kartersanamo.core.util.ItemBuilder;
 import com.kartersanamo.core.util.LocationUtil;
+import com.kartersanamo.home.HomeMessages;
 import com.kartersanamo.home.HomePlugin;
 import com.kartersanamo.home.managers.HomeManager;
 import com.kartersanamo.home.models.Home;
@@ -24,7 +25,7 @@ public class ManageHomesMenu extends Menu {
     public ManageHomesMenu(HomeManager homeManager, Home home, Player player) {
         super(
                 "manage_home",
-                HomePlugin.messages().get("manage-home-title"),
+                "Home Manager",
                 HomePlugin.config().getGuiSize("gui.manage-home.size", 27)
         );
         this.homeManager = homeManager;
@@ -36,12 +37,12 @@ public class ManageHomesMenu extends Menu {
     private void build() {
         if (home == null) {
             ItemStack nullItem = new ItemBuilder(Material.BARRIER)
-                    .name(HomePlugin.messages().get("manage-home-error-name"))
+                    .name("&c&lERROR")
                     .lore(List.of(
-                            HomePlugin.messages().get("manage-home-error-line-1"),
-                            HomePlugin.messages().get("manage-home-error-line-2"),
-                            HomePlugin.messages().get("manage-home-error-line-3"),
-                            HomePlugin.messages().get("manage-home-error-line-4")
+                            "&7Sorry, but this home is corrupted,",
+                            "&7invalid, or could not be found.",
+                            "&7Please try deleting the home with",
+                            "&e/delhome &7and retry. Sorry!"
                     ))
                     .build();
             setItem(13, nullItem);
@@ -49,79 +50,79 @@ public class ManageHomesMenu extends Menu {
         }
 
         setItem(11, new ItemBuilder(Material.NAME_TAG)
-                .name(HomePlugin.messages().get("manage-home-change-name-title"))
+                .name("&6Change Name")
                 .lore(List.of(
-                        HomePlugin.messages().get("manage-home-change-name-line-1"),
-                        HomePlugin.messages().get("manage-home-change-name-line-2"),
-                        HomePlugin.messages().get("blank-line"),
-                        HomePlugin.messages().get("manage-home-current", "%value%", home.getDisplayName())
+                        "&eLeft-Click &7here to change",
+                        "&7the display name of your home.",
+                        " ",
+                        "&eCurrent: &7" + home.getDisplayName()
                 ))
                 .build());
         setClickHandler(11, event -> changeName());
 
         setItem(12, new ItemBuilder(home.getMaterial())
-                .name(HomePlugin.messages().get("manage-home-change-material-title"))
+                .name("&6Change Material")
                 .lore(List.of(
-                        HomePlugin.messages().get("manage-home-change-material-line-1"),
-                        HomePlugin.messages().get("manage-home-change-material-line-2"),
-                        HomePlugin.messages().get("blank-line"),
-                        HomePlugin.messages().get("manage-home-current", "%value%", home.getMaterial().toString())
+                        "&eLeft-Click &7here to change",
+                        "&7the material of your home.",
+                        " ",
+                        "&eCurrent: &7" + home.getMaterial()
                 ))
                 .build());
         setClickHandler(12, event -> changeMaterial());
 
         List<String> lore = new ArrayList<>();
-        lore.add(HomePlugin.messages().get("manage-home-change-lore-line-1"));
-        lore.add(HomePlugin.messages().get("manage-home-change-lore-line-2"));
-        lore.add(HomePlugin.messages().get("blank-line"));
-        lore.add(HomePlugin.messages().get("manage-home-current-label"));
+        lore.add("&eLeft-Click &7here to change");
+        lore.add("&7the lore of your home.");
+        lore.add(" ");
+        lore.add("&eCurrent:");
         List<String> currentLore = home.getLore();
         if (currentLore == null || currentLore.isEmpty()) {
-            lore.add(HomePlugin.messages().get("manage-home-lore-none"));
+            lore.add("&7None");
         } else {
             for (String line : currentLore) {
-                lore.add(HomePlugin.messages().get("manage-home-lore-entry", "%line%", line));
+                lore.add("&8> &7" + line);
             }
         }
         setItem(13, new ItemBuilder(Material.PAPER)
-                .name(HomePlugin.messages().get("manage-home-change-lore-title"))
+                .name("&6Change Lore")
                 .lore(lore)
                 .build());
         setClickHandler(13, event -> changeLore());
 
         setItem(14, new ItemBuilder(Material.MAP)
-                .name(HomePlugin.messages().get("manage-home-change-location-title"))
+                .name("&6Change Location")
                 .lore(List.of(
-                        HomePlugin.messages().get("manage-home-change-location-line-1"),
-                        HomePlugin.messages().get("manage-home-change-location-line-2"),
-                        HomePlugin.messages().get("blank-line"),
-                        HomePlugin.messages().get("manage-home-current", "%value%", LocationUtil.format(home.getLocation()))
+                        "&eLeft-Click &7here to change",
+                        "&7the location of your home.",
+                        " ",
+                        "&eCurrent: &7" + LocationUtil.format(home.getLocation())
                 ))
                 .build());
         setClickHandler(14, event -> changeLocation());
 
         setItem(15, new ItemBuilder(Material.BARRIER)
-                .name(HomePlugin.messages().get("manage-home-delete-title"))
+                .name("&6Delete Home")
                 .lore(List.of(
-                        HomePlugin.messages().get("manage-home-delete-line-1"),
-                        HomePlugin.messages().get("manage-home-delete-line-2"),
-                        HomePlugin.messages().get("manage-home-delete-line-3"),
-                        HomePlugin.messages().get("manage-home-delete-line-4")
+                        "&eLeft-Click &7here to permanently",
+                        "&7delete your home.",
+                        "&7",
+                        "&c&lWARNING: THIS IS IRREVERSIBLE!"
                 ))
                 .build());
         setClickHandler(15, event -> deleteHome());
 
         setItem(18, new ItemBuilder(Material.ARROW)
-                .name(HomePlugin.messages().get("manage-home-back-title"))
+                .name("&c&lGo Back")
                 .lore(List.of(
-                        HomePlugin.messages().get("manage-home-back-line-1"),
-                        HomePlugin.messages().get("manage-home-back-line-2")
+                        "&7Left-Click here to go back",
+                        "&7to the previous page"
                 ))
                 .build());
         setClickHandler(18, event -> backButton());
 
         setItem(22, new ItemBuilder(Material.BOOK)
-                .name(HomePlugin.messages().get("manage-home-info-title"))
+                .name("&6Home Information")
                 .lore(homeManager.getInformationLines(home))
                 .build());
         setClickHandler(22, event -> homeManager.sendInfo(home, player));
@@ -131,20 +132,20 @@ public class ManageHomesMenu extends Menu {
         player.closeInventory();
         HomePlugin.getInstance().getChatInputManager().awaitInput(
                 player,
-                HomePlugin.messages().get("prompt-change-name"),
+                "&ePlease type the new name for your home",
                 input -> {
                     String oldName = home.getDisplayName();
                     if (homeManager.isHomeNameCorrectSize(input)) {
-                        HomePlugin.messages().error(player, "home-name-invalid");
+                        HomeMessages.error(player, "That is not a valid home name");
                     } else {
                         home.setDisplayName(input);
                         homeManager.update(home);
-                        HomePlugin.messages().info(player, "home-name-changed", "%old%", oldName, "%new%", input);
+                        HomeMessages.info(player, "Successfully changed your home's name (" + oldName + " -> " + input + ")");
                         HomePlugin.config().playEffect(player, "effects.rename-home");
                     }
                     new ManageHomesMenu(homeManager, home, player).open(player);
                 },
-                () -> HomePlugin.messages().error(player, "name-input-cancelled")
+                () -> HomeMessages.error(player, "Name input cancelled")
         );
     }
 
@@ -152,26 +153,24 @@ public class ManageHomesMenu extends Menu {
         player.closeInventory();
         HomePlugin.getInstance().getChatInputManager().awaitInput(
                 player,
-                HomePlugin.messages().get("prompt-change-material"),
+                "&ePlease type the name of the new material for your home (EX: DIAMOND_BLOCK, GRASS, STONE, etc.)",
                 input -> {
                     Material newMaterial = Material.matchMaterial(input);
                     Material oldMaterial = home.getMaterial();
                     if (newMaterial == null) {
-                        HomePlugin.messages().error(player, "home-material-invalid");
+                        HomeMessages.error(player, "Failed to grab the material by that name");
                     } else {
                         home.setMaterial(newMaterial);
                         homeManager.update(home);
-                        HomePlugin.messages().info(
+                        HomeMessages.info(
                                 player,
-                                "home-material-updated",
-                                "%old%", oldMaterial.name(),
-                                "%new%", newMaterial.name()
+                                "Successfully updated your home's material (" + oldMaterial.name() + " -> " + newMaterial.name() + ")"
                         );
                         HomePlugin.config().playEffect(player, "effects.edit-material");
                     }
                     new ManageHomesMenu(homeManager, home, player).open(player);
                 },
-                () -> HomePlugin.messages().error(player, "material-input-cancelled")
+                () -> HomeMessages.error(player, "Material input cancelled")
         );
     }
 
@@ -179,10 +178,10 @@ public class ManageHomesMenu extends Menu {
         player.closeInventory();
         HomePlugin.getInstance().getChatInputManager().awaitInput(
                 player,
-                HomePlugin.messages().get("prompt-change-lore"),
+                "&ePlease enter the new lore for your home (Use | to separate lines)",
                 input -> {
                     if (input == null || input.trim().isEmpty()) {
-                        HomePlugin.messages().error(player, "home-lore-empty");
+                        HomeMessages.error(player, "Lore cannot be empty");
                         return;
                     }
                     List<String> lore = Arrays.stream(input.split("\\|"))
@@ -190,16 +189,16 @@ public class ManageHomesMenu extends Menu {
                             .filter(line -> !line.isEmpty())
                             .toList();
                     if (lore.isEmpty()) {
-                        HomePlugin.messages().error(player, "home-lore-min-lines");
+                        HomeMessages.error(player, "Lore must contain at least one line");
                         return;
                     }
                     home.setLore(lore);
                     homeManager.update(home);
-                    HomePlugin.messages().info(player, "home-lore-updated", "%count%", String.valueOf(lore.size()));
+                    HomeMessages.info(player, "Successfully updated your home's lore to " + lore.size() + " lines");
                     HomePlugin.config().playEffect(player, "effects.edit-lore");
                     new ManageHomesMenu(homeManager, home, player).open(player);
                 },
-                () -> HomePlugin.messages().error(player, "lore-input-cancelled")
+                () -> HomeMessages.error(player, "Lore input cancelled")
         );
     }
 
@@ -208,34 +207,32 @@ public class ManageHomesMenu extends Menu {
         home.setLocation(player.getLocation());
         homeManager.update(home);
         new ManageHomesMenu(homeManager, home, player).open(player);
-        HomePlugin.messages().info(
+        HomeMessages.info(
                 player,
-                "home-location-updated",
-                "%old%", LocationUtil.format(oldLocation),
-                "%new%", LocationUtil.format(player.getLocation())
+                "Successfully updated your home's location ("
+                        + LocationUtil.format(oldLocation) + " -> " + LocationUtil.format(player.getLocation()) + ")"
         );
         HomePlugin.config().playEffect(player, "effects.edit-location");
     }
 
     private void deleteHome() {
         player.closeInventory();
-        String confirm = HomePlugin.messages().getOr("prompt-delete-confirm-value", "confirm");
         HomePlugin.getInstance().getChatInputManager().awaitInput(
                 player,
-                HomePlugin.messages().get("prompt-delete-home", "%confirm%", confirm),
+                "&c&lWARNING: Are you sure you want to delete your home? This action is IRREVERSIBLE\n&7Type '&aconfirm&7' to confirm",
                 input -> {
-                    if (input.equalsIgnoreCase(confirm)) {
+                    if (input.equalsIgnoreCase("confirm")) {
                         String name = home.getDisplayName();
                         homeManager.deleteHome(player.getUniqueId(), name);
-                        HomePlugin.messages().info(player, "home-deleted", "%name%", name);
+                        HomeMessages.info(player, "Your home " + name + " has been deleted");
                         HomePlugin.config().playEffect(player, "effects.delete-home");
                         new HomesMenu(homeManager, player).open(player);
                     } else {
-                        HomePlugin.messages().error(player, "home-deletion-cancelled");
+                        HomeMessages.error(player, "Home deletion cancelled");
                         new ManageHomesMenu(homeManager, home, player).open(player);
                     }
                 },
-                () -> HomePlugin.messages().error(player, "home-deletion-cancelled")
+                () -> HomeMessages.error(player, "Home deletion cancelled")
         );
     }
 

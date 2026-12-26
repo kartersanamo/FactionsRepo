@@ -1,26 +1,13 @@
 package com.kartersanamo.faction.systems;
 
 import com.kartersanamo.faction.messages.Messages;
-import com.kartersanamo.faction.model.ChunkClaim;
-import com.kartersanamo.faction.model.Faction;
-import com.kartersanamo.faction.model.FactionPlayer;
-import com.kartersanamo.faction.model.FactionResult;
-import com.kartersanamo.faction.model.FactionRole;
+import com.kartersanamo.faction.model.*;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.logging.Logger;
 
 /**
@@ -44,7 +31,7 @@ public class FactionRegistry {
         this.plugin = plugin;
         this.storage = new FactionStorage(plugin.getDataFolder(), plugin.getLogger());
         this.logger = plugin.getLogger();
-        this.messages = new Messages(plugin);
+        this.messages = new Messages();
     }
 
     Map<UUID, Faction> factions() {

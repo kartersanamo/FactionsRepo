@@ -5,7 +5,7 @@ import co.aikar.commands.annotation.CommandAlias;
 import co.aikar.commands.annotation.CommandCompletion;
 import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.Syntax;
-import com.kartersanamo.home.HomePlugin;
+import com.kartersanamo.home.HomeMessages;
 import com.kartersanamo.home.managers.HomeManager;
 import com.kartersanamo.home.models.Home;
 import org.bukkit.entity.Player;
@@ -24,7 +24,7 @@ public class HomeInfoCommand extends BaseCommand {
     @CommandCompletion("@homes")
     public void onHomeInfo(Player player, String homeName) {
         if (!homeManager.exists(player.getUniqueId(), homeName)) {
-            HomePlugin.messages().error(player, "home-not-found-name", "%name%", homeName);
+            HomeMessages.error(player, "You do not have a home by the name of " + homeName);
             return;
         }
         Home home = homeManager.getHome(player.getUniqueId(), homeName);

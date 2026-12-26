@@ -2,20 +2,10 @@ package com.kartersanamo.home;
 
 import co.aikar.commands.BukkitCommandManager;
 import com.kartersanamo.core.config.PluginConfig;
-import com.kartersanamo.core.config.PluginMessages;
 import com.kartersanamo.core.listeners.TeleportMoveListener;
 import com.kartersanamo.core.managers.ChatInputManager;
 import com.kartersanamo.core.managers.TeleportManager;
-import com.kartersanamo.home.commands.AdminHomesCommand;
-import com.kartersanamo.home.commands.DeleteHomeCommand;
-import com.kartersanamo.home.commands.EditHomeCommand;
-import com.kartersanamo.home.commands.HomeCommand;
-import com.kartersanamo.home.commands.HomeInfoCommand;
-import com.kartersanamo.home.commands.HomePluginCommand;
-import com.kartersanamo.home.commands.HomesCommand;
-import com.kartersanamo.home.commands.MoveHomeCommand;
-import com.kartersanamo.home.commands.RenameHomeCommand;
-import com.kartersanamo.home.commands.SetHomeCommand;
+import com.kartersanamo.home.commands.*;
 import com.kartersanamo.home.listeners.PlayerJoinListener;
 import com.kartersanamo.home.listeners.PlayerQuitListener;
 import com.kartersanamo.home.managers.HomeManager;
@@ -31,7 +21,6 @@ public class HomePlugin extends JavaPlugin {
 
     private static HomePlugin plugin;
     private PluginConfig pluginConfig;
-    private PluginMessages pluginMessages;
     private HomeManager homeManager;
     private ChatInputManager chatInputManager;
     private TeleportManager teleportManager;
@@ -42,10 +31,6 @@ public class HomePlugin extends JavaPlugin {
 
     public static PluginConfig config() {
         return plugin.pluginConfig;
-    }
-
-    public static PluginMessages messages() {
-        return plugin.pluginMessages;
     }
 
     public HomeManager getHomeManager() {
@@ -64,10 +49,9 @@ public class HomePlugin extends JavaPlugin {
     public void onEnable() {
         plugin = this;
         pluginConfig = new PluginConfig(this);
-        pluginMessages = new PluginMessages(this);
         homeManager = new HomeManager(this);
-        chatInputManager = new ChatInputManager(this, pluginMessages);
-        teleportManager = new TeleportManager(this, pluginConfig, pluginMessages);
+        chatInputManager = new ChatInputManager(this);
+        teleportManager = new TeleportManager(this, pluginConfig);
 
         registerCommands();
         getServer().getPluginManager().registerEvents(new PlayerJoinListener(homeManager), this);
@@ -93,7 +77,6 @@ public class HomePlugin extends JavaPlugin {
 
     public void reloadPlugin() {
         pluginConfig.reload();
-        pluginMessages.reload();
     }
 
     private void registerCommands() {

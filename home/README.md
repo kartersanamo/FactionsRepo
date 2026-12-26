@@ -15,24 +15,24 @@ Main class: `com.kartersanamo.home.HomePlugin`.
 ## Runtime
 
 - Config: `plugins/Home/config.yml`
-- Messages: `plugins/Home/messages.yml`
 - Homes: `plugins/Home/homes/<uuid>.yml`
-- `/homeplugin reload` reloads config and messages (`home.reload`)
+- `/homeplugin reload` reloads config (`home.reload`)
 
-Call sites use the core YAML API: `HomePlugin.config()` and `HomePlugin.messages()`.
+Call sites use the core YAML API: `HomePlugin.config()`. Player text is hardcoded in `HomeMessages` and the command/menu
+classes.
 
 ## Commands
 
-| Command | Purpose |
-|---------|---------|
-| `/sethome <name>` | Create or move a home |
-| `/home <name>` | Teleport to a home |
-| `/deletehome <name>` | Delete a home (`delhome`, `dh`) |
-| `/homes` | Open the homes GUI |
-| `/renamehome <name> <new>` | Rename a home |
-| `/movehome <name>` | Move a home to your location |
-| `/edithome <name>` | Open the manage-home GUI |
-| `/homeinfo <name>` | Print home details |
-| `/adminhomes [player]` | Admin GUI (`home.admin`) |
-| `/homeplugin reload` | Reload config/messages |
-| `/homeplugin admin [player]` | Same as `/adminhomes` |
+| Command                      | Purpose                         |
+|------------------------------|---------------------------------|
+| `/sethome <name>`            | Create or move a home           |
+| `/home <name>`               | Teleport to a home              |
+| `/deletehome <name>`         | Delete a home (`delhome`, `dh`) |
+| `/homes`                     | Open the homes GUI              |
+| `/renamehome <name> <new>`   | Rename a home                   |
+| `/movehome <name>`           | Move a home to your location    |
+| `/edithome <name>`           | Open the manage-home GUI        |
+| `/homeinfo <name>`           | Print home details              |
+| `/adminhomes [player]`       | Admin GUI (`home.admin`)        |
+| `/homeplugin reload`         | Reload config                   |
+| `/homeplugin admin [player]` | Same as `/adminhomes`           |

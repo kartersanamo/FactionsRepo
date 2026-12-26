@@ -2,6 +2,7 @@ package com.kartersanamo.home.commands;
 
 import co.aikar.commands.BaseCommand;
 import co.aikar.commands.annotation.*;
+import com.kartersanamo.home.HomeMessages;
 import com.kartersanamo.home.HomePlugin;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -17,14 +18,14 @@ public class HomePluginCommand extends BaseCommand {
 
     @Default
     public void onDefault(CommandSender sender) {
-        HomePlugin.messages().info(sender, "command-usage", "%usage%", "/homeplugin <reload|admin>");
+        HomeMessages.info(sender, "Usage: /homeplugin <reload|admin>");
     }
 
     @Subcommand("reload")
     @CommandPermission("home.reload")
     public void onReload(CommandSender sender) {
         plugin.reloadPlugin();
-        HomePlugin.messages().success(sender, "messages-reloaded");
+        HomeMessages.success(sender, "Config reloaded.");
     }
 
     @Subcommand("admin|manage")

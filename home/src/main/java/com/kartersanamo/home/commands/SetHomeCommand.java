@@ -5,6 +5,7 @@ import co.aikar.commands.annotation.CommandAlias;
 import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.Syntax;
 import com.kartersanamo.core.util.LocationUtil;
+import com.kartersanamo.home.HomeMessages;
 import com.kartersanamo.home.HomePlugin;
 import com.kartersanamo.home.managers.HomeManager;
 import com.kartersanamo.home.models.Home;
@@ -29,22 +30,24 @@ public class SetHomeCommand extends BaseCommand {
     public void onSetHome(Player player, String name) {
         Location location = player.getLocation();
         if (homeManager.isHomeNameCorrectSize(name)) {
-            HomePlugin.messages().error(
+            HomeMessages.error(
                     player,
-                    "home-name-size",
-                    "%min%", String.valueOf(HomePlugin.config().getInt("home.name.min-length", 3)),
-                    "%max%", String.valueOf(HomePlugin.config().getInt("home.name.max-length", 16))
+                    "Please enter a home name between "
+                            + HomePlugin.config().getInt("home.name.min-length", 3)
+                            + " and "
+                            + HomePlugin.config().getInt("home.name.max-length", 16)
+                            + " characters"
             );
             return;
         }
         if (homeManager.homeNameHasColor(name)) {
-            HomePlugin.messages().error(player, "home-name-color-codes");
+            HomeMessages.error(player, "Home names cannot contain color codes");
             return;
         }
 
         int maxHomes = HomePlugin.config().getInt("home.max-number", 10);
         if (homeManager.getHomeCount(player.getUniqueId()) >= maxHomes && !homeManager.exists(player.getUniqueId(), name)) {
-            HomePlugin.messages().error(player, "home-limit-reached", "%max%", String.valueOf(maxHomes));
+            HomeMessages.error(player, "You have reached the maximum number of homes (" + maxHomes + " homes)");
             return;
         }
 
@@ -68,11 +71,6 @@ public class SetHomeCommand extends BaseCommand {
         }
 
         HomePlugin.config().playEffect(player, "effects.set-home");
-        HomePlugin.messages().info(
-                player,
-                "home-set",
-                "%name%", name,
-                "%location%", LocationUtil.format(location)
-        );
+        HomeMessages.info(player, "Set your home " + name + " at " + LocationUtil.format(location));
     }
 }

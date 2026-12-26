@@ -15,13 +15,14 @@ Main class: `com.kartersanamo.faction.FactionPlugin` (`plugin.yml`).
 ## Runtime
 
 - Persists to `plugins/Faction/factions.yml` (load on enable, save on disable and after changes).
-- All player text lives in `plugins/Faction/messages.yml` (Saber/FactionsUUID-style `&e[&6Factions&e]` prefix). Edit freely; `/f reload` reloads it.
+- Player text is hardcoded in `Messages`. `/f reload` reloads faction data from disk.
 - Claim protection (bypass via `/f bypass`).
 - Autoclaim, faction/ally chat, and fly-in-claims via `FactionListener`.
 
 ## Messaging API
 
-Commands own player messages. Mutation APIs on `FactionSystem` return `FactionResult`; subcommands map each outcome to a `messages.yml` key. Query helpers (`getFaction`, `hasInvite`, `isValidFactionName`, etc.) stay boolean/`null`.
+Commands own player messages. Mutation APIs on `FactionSystem` return `FactionResult`; subcommands map each outcome to a
+hardcoded message key. Query helpers (`getFaction`, `hasInvite`, `isValidFactionName`, etc.) stay boolean/`null`.
 
 ```java
 FactionResult result = factionSystem.setHome(player);
@@ -40,7 +41,7 @@ factionSystem.getMessages().send(player, "claim.protected");
 factionSystem.broadcastToFaction(faction, "announce.format", "player", name, "message", text);
 ```
 
-Placeholders use `%name%` in YAML. `%prefix%` is always injected.
+Placeholders use `%name%`. `%prefix%` is always injected.
 
 ## Commands
 

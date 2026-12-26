@@ -5,6 +5,7 @@ import co.aikar.commands.annotation.CommandAlias;
 import co.aikar.commands.annotation.CommandCompletion;
 import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.Syntax;
+import com.kartersanamo.home.HomeMessages;
 import com.kartersanamo.home.HomePlugin;
 import com.kartersanamo.home.managers.HomeManager;
 import org.bukkit.entity.Player;
@@ -23,11 +24,11 @@ public class DeleteHomeCommand extends BaseCommand {
     @CommandCompletion("@homes")
     public void onDeleteHome(Player player, String homeName) {
         if (!homeManager.exists(player.getUniqueId(), homeName)) {
-            HomePlugin.messages().error(player, "home-not-found-name", "%name%", homeName);
+            HomeMessages.error(player, "You do not have a home by the name of " + homeName);
             return;
         }
         homeManager.deleteHome(player.getUniqueId(), homeName);
-        HomePlugin.messages().info(player, "home-deleted", "%name%", homeName);
+        HomeMessages.info(player, "Your home " + homeName + " has been deleted");
         HomePlugin.config().playEffect(player, "effects.delete-home");
     }
 }

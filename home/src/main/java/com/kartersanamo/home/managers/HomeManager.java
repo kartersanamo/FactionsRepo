@@ -3,6 +3,7 @@ package com.kartersanamo.home.managers;
 import com.kartersanamo.core.config.YamlFile;
 import com.kartersanamo.core.util.LocationUtil;
 import com.kartersanamo.core.util.TimeUtil;
+import com.kartersanamo.home.HomeMessages;
 import com.kartersanamo.home.HomePlugin;
 import com.kartersanamo.home.models.Home;
 import org.bukkit.ChatColor;
@@ -14,13 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 public class HomeManager {
 
@@ -221,28 +216,28 @@ public class HomeManager {
     }
 
     public void sendInfo(Home home, Player player) {
-        player.sendMessage(HomePlugin.messages().get("home-info-divider"));
-        player.sendMessage(HomePlugin.messages().get("home-info-title"));
-        player.sendMessage(HomePlugin.messages().get("home-info-spacer"));
+        player.sendMessage(HomeMessages.color("&8&l&m----------------------------------------"));
+        player.sendMessage(HomeMessages.color("&4&lHome Information"));
+        player.sendMessage(HomeMessages.color("&4&l"));
         for (String line : getInformationLines(home)) {
             player.sendMessage(line);
         }
-        player.sendMessage(HomePlugin.messages().get("home-info-divider"));
+        player.sendMessage(HomeMessages.color("&8&l&m----------------------------------------"));
     }
 
     public List<String> getInformationLines(Home home) {
         List<String> lines = new ArrayList<>();
-        lines.add(HomePlugin.messages().get("home-info-name", "%name%", home.getDisplayName()));
-        lines.add(HomePlugin.messages().get("home-info-created", "%time%", TimeUtil.formatUnix(home.getCreatedAt())));
-        lines.add(HomePlugin.messages().get("home-info-last-used", "%time%", TimeUtil.formatUnix(home.getLastUsedAt())));
-        lines.add(HomePlugin.messages().get("home-info-material", "%material%", home.getMaterial().name()));
-        lines.add(HomePlugin.messages().get("home-info-location", "%location%", LocationUtil.format(home.getLocation())));
+        lines.add(HomeMessages.color("&7Name - " + home.getDisplayName()));
+        lines.add(HomeMessages.color("&7Created At - " + TimeUtil.formatUnix(home.getCreatedAt())));
+        lines.add(HomeMessages.color("&7Last Used - " + TimeUtil.formatUnix(home.getLastUsedAt())));
+        lines.add(HomeMessages.color("&7Material - " + home.getMaterial().name()));
+        lines.add(HomeMessages.color("&7Location - " + LocationUtil.format(home.getLocation())));
         if (home.getLore() == null || home.getLore().isEmpty()) {
-            lines.add(HomePlugin.messages().get("home-info-lore-none"));
+            lines.add(HomeMessages.color("&7Lore - None"));
         } else {
-            lines.add(HomePlugin.messages().get("home-info-lore-label"));
+            lines.add(HomeMessages.color("&7Lore - "));
             for (String loreLine : home.getLore()) {
-                lines.add(HomePlugin.messages().get("home-info-lore-entry", "%line%", loreLine));
+                lines.add(HomeMessages.color("&8> &7" + loreLine));
             }
         }
         return lines;

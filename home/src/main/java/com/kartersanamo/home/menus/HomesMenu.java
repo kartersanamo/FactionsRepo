@@ -3,6 +3,7 @@ package com.kartersanamo.home.menus;
 import com.kartersanamo.core.menu.Menu;
 import com.kartersanamo.core.util.ColorUtil;
 import com.kartersanamo.core.util.ItemBuilder;
+import com.kartersanamo.home.HomeMessages;
 import com.kartersanamo.home.HomePlugin;
 import com.kartersanamo.home.managers.HomeManager;
 import com.kartersanamo.home.models.Home;
@@ -24,10 +25,7 @@ public class HomesMenu extends Menu {
     public HomesMenu(HomeManager homeManager, Player player) {
         super(
                 "homes_menu",
-                HomePlugin.messages().get(
-                        "homes-gui-title",
-                        "%count%", String.valueOf(homeManager.getHomeCount(player.getUniqueId()))
-                ),
+                "Homes (" + homeManager.getHomeCount(player.getUniqueId()) + ")",
                 calculateSize(homeManager, player)
         );
         this.homeManager = homeManager;
@@ -50,8 +48,8 @@ public class HomesMenu extends Menu {
         Map<String, Home> homes = homeManager.getHomes(player.getUniqueId());
         if (homes == null || homes.isEmpty()) {
             setItem(4, new ItemBuilder(Material.BARRIER)
-                    .name(HomePlugin.messages().get("homes-gui-empty-name"))
-                    .lore(HomePlugin.messages().get("homes-gui-empty-lore"))
+                    .name("&cNo Homes")
+                    .lore("&7You have no homes created yet.")
                     .build());
             return;
         }
@@ -68,13 +66,13 @@ public class HomesMenu extends Menu {
                 for (String line : lore) {
                     displayLore.add(ColorUtil.translate(line));
                 }
-                displayLore.add(HomePlugin.messages().get("blank-line"));
+                displayLore.add(HomeMessages.color(" "));
             }
-            displayLore.add(HomePlugin.messages().get("homes-gui-instruction-teleport"));
-            displayLore.add(HomePlugin.messages().get("homes-gui-instruction-manage"));
+            displayLore.add(HomeMessages.color("&eLeft-Click &7to teleport"));
+            displayLore.add(HomeMessages.color("&eRight-Click &7to manage"));
 
             ItemStack item = new ItemBuilder(home.getMaterial())
-                    .name(HomePlugin.messages().get("homes-gui-home-name", "%name%", home.getDisplayName()))
+                    .name("&6" + home.getDisplayName())
                     .lore(displayLore)
                     .build();
 

@@ -4,6 +4,7 @@ import com.kartersanamo.core.menu.Menu;
 import com.kartersanamo.core.util.ColorUtil;
 import com.kartersanamo.core.util.ItemBuilder;
 import com.kartersanamo.core.util.LocationUtil;
+import com.kartersanamo.home.HomeMessages;
 import com.kartersanamo.home.HomePlugin;
 import com.kartersanamo.home.managers.HomeManager;
 import com.kartersanamo.home.models.Home;
@@ -15,12 +16,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 public class AdminMenu extends Menu {
 
@@ -348,21 +344,21 @@ public class AdminMenu extends Menu {
         admin.closeInventory();
         HomePlugin.getInstance().getChatInputManager().awaitInput(
                 admin,
-                HomePlugin.messages().get("prompt-change-name"),
+                "&ePlease type the new name for your home",
                 input -> {
                     if (homeManager.isHomeNameCorrectSize(input)) {
-                        HomePlugin.messages().error(admin, "home-name-invalid");
+                        HomeMessages.error(admin, "That is not a valid home name");
                     } else if (homeManager.exists(selectedTarget, input)) {
-                        HomePlugin.messages().error(admin, "home-name-exists");
+                        HomeMessages.error(admin, "A home with this name already exists");
                     } else {
                         String oldName = home.getDisplayName();
                         home.setDisplayName(input);
                         homeManager.update(home);
-                        HomePlugin.messages().success(admin, "home-name-changed", "%old%", oldName, "%new%", input);
+                        HomeMessages.success(admin, "Successfully changed your home's name (" + oldName + " -> " + input + ")");
                     }
                     reopenCurrentHome();
                 },
-                () -> HomePlugin.messages().error(admin, "name-input-cancelled")
+                () -> HomeMessages.error(admin, "Name input cancelled")
         );
     }
 
@@ -370,25 +366,23 @@ public class AdminMenu extends Menu {
         admin.closeInventory();
         HomePlugin.getInstance().getChatInputManager().awaitInput(
                 admin,
-                HomePlugin.messages().get("prompt-change-material"),
+                "&ePlease type the name of the new material for your home (EX: DIAMOND_BLOCK, GRASS, STONE, etc.)",
                 input -> {
                     Material newMaterial = Material.matchMaterial(input);
                     if (newMaterial == null) {
-                        HomePlugin.messages().error(admin, "home-material-invalid");
+                        HomeMessages.error(admin, "Failed to grab the material by that name");
                     } else {
                         Material oldMaterial = home.getMaterial();
                         home.setMaterial(newMaterial);
                         homeManager.update(home);
-                        HomePlugin.messages().success(
+                        HomeMessages.success(
                                 admin,
-                                "home-material-updated",
-                                "%old%", oldMaterial.name(),
-                                "%new%", newMaterial.name()
+                                "Successfully updated your home's material (" + oldMaterial.name() + " -> " + newMaterial.name() + ")"
                         );
                     }
                     reopenCurrentHome();
                 },
-                () -> HomePlugin.messages().error(admin, "material-input-cancelled")
+                () -> HomeMessages.error(admin, "Material input cancelled")
         );
     }
 
@@ -396,10 +390,10 @@ public class AdminMenu extends Menu {
         admin.closeInventory();
         HomePlugin.getInstance().getChatInputManager().awaitInput(
                 admin,
-                HomePlugin.messages().get("prompt-change-lore"),
+                "&ePlease enter the new lore for your home (Use | to separate lines)",
                 input -> {
                     if (input == null || input.trim().isEmpty()) {
-                        HomePlugin.messages().error(admin, "home-lore-empty");
+                        HomeMessages.error(admin, "Lore cannot be empty");
                         reopenCurrentHome();
                         return;
                     }
@@ -408,16 +402,16 @@ public class AdminMenu extends Menu {
                             .filter(line -> !line.isEmpty())
                             .toList();
                     if (lore.isEmpty()) {
-                        HomePlugin.messages().error(admin, "home-lore-min-lines");
+                        HomeMessages.error(admin, "Lore must contain at least one line");
                         reopenCurrentHome();
                         return;
                     }
                     home.setLore(lore);
                     homeManager.update(home);
-                    HomePlugin.messages().success(admin, "home-lore-updated", "%count%", String.valueOf(lore.size()));
+                    HomeMessages.success(admin, "Successfully updated your home's lore to " + lore.size() + " lines");
                     reopenCurrentHome();
                 },
-                () -> HomePlugin.messages().error(admin, "lore-input-cancelled")
+                () -> HomeMessages.error(admin, "Lore input cancelled")
         );
     }
 
@@ -425,44 +419,42 @@ public class AdminMenu extends Menu {
         Location oldLocation = home.getLocation();
         home.setLocation(admin.getLocation());
         homeManager.update(home);
-        HomePlugin.messages().success(
+        HomeMessages.success(
                 admin,
-                "home-location-updated",
-                "%old%", LocationUtil.format(oldLocation),
-                "%new%", LocationUtil.format(admin.getLocation())
+                "Successfully updated your home's location ("
+                        + LocationUtil.format(oldLocation) + " -> " + LocationUtil.format(admin.getLocation()) + ")"
         );
         reopenCurrentHome();
     }
 
     private void deleteHome(Home home) {
         admin.closeInventory();
-        String confirm = HomePlugin.messages().getOr("prompt-delete-confirm-value", "confirm");
         HomePlugin.getInstance().getChatInputManager().awaitInput(
                 admin,
-                HomePlugin.messages().get("prompt-delete-home", "%confirm%", confirm),
+                "&c&lWARNING: Are you sure you want to delete your home? This action is IRREVERSIBLE\n&7Type '&aconfirm&7' to confirm",
                 input -> {
-                    if (!input.equalsIgnoreCase(confirm)) {
-                        HomePlugin.messages().error(admin, "home-deletion-cancelled");
+                    if (!input.equalsIgnoreCase("confirm")) {
+                        HomeMessages.error(admin, "Home deletion cancelled");
                         reopenCurrentHome();
                         return;
                     }
                     String deletedName = home.getDisplayName();
                     homeManager.deleteHome(selectedTarget, deletedName);
-                    HomePlugin.messages().success(admin, "home-deleted", "%name%", deletedName);
+                    HomeMessages.success(admin, "Your home " + deletedName + " has been deleted");
                     openPlayerHomes(selectedTarget, 0);
                 },
-                () -> HomePlugin.messages().error(admin, "home-deletion-cancelled")
+                () -> HomeMessages.error(admin, "Home deletion cancelled")
         );
     }
 
     private void sendHomeInfo(Home home, OfflinePlayer target) {
-        admin.sendMessage(HomePlugin.messages().get("home-info-divider"));
+        admin.sendMessage(HomeMessages.color("&8&l&m----------------------------------------"));
         admin.sendMessage(ColorUtil.translate("&4&lAdmin Home Information"));
         admin.sendMessage(ColorUtil.translate("&7Owner: &f" + getOwnerDisplayName(target)));
         for (String line : homeManager.getInformationLines(home)) {
             admin.sendMessage(line);
         }
-        admin.sendMessage(HomePlugin.messages().get("home-info-divider"));
+        admin.sendMessage(HomeMessages.color("&8&l&m----------------------------------------"));
     }
 
     private void teleportAdminToHome(Home home) {
@@ -470,11 +462,7 @@ public class AdminMenu extends Menu {
         admin.teleport(home.getLocation());
         home.setLastUsedAt(System.currentTimeMillis());
         homeManager.update(home);
-        HomePlugin.messages().info(
-                admin,
-                "teleport-success-location",
-                "%location%", LocationUtil.format(home.getLocation())
-        );
+        HomeMessages.info(admin, "You have been teleported to " + LocationUtil.format(home.getLocation()));
     }
 
     private void reopenCurrentHome() {

@@ -6,6 +6,7 @@ import co.aikar.commands.annotation.CommandCompletion;
 import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.Syntax;
 import com.kartersanamo.core.util.LocationUtil;
+import com.kartersanamo.home.HomeMessages;
 import com.kartersanamo.home.HomePlugin;
 import com.kartersanamo.home.managers.HomeManager;
 import com.kartersanamo.home.models.Home;
@@ -26,7 +27,7 @@ public class MoveHomeCommand extends BaseCommand {
     @CommandCompletion("@homes")
     public void onMoveHome(Player player, String homeName) {
         if (!homeManager.exists(player.getUniqueId(), homeName)) {
-            HomePlugin.messages().error(player, "home-not-found-name", "%name%", homeName);
+            HomeMessages.error(player, "You do not have a home by the name of " + homeName);
             return;
         }
 
@@ -35,11 +36,10 @@ public class MoveHomeCommand extends BaseCommand {
         Location newLocation = player.getLocation();
         home.setLocation(newLocation);
         homeManager.update(home);
-        HomePlugin.messages().info(
+        HomeMessages.info(
                 player,
-                "home-location-updated",
-                "%old%", LocationUtil.format(oldLocation),
-                "%new%", LocationUtil.format(newLocation)
+                "Successfully updated your home's location ("
+                        + LocationUtil.format(oldLocation) + " -> " + LocationUtil.format(newLocation) + ")"
         );
         HomePlugin.config().playEffect(player, "effects.move-home");
     }

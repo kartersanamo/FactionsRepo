@@ -2,7 +2,7 @@ package com.kartersanamo.home.commands;
 
 import co.aikar.commands.BaseCommand;
 import co.aikar.commands.annotation.*;
-import com.kartersanamo.home.HomePlugin;
+import com.kartersanamo.home.HomeMessages;
 import com.kartersanamo.home.managers.HomeManager;
 import com.kartersanamo.home.menus.AdminMenu;
 import org.bukkit.entity.Player;
@@ -34,7 +34,7 @@ public class AdminHomesCommand extends BaseCommand {
 
         UUID targetId = homeManager.resolvePlayerUuid(targetName);
         if (targetId == null) {
-            HomePlugin.messages().error(admin, "player-not-found", "%player%", targetName);
+            HomeMessages.error(admin, "Player not found: " + targetName);
             return;
         }
         new AdminMenu(homeManager, admin, targetId).open(admin);
