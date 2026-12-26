@@ -45,6 +45,10 @@ public class RebootManager {
         return composeService(serverName) != null;
     }
 
+    public boolean isRebooting(String serverName) {
+        return serverName != null && (scheduled.containsKey(serverName) || restarting.contains(serverName));
+    }
+
 
     public int parseDurationSeconds(String raw) {
         Matcher matcher = DURATION.matcher(raw.trim());

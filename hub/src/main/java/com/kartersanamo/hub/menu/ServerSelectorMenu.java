@@ -4,6 +4,7 @@ import com.kartersanamo.core.menu.Menu;
 import com.kartersanamo.core.util.*;
 import com.kartersanamo.hub.realm.RealmClient;
 import com.kartersanamo.hub.realm.RealmStatus;
+import com.kartersanamo.hub.server.ServerStatus;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -19,6 +20,7 @@ public class ServerSelectorMenu extends Menu {
     public ServerSelectorMenu(Player player) {
         super("server-selector-menu", "Server Selector", 9);
         this.player = player;
+        ServerStatus.request(player);
         build();
     }
 
@@ -32,6 +34,8 @@ public class ServerSelectorMenu extends Menu {
         ItemStack factionsServer = new ItemBuilder(Material.NETHER_STAR)
                 .name(displayName)
                 .lore("&7",
+                        ServerStatus.lore("factions"),
+                        "&7",
                         "&fCompete to the top to be the victorious faction",
                         "&fas you discover the wilderness unknown.",
                         "&7",
@@ -60,6 +64,8 @@ public class ServerSelectorMenu extends Menu {
             ItemStack devServer1 = new ItemBuilder(Material.COMPASS)
                     .name(primaryColor + "Dev Server #1" + " " + ChatColor.GRAY + "(" + realm.version() + ")")
                     .lore("&7",
+                            ServerStatus.lore("dev-1"),
+                            "&7",
                             "&7This is the dev server #1 for factions. The",
                             "&7intended use of this server is for testing",
                             "&7changes and should not be used as a real server.",
@@ -75,6 +81,8 @@ public class ServerSelectorMenu extends Menu {
             ItemStack devServer2 = new ItemBuilder(Material.COMPASS)
                     .name(primaryColor + "Dev Server #2" + " " + ChatColor.GRAY + "(" + realm.version() + ")")
                     .lore("&7",
+                            ServerStatus.lore("dev-2"),
+                            "&7",
                             "&7This is the dev server #2 for factions. The",
                             "&7intended use of this server is for testing",
                             "&7changes and should not be used as a real server.",

@@ -6,6 +6,7 @@ import com.kartersanamo.hub.HubScoreboard;
 import com.kartersanamo.hub.HubTab;
 import com.kartersanamo.hub.item.HubItems;
 import com.kartersanamo.hub.realm.RealmClient;
+import com.kartersanamo.hub.server.ServerStatus;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -63,6 +64,7 @@ public class PlayerJoinListener implements Listener {
                 () -> {
                     BungeeUtil.refreshPlayerCounts();
                     RealmClient.request();
+                    ServerStatus.request(player);
                 },
                 20L
         );
