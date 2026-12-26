@@ -33,7 +33,8 @@ public class ServerSelectorMenu extends Menu {
         String joinFooterLine1 = ChatColor.WHITE + "Click to join " + primaryColor + realm.game() + ChatColor.GRAY + ": " + secondaryColor + realm.theme();
         ItemStack factionsServer = new ItemBuilder(Material.NETHER_STAR)
                 .name(displayName)
-                .lore("&7",
+                .lore(ServerStatus.lore("factions"),
+                        "&7",
                         "&fCompete to the top to be the victorious faction",
                         "&fas you discover the wilderness unknown.",
                         "&7",
@@ -50,7 +51,6 @@ public class ServerSelectorMenu extends Menu {
                         primaryColor + "" + ChatColor.BOLD + "| " + secondaryColor + "Competitive FTop Rewards",
                         "&7",
                         ChatColor.WHITE + "Age: " + TimeUtil.formatAge(realm.startedAt()),
-                        ServerStatus.lore("factions"),
                         "&7",
                         joinFooterLine1,
                         joinFooterLine2("factions"))
@@ -62,12 +62,11 @@ public class ServerSelectorMenu extends Menu {
         if (player.hasPermission("hub.server.dev1")) {
             ItemStack devServer1 = new ItemBuilder(Material.COMPASS)
                     .name(primaryColor + "Dev Server #1" + " " + ChatColor.GRAY + "(" + realm.version() + ")")
-                    .lore("&7",
+                    .lore(ServerStatus.lore("dev-1"),
+                            "&7",
                             "&7This is the dev server #1 for factions. The",
                             "&7intended use of this server is for testing",
                             "&7changes and should not be used as a real server.",
-                            "&7",
-                            ServerStatus.lore("dev-1"),
                             "&7",
                             joinFooterLine1,
                             joinFooterLine2("dev-1"))
@@ -79,12 +78,11 @@ public class ServerSelectorMenu extends Menu {
         if (player.hasPermission("hub.server.dev2")) {
             ItemStack devServer2 = new ItemBuilder(Material.COMPASS)
                     .name(primaryColor + "Dev Server #2" + " " + ChatColor.GRAY + "(" + realm.version() + ")")
-                    .lore("&7",
+                    .lore(ServerStatus.lore("dev-2"),
+                            "&7",
                             "&7This is the dev server #2 for factions. The",
                             "&7intended use of this server is for testing",
                             "&7changes and should not be used as a real server.",
-                            "&7",
-                            ServerStatus.lore("dev-2"),
                             "&7",
                             joinFooterLine1,
                             joinFooterLine2("dev-2"))
