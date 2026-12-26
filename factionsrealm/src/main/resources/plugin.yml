@@ -1,0 +1,6 @@
+name: FactionsRealm
+version: 1.0.0
+main: com.kartersanamo.factionsrealm.FactionsRealmPlugin
+author: Karter Sanamo
+description: Factions realm identity, map age, and grace.
+depend: [ Core ]

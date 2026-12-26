@@ -65,9 +65,9 @@ public final class ChatUtil {
             return null;
         }
         if (privacy < 0 || (terms >= 0 && terms < privacy)) {
-            return new Match(terms, "terms of service".length(), ServerBrandingUtil.getTermsOfService());
+            return new Match(terms, "terms of service".length(), Brand.getTermsOfService());
         }
-        return new Match(privacy, "privacy policy".length(), ServerBrandingUtil.getPrivacyPolicy());
+        return new Match(privacy, "privacy policy".length(), Brand.getPrivacyPolicy());
     }
 
     private static int indexOfIgnoreCase(String text, String phrase) {

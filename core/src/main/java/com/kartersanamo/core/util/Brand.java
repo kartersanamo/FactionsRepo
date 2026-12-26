@@ -3,7 +3,7 @@ package com.kartersanamo.core.util;
 import lombok.Getter;
 import org.bukkit.ChatColor;
 
-public final class ServerBrandingUtil {
+public final class Brand {
 
     @Getter
     private static final ChatColor primaryColor = ChatColor.GREEN;
@@ -44,7 +44,7 @@ public final class ServerBrandingUtil {
     }
 
     // Prevent instantiation
-    private ServerBrandingUtil() {
+    private Brand() {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
     }
 }

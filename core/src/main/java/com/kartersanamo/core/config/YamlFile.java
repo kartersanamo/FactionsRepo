@@ -91,6 +91,14 @@ public class YamlFile {
         return Math.max(min, Math.min(max, getInt(path, def)));
     }
 
+    public long getLong(String path) {
+        return config.getLong(path);
+    }
+
+    public long getLong(String path, long def) {
+        return config.getLong(path, def);
+    }
+
     public boolean getBoolean(String path) {
         return config.getBoolean(path);
     }

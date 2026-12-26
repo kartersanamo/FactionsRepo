@@ -19,7 +19,7 @@ Main class: `com.kartersanamo.hub.HubPlugin`.
 
 On join, Hub sends `welcome-messages` with `%player%` and branding placeholders, clears the inventory, and gives
 `HubItems.SERVER_SELECTOR` in slot 4. "terms of service" and "privacy policy" in that message open the URLs from
-`ServerBrandingUtil`. Items are identified with Core NBT ids, not material type.
+`Brand`. Items are identified with Core NBT ids, not material type.
 
 ## Custom items
 
@@ -43,3 +43,7 @@ HubItems.SERVER_SELECTOR.give(player, 4);
 
 The selector menu sends players to Bungee servers `dev-1` and `dev-2` with `BungeeUtil.connect`. Those names must match
 the proxy config.
+
+Factions age and identity come from `FactionsRealm` on the backend named by `factions-server` (default `dev-1`). Hub
+forwards a query on channel `FactionsRealm` and caches the last reply in `config.yml` under `realm-cache`. A player must
+be online on that backend for a live refresh. Install `FactionsRealm.jar` on factions/dev, not on Hub.

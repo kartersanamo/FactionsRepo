@@ -8,6 +8,7 @@ import com.kartersanamo.hub.listeners.DoubleJumpListener;
 import com.kartersanamo.hub.listeners.PlayerJoinListener;
 import com.kartersanamo.hub.listeners.PlayerListener;
 import com.kartersanamo.hub.listeners.WorldListener;
+import com.kartersanamo.hub.realm.RealmClient;
 import lombok.Getter;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -44,6 +45,7 @@ public class HubPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new DoubleJumpListener(), this);
 
         getServer().getWorlds().forEach(this::correctWeather);
+        RealmClient.start(this);
         getServer().getScheduler().runTaskTimer(this, this::refreshScoreboards, 40L, 40L);
 
         getLogger().info("Hub has been enabled!");

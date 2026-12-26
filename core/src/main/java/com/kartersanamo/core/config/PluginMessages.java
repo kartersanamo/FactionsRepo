@@ -1,9 +1,9 @@
 package com.kartersanamo.core.config;
 
+import com.kartersanamo.core.util.Brand;
 import com.kartersanamo.core.util.ChatUtil;
 import com.kartersanamo.core.util.ColorUtil;
 import com.kartersanamo.core.util.PlaceholderUtil;
-import com.kartersanamo.core.util.ServerBrandingUtil;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
@@ -131,7 +131,7 @@ public final class PluginMessages {
     private String apply(String template, String... placeholders) {
         return ColorUtil.translate(PlaceholderUtil.replace(
                 PlaceholderUtil.replace(template, placeholders),
-                ServerBrandingUtil.placeholders()
+                Brand.placeholders()
         ));
     }
 }

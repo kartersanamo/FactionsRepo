@@ -1,0 +1,13 @@
+hub-server: hub
+
+identity:
+  game: Factions
+  theme: Nature
+  version: "1.8.9"
+
+map:
+  # Unix millis. 0 stamps the current time on first enable.
+  started-at: 0
+
+grace:
+  duration-hours: 24

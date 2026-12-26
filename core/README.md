@@ -34,7 +34,7 @@ HomePlugin.config().playEffect(player, "effects.set-home");
 
 Reload both with `pluginConfig.reload()` and `pluginMessages.reload()`. Player data files can use `new YamlFile(plugin, "homes/" + uuid + ".yml")` without a jar resource.
 
-Call-site placeholders are applied first, then `ServerBrandingUtil` values (`%p_color%`, `%s_color%`, `%server%`,
+Call-site placeholders are applied first, then `Brand` values (`%p_color%`, `%s_color%`, `%server%`,
 `%website%`, `%discord%`, and the rest). A call-site `%server%` therefore still wins for connect messages. `send` /
 `sendList` make the phrases "terms of service" and "privacy policy" open the branding URLs.
 
@@ -138,6 +138,13 @@ BungeeUtil.connect(player, "dev-1");
 
 This uses the plugin-messaging `Connect` subchannel. Do not dispatch `/server` or a proxy command from Bukkit.
 
-| Class        | Purpose                                 |
-|--------------|-----------------------------------------|
-| `BungeeUtil` | Register the channel and send `Connect` |
+Backends can also `Forward` a payload to another Bungee server. The target plugin listens on the forwarded channel name.
+At least one player must be online on the sending server, and one on the target server.
+
+```java
+BungeeUtil.forward("hub", "FactionsRealm", payload);
+```
+
+| Class        | Purpose                                             |
+|--------------|-----------------------------------------------------|
+| `BungeeUtil` | Register the channel, send `Connect`, and `Forward` |

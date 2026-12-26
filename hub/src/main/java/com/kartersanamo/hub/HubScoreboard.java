@@ -1,7 +1,7 @@
 package com.kartersanamo.hub;
 
 import com.kartersanamo.core.util.BungeeUtil;
-import com.kartersanamo.core.util.ServerBrandingUtil;
+import com.kartersanamo.core.util.Brand;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -67,10 +67,10 @@ public class HubScoreboard {
     private static Scoreboard createBoard(Player player) {
         ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
         Scoreboard board = scoreboardManager.getNewScoreboard();
-        ChatColor primaryColor = ServerBrandingUtil.getPrimaryColor();
+        ChatColor primaryColor = Brand.getPrimaryColor();
 
         Objective objective = board.registerNewObjective(OBJECTIVE_NAME, "dummy");
-        objective.setDisplayName(primaryColor + "" + ChatColor.BOLD + ServerBrandingUtil.getServerName());
+        objective.setDisplayName(primaryColor + "" + ChatColor.BOLD + Brand.getServerName());
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         for (int line = 1; line <= LINE_COUNT; line++) {
@@ -85,8 +85,8 @@ public class HubScoreboard {
     }
 
     private static void updateLines(Player player, Scoreboard board) {
-        ChatColor primaryColor = ServerBrandingUtil.getPrimaryColor();
-        ChatColor secondaryColor = ServerBrandingUtil.getSecondaryColor();
+        ChatColor primaryColor = Brand.getPrimaryColor();
+        ChatColor secondaryColor = Brand.getSecondaryColor();
 
         setLine(board, 10, secondaryColor + "" + ChatColor.BOLD + player.getName());
         setLine(board, 9, primaryColor + " | Rank: " + ChatColor.WHITE + "Developer");
@@ -97,7 +97,7 @@ public class HubScoreboard {
         setLine(board, 4, primaryColor + " | Dev 1: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("dev-1"));
         setLine(board, 3, primaryColor + " | Dev 2: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("dev-2"));
         setLine(board, 2, ChatColor.WHITE + "");
-        setLine(board, 1, ChatColor.GRAY + ServerBrandingUtil.getServerIP());
+        setLine(board, 1, ChatColor.GRAY + Brand.getServerIP());
     }
 
     private static void setLine(Scoreboard board, int line, String text) {

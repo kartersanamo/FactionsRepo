@@ -89,6 +89,38 @@ public final class BungeeUtil implements PluginMessageListener {
         send(plugin, player, "PlayerCount", server);
     }
 
+    public static boolean forward(String targetServer, String channel, byte[] data) {
+        return forward(CorePlugin.getInstance(), targetServer, channel, data);
+    }
+
+    public static boolean forward(Plugin plugin, String targetServer, String channel, byte[] data) {
+        if (plugin == null) {
+            return false;
+        }
+        return forward(plugin, firstOnlinePlayer(plugin), targetServer, channel, data);
+    }
+
+    public static boolean forward(Plugin plugin, Player player, String targetServer, String channel, byte[] data) {
+        if (plugin == null || player == null || targetServer == null || targetServer.isEmpty()
+                || channel == null || channel.isEmpty() || data == null) {
+            return false;
+        }
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        DataOutputStream out = new DataOutputStream(bytes);
+        try {
+            out.writeUTF("Forward");
+            out.writeUTF(targetServer);
+            out.writeUTF(channel);
+            out.writeShort(data.length);
+            out.write(data);
+        } catch (IOException exception) {
+            plugin.getLogger().log(Level.WARNING, "Failed to forward BungeeCord plugin message", exception);
+            return false;
+        }
+        player.sendPluginMessage(plugin, CHANNEL, bytes.toByteArray());
+        return true;
+    }
+
     public static boolean connect(Player player, String server) {
         return connect(CorePlugin.getInstance(), player, server);
     }

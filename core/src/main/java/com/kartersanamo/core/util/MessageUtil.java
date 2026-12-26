@@ -9,12 +9,12 @@ public final class MessageUtil {
     }
 
     public static String prefix(String message, Object... args) {
-        return ServerBrandingUtil.getSecondaryColor() + "" + ChatColor.BOLD + "[!] "
-                + ServerBrandingUtil.getPrimaryColor() + String.format(message, args);
+        return Brand.getSecondaryColor() + "" + ChatColor.BOLD + "[!] "
+                + Brand.getPrimaryColor() + String.format(message, args);
     }
 
     public static String error(String message, Object... args) {
-        return ServerBrandingUtil.getErrorColor() + "" + ChatColor.BOLD + "[!] "
-                + ServerBrandingUtil.getErrorColor() + String.format(message, args);
+        return Brand.getErrorColor() + "" + ChatColor.BOLD + "[!] "
+                + Brand.getErrorColor() + String.format(message, args);
     }
 }
