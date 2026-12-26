@@ -2,7 +2,8 @@
 
 BungeeCord/Waterfall proxy plugin: `/reboot` for `dev-1` and `dev-2`, plus a per-server player return queue.
 
-This module does **not** talk to Docker. The proxy writes an allowlisted request file; a host-side watcher restarts the matching Compose service.
+This module does **not** talk to Docker. The proxy writes an allowlisted request file; a host-coinFlipSide watcher
+restarts the matching Compose service.
 
 ## Build
 

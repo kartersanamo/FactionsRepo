@@ -13,21 +13,14 @@ public enum FactionRole {
     }
 
     public String prefix() {
-        switch (this) {
-            case LEADER:
-                return "***";
-            case COLEADER:
-                return "**";
-            case MOD:
-                return "*";
-            case MEMBER:
-                return "+";
-            case RECRUIT:
-                return "-";
-            case ALT:
-            default:
-                return "";
-        }
+        return switch (this) {
+            case LEADER -> "***";
+            case COLEADER -> "**";
+            case MOD -> "*";
+            case MEMBER -> "+";
+            case RECRUIT -> "-";
+            default -> "";
+        };
     }
 
     public boolean canInvite() {

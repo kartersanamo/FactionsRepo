@@ -10,11 +10,11 @@ public final class MessageUtil {
 
     public static String prefix(String message, Object... args) {
         return Brand.getSecondaryColor() + "" + ChatColor.BOLD + "[!] "
-                + Brand.getPrimaryColor() + String.format(message, args);
+                + Brand.getPrimaryColor() + String.format(ColorUtil.translate(message), args);
     }
 
     public static String error(String message, Object... args) {
         return Brand.getErrorColor() + "" + ChatColor.BOLD + "[!] "
-                + Brand.getErrorColor() + String.format(message, args);
+                + Brand.getErrorColor() + String.format(ColorUtil.translate(message), args);
     }
 }

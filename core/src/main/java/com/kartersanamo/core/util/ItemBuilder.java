@@ -1,13 +1,17 @@
 package com.kartersanamo.core.util;
 
 import org.bukkit.Material;
+import org.bukkit.Skin;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.SkullMeta;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class ItemBuilder {
 
@@ -80,6 +84,32 @@ public class ItemBuilder {
         if (meta != null) {
             meta.spigot().setUnbreakable(unbreakable);
         }
+        return this;
+    }
+
+    public ItemBuilder texture(String texture) {
+        return texture(texture, null);
+    }
+
+    public ItemBuilder texture(Skin skin) {
+        if (skin == null || skin.isEmpty()) {
+            return this;
+        }
+        return texture(skin.getData(), skin.getSignature());
+    }
+
+    private ItemBuilder texture(String texture, String signature) {
+        if (meta == null || texture == null || texture.isEmpty()) {
+            return this;
+        }
+        if (item.getType() != Material.SKULL_ITEM || !(meta instanceof SkullMeta)) {
+            return this;
+        }
+
+        item.setDurability((short) 3);
+
+        UUID textureId = UUID.nameUUIDFromBytes(texture.getBytes(StandardCharsets.UTF_8));
+        ((SkullMeta) meta).setOwner("CustomHead", textureId, new Skin(texture, signature));
         return this;
     }
 

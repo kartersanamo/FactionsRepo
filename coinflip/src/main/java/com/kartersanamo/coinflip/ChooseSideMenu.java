@@ -1,0 +1,45 @@
+package com.kartersanamo.coinflip;
+
+import com.kartersanamo.core.menu.Menu;
+import com.kartersanamo.core.util.Brand;
+import com.kartersanamo.core.util.ItemBuilder;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+public class ChooseSideMenu extends Menu {
+    private final CoinFlipManager coinFlipManager;
+    private final Player creator;
+    private final int wager;
+
+    public ChooseSideMenu(CoinFlipManager coinFlipManager, Player creator, int wager) {
+        super(
+                "coinflip_choose_side",
+                "Choose a CoinFlipSide",
+                9
+        );
+        this.coinFlipManager = coinFlipManager;
+        this.creator = creator;
+        this.wager = wager;
+        build();
+    }
+
+    private void build() {
+        ItemStack heads = new ItemBuilder(Material.DIAMOND)
+                .name(Brand.getPrimaryColor() + "Heads")
+                .lore("&7Click here to choose heads as your option",
+                        "&7in the coinflip!")
+                .glow()
+                .build();
+        ItemStack tails = new ItemBuilder(Material.EMERALD)
+                .name(Brand.getPrimaryColor() + "Tails")
+                .lore("&7Click here to choose tails as your option",
+                        "&7in the coinflip!")
+                .glow()
+                .build();
+        setItem(3, heads);
+        setItem(4, tails);
+        setClickHandler(3, _ -> coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.HEADS));
+        setClickHandler(4, _ -> coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.TAILS));
+    }
+}

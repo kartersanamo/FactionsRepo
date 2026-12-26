@@ -1,0 +1,49 @@
+package com.kartersanamo.coinflip;
+
+import com.kartersanamo.core.menu.Menu;
+import com.kartersanamo.core.util.ItemBuilder;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+public class QueueMenu extends Menu {
+    private final CoinFlipManager coinFlipManager;
+
+    public QueueMenu(CoinFlipManager coinFlipManager) {
+        super(
+                "coinflip_queue",
+                "Coinflip Queue",
+                Math.max(1, (coinFlipManager.getAll().size() + 8) / 9) * 9
+        );
+        this.coinFlipManager = coinFlipManager;
+        build();
+    }
+
+    private void build() {
+        int slot = 0;
+        for (CoinFlip coinFlip : coinFlipManager.getAll()) {
+            Player creator = coinFlip.getCreator();
+            ItemStack item = new ItemBuilder(Material.SKULL)
+                    .name("&f" + creator)
+                    .lore("&f",
+                            "&e&lWager Amount",
+                            " &7$" + coinFlip.getWager(),
+                            "&7",
+                            "&e&lChosen CoinFlipSide",
+                            " &7" + coinFlip.getCoinFlipSide().name(),
+                            "&8",
+                            "&e&lWin/Loss Ratio", // TODO: Implement W/L Ratio
+                            " &70.00 (&a0&7:&c0&f)",
+                            "&9",
+                            "&a&lWin/Loss Amount",
+                            " &a0&7/&c0",
+                            "&7",
+                            "&7Click me to accept this coin flip wager.")
+                    .texture(creator.getSkin())
+                    .build();
+            setItem(slot, item);
+            setClickHandler(slot, event -> coinFlipManager.tryAccept(coinFlip, event.getWhoClicked()));
+            slot++;
+        }
+    }
+}
