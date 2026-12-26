@@ -12,6 +12,9 @@ import org.bukkit.inventory.ItemStack;
 
 public class ServerSelectorMenu extends Menu {
     private final Player player;
+    private final static int FACTIONS_ITEM_SLOT = 4;
+    private final static int DEV_1_ITEM_SLOT = 0;
+    private final static int DEV_2_ITEM_SLOT = 1;
 
     public ServerSelectorMenu(Player player) {
         super("server-selector-menu", "Server Selector", 9);
@@ -50,8 +53,8 @@ public class ServerSelectorMenu extends Menu {
                         joinFooterLine2("factions"))
                 .build();
 
-        setItem(4, factionsServer);
-        setClickHandler(4, event -> connectPlayer(event, "factions"));
+        setItem(FACTIONS_ITEM_SLOT, factionsServer);
+        setClickHandler(FACTIONS_ITEM_SLOT, event -> connectPlayer(event, "factions"));
 
         if (player.hasPermission("hub.server.dev1")) {
             ItemStack devServer1 = new ItemBuilder(Material.COMPASS)
@@ -64,8 +67,8 @@ public class ServerSelectorMenu extends Menu {
                             joinFooterLine1,
                             joinFooterLine2("dev-1"))
                     .build();
-            setItem(7, devServer1);
-            setClickHandler(7, event -> connectPlayer(event, "dev-1"));
+            setItem(DEV_1_ITEM_SLOT, devServer1);
+            setClickHandler(DEV_1_ITEM_SLOT, event -> connectPlayer(event, "dev-1"));
         }
 
         if (player.hasPermission("hub.server.dev2")) {
@@ -79,8 +82,8 @@ public class ServerSelectorMenu extends Menu {
                             joinFooterLine1,
                             joinFooterLine2("dev-2"))
                     .build();
-            setItem(8, devServer2);
-            setClickHandler(8, event -> connectPlayer(event, "dev-2"));
+            setItem(DEV_2_ITEM_SLOT, devServer2);
+            setClickHandler(DEV_2_ITEM_SLOT, event -> connectPlayer(event, "dev-2"));
         }
     }
 
