@@ -1,11 +1,12 @@
 package com.kartersanamo.hub.realm;
 
-import com.kartersanamo.core.util.BungeeUtil;
 import com.kartersanamo.hub.HubPlugin;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 
+import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
 import java.util.logging.Level;
 
@@ -18,6 +19,7 @@ public final class RealmClient implements PluginMessageListener {
 
     public static void start(HubPlugin plugin) {
         loadCache(plugin);
+        plugin.getServer().getMessenger().registerOutgoingPluginChannel(plugin, RealmMessages.CHANNEL);
         plugin.getServer().getMessenger().registerIncomingPluginChannel(plugin, RealmMessages.CHANNEL, new RealmClient());
         plugin.getServer().getScheduler().runTaskTimer(plugin, RealmClient::request, 40L, 40L);
     }
@@ -27,14 +29,19 @@ public final class RealmClient implements PluginMessageListener {
     }
 
     public static void request() {
+        request(firstOnlinePlayer());
+    }
+
+    public static void request(Player player) {
         HubPlugin plugin = HubPlugin.getInstance();
-        if (plugin == null) {
+        if (plugin == null || player == null) {
             return;
         }
-        String factionsServer = HubPlugin.config().getString("factions-server", "dev-1");
-        String hubServer = HubPlugin.config().getString("hub-server", "hub");
         try {
-            BungeeUtil.forward(factionsServer, RealmMessages.CHANNEL, RealmMessages.query(hubServer));
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            DataOutputStream out = new DataOutputStream(bytes);
+            out.writeUTF(RealmMessages.QUERY);
+            player.sendPluginMessage(plugin, RealmMessages.CHANNEL, bytes.toByteArray());
         } catch (IOException exception) {
             plugin.getLogger().log(Level.WARNING, "Failed to query factions realm", exception);
         }
@@ -67,6 +74,17 @@ public final class RealmClient implements PluginMessageListener {
                 plugin.getLogger().log(Level.WARNING, "Failed to read realm status", exception);
             }
         }
+    }
+
+    private static Player firstOnlinePlayer() {
+        HubPlugin plugin = HubPlugin.getInstance();
+        if (plugin == null) {
+            return null;
+        }
+        for (Player player : plugin.getServer().getOnlinePlayers()) {
+            return player;
+        }
+        return null;
     }
 
     private static void loadCache(HubPlugin plugin) {

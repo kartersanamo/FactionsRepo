@@ -25,8 +25,7 @@ final class RealmStatusListener implements PluginMessageListener {
             if (!RealmMessages.QUERY.equals(in.readUTF())) {
                 return;
             }
-            String replyTo = in.readUTF();
-            plugin.replyStatus(player, replyTo);
+            plugin.publishStatus(player);
         } catch (IOException exception) {
             plugin.getLogger().log(Level.WARNING, "Failed to read realm query", exception);
         }

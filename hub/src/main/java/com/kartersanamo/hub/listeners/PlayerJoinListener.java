@@ -63,7 +63,7 @@ public class PlayerJoinListener implements Listener {
                 HubPlugin.getInstance(),
                 () -> {
                     BungeeUtil.refreshPlayerCounts();
-                    RealmClient.request();
+                    RealmClient.request(player);
                     ServerStatus.request(player);
                 },
                 20L

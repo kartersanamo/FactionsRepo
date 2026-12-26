@@ -1,4 +1,5 @@
 hub-server: hub
+factions-server: factions
 permission: network.reboot
 min-duration-seconds: 1
 max-duration-seconds: 21600

@@ -21,6 +21,7 @@ public class ServerSelectorMenu extends Menu {
         super("server-selector-menu", "Server Selector", 9);
         this.player = player;
         ServerStatus.request(player);
+        RealmClient.request(player);
         build();
     }
 

@@ -1,8 +1,6 @@
 package com.kartersanamo.factionsrealm;
 
-import com.kartersanamo.core.CorePlugin;
 import com.kartersanamo.core.config.PluginConfig;
-import com.kartersanamo.core.util.BungeeUtil;
 import lombok.Getter;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -24,7 +22,6 @@ public class FactionsRealmPlugin extends JavaPlugin implements Listener {
     private String version;
     private long startedAt;
     private long graceEndsAt;
-    private String hubServer;
 
     public static FactionsRealmPlugin getInstance() {
         return plugin;
@@ -45,8 +42,10 @@ public class FactionsRealmPlugin extends JavaPlugin implements Listener {
         loadRealm();
         stampStartIfNeeded();
 
+        getServer().getMessenger().registerOutgoingPluginChannel(this, RealmMessages.CHANNEL);
         getServer().getMessenger().registerIncomingPluginChannel(this, RealmMessages.CHANNEL, new RealmStatusListener(this));
         getServer().getPluginManager().registerEvents(this, this);
+        getServer().getScheduler().runTaskTimer(this, this::publishStatus, 20L, 40L);
 
         getLogger().info("FactionsRealm has been enabled!");
     }
@@ -63,26 +62,39 @@ public class FactionsRealmPlugin extends JavaPlugin implements Listener {
         return Math.max(0L, System.currentTimeMillis() - startedAt);
     }
 
-    void replyStatus(Player player, String targetServer) {
-        if (targetServer == null || targetServer.isEmpty()) {
+    void publishStatus() {
+        Player player = firstOnlinePlayer();
+        if (player == null) {
+            return;
+        }
+        publishStatus(player);
+    }
+
+    void publishStatus(Player player) {
+        if (player == null) {
             return;
         }
         try {
-            byte[] payload = RealmMessages.status(game, theme, version, startedAt, graceEndsAt);
-            BungeeUtil.forward(CorePlugin.getInstance(), player, targetServer, RealmMessages.CHANNEL, payload);
+            player.sendPluginMessage(this, RealmMessages.CHANNEL, RealmMessages.status(game, theme, version, startedAt, graceEndsAt));
         } catch (IOException exception) {
-            getLogger().log(Level.WARNING, "Failed to write realm status", exception);
+            getLogger().log(Level.WARNING, "Failed to publish realm status", exception);
         }
     }
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
-        getServer().getScheduler().runTaskLater(this, () -> replyStatus(player, hubServer), 20L);
+        getServer().getScheduler().runTaskLater(this, () -> publishStatus(player), 20L);
+    }
+
+    private Player firstOnlinePlayer() {
+        for (Player player : getServer().getOnlinePlayers()) {
+            return player;
+        }
+        return null;
     }
 
     private void loadRealm() {
-        hubServer = pluginConfig.getString("hub-server", "hub");
         game = pluginConfig.getString("identity.game", "Factions");
         theme = pluginConfig.getString("identity.theme", "Nature");
         version = pluginConfig.getString("identity.version", "1.8.9");

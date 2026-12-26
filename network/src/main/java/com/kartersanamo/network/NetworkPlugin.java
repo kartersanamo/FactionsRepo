@@ -53,6 +53,7 @@ public class NetworkPlugin extends Plugin {
         getProxy().getPluginManager().registerListener(this, new RebootListener(this, rebootManager, serverManager));
         getProxy().getPluginManager().registerListener(this, new MOTDListener(this, rebootManager));
         new ServerStatusService(this, rebootManager).start();
+        new RealmStatusService(this).start();
         rebootManager.recoverQueues();
         rebootManager.startSchedulePolling();
         getLogger().info("Network reboot command registered.");
