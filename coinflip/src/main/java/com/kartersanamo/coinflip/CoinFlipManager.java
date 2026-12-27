@@ -69,6 +69,12 @@ public class CoinFlipManager {
             clicker.sendMessage(CoinFlipPlugin.prefix("You cannot accept your own coin flip!"));
             return;
         }
+        if (coinFlip.getOpponent() != null) {
+            clicker.sendMessage(CoinFlipPlugin.prefix("This coin flip has already been accepted!"));
+            QueueMenu menu = new QueueMenu(this);
+            menu.open(clicker);
+            return;
+        }
         coinFlip.accept(clicker);
     }
 
