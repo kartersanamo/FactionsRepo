@@ -62,7 +62,8 @@ Economy: `money`, `power`, `powerboost`, `points`, `tnt`, `tntfill`, `vault`, `c
 
 Info: `show`/`who`, `help`, `list`, `top`, `desc`, `tag`, `rules`, `announce`, `chat`, `scoreboard`, `logins`, `logs`, `status`, `version`
 
-Admin: `saveall`, `reload`, `bypass`, `chatspy`, `config`, `debug`, `grace`, `permanent`, `strikes`
+Admin: `saveall`, `reload`, `bypass`, `chatspy`, `config`, `debug`, `grace`, `permanent`, `strikes`,
+`/factioncore view|regen`
 
 Misc: `bundle`
 

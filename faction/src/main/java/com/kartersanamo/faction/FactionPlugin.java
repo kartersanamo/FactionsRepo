@@ -2,6 +2,7 @@ package com.kartersanamo.faction;
 
 import co.aikar.commands.BaseCommand;
 import co.aikar.commands.BukkitCommandManager;
+import com.kartersanamo.faction.commands.FactionCoreCommand;
 import com.kartersanamo.faction.commands.faction.admin.*;
 import com.kartersanamo.faction.commands.faction.claim.*;
 import com.kartersanamo.faction.commands.faction.economy.*;
@@ -121,7 +122,8 @@ public class FactionPlugin extends JavaPlugin {
                 new GraceSubCommand(factionSystem),
                 new PermanentSubCommand(factionSystem),
                 new StrikesSubCommand(factionSystem),
-                new BundleSubCommand(factionSystem)
+                new BundleSubCommand(factionSystem),
+                new FactionCoreCommand(factionSystem)
         );
     }
 

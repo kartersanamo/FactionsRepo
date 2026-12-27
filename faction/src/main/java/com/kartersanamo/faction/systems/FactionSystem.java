@@ -459,6 +459,14 @@ public class FactionSystem {
         return cores.formatRemaining(faction.getCoreRaidCooldown());
     }
 
+    public boolean restoreCore(Faction faction) {
+        return cores.restoreCore(faction);
+    }
+
+    public Location getCoreBlockLocation(Faction faction) {
+        return faction == null ? null : cores.toBlockLocation(faction.getCoreLocation());
+    }
+
     public FactionResult setPowerBoost(Faction faction, int boost) {
         return economy.setPowerBoost(faction, boost);
     }

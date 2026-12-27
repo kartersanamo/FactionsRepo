@@ -224,11 +224,20 @@ public class CoreService {
 
     public void restoreCores() {
         for (Faction faction : registry.getAllFactions()) {
-            Location location = toBlockLocation(faction.getCoreLocation());
-            if (location != null) {
-                location.getBlock().setType(Material.BEACON);
-            }
+            restoreCore(faction);
         }
+    }
+
+    public boolean restoreCore(Faction faction) {
+        if (faction == null || !faction.hasCorePlaced()) {
+            return false;
+        }
+        Location location = toBlockLocation(faction.getCoreLocation());
+        if (location == null) {
+            return false;
+        }
+        location.getBlock().setType(Material.BEACON);
+        return true;
     }
 
     public void removeCoreItems(Player player) {
