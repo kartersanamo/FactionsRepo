@@ -5,7 +5,7 @@ import co.aikar.commands.annotation.*;
 import com.kartersanamo.economy.Economy;
 import org.bukkit.entity.Player;
 
-@CommandAlias("coinflip")
+@CommandAlias("coinflip|cf")
 @CommandPermission("coinflip.commands.coinflip")
 public class CoinFlipCommand extends BaseCommand {
     private final CoinFlipManager coinFlipManager;
