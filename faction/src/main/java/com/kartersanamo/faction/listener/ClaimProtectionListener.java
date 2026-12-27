@@ -1,6 +1,7 @@
 package com.kartersanamo.faction.listener;
 
 import com.kartersanamo.faction.model.ChunkClaim;
+import com.kartersanamo.faction.systems.FactionSystem;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -8,7 +9,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import com.kartersanamo.faction.systems.FactionSystem;
 
 public class ClaimProtectionListener implements Listener {
     private final FactionSystem factionSystem;
@@ -36,6 +36,9 @@ public class ClaimProtectionListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onInteract(PlayerInteractEvent event) {
         if (event.getClickedBlock() == null) {
+            return;
+        }
+        if (factionSystem.isFactionCoreBlock(event.getClickedBlock().getLocation())) {
             return;
         }
         if (!canBuild(event.getPlayer(), ChunkClaim.from(event.getClickedBlock().getLocation()))) {

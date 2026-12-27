@@ -10,7 +10,7 @@ public class Faction {
     private int power;
     private int maxPower;
     private int powerBoost;
-    private int points;
+    private double points;
     private int tnt;
     private int strikes;
     private int maxVaults;
@@ -30,6 +30,9 @@ public class Faction {
     private Set<String> claims;
     private String baseClaimKey;
     private NamedLocation home;
+    private NamedLocation coreLocation;
+    private long corePlacedAt;
+    private long coreRaidCooldown;
     private Map<String, NamedLocation> warps;
 
     public Faction(UUID id, FactionPlayer owner, String name) {
@@ -110,12 +113,19 @@ public class Faction {
         this.powerBoost = powerBoost;
     }
 
-    public int getPoints() {
+    public static String formatPoints(double points) {
+        if (Math.abs(points - Math.rint(points)) < 0.001D) {
+            return String.valueOf((long) Math.rint(points));
+        }
+        return String.format(java.util.Locale.US, "%.1f", points);
+    }
+
+    public double getPoints() {
         return points;
     }
 
-    public void setPoints(int points) {
-        this.points = points;
+    public void setPoints(double points) {
+        this.points = Math.max(0D, points);
     }
 
     public int getTnt() {
@@ -270,6 +280,34 @@ public class Faction {
         this.home = home;
     }
 
+    public NamedLocation getCoreLocation() {
+        return coreLocation;
+    }
+
+    public void setCoreLocation(NamedLocation coreLocation) {
+        this.coreLocation = coreLocation;
+    }
+
+    public boolean hasCorePlaced() {
+        return coreLocation != null;
+    }
+
+    public long getCorePlacedAt() {
+        return corePlacedAt;
+    }
+
+    public void setCorePlacedAt(long corePlacedAt) {
+        this.corePlacedAt = corePlacedAt;
+    }
+
+    public long getCoreRaidCooldown() {
+        return coreRaidCooldown;
+    }
+
+    public void setCoreRaidCooldown(long coreRaidCooldown) {
+        this.coreRaidCooldown = coreRaidCooldown;
+    }
+
     public Map<String, NamedLocation> getWarps() {
         return warps;
     }
@@ -399,6 +437,6 @@ public class Faction {
 
     /** Rough faction wealth: land + bank + points + TNT stock. */
     public int getValue() {
-        return getLand() * 1000 + (int) Math.floor(money) + points * 10 + tnt;
+        return getLand() * 1000 + (int) Math.floor(money) + (int) Math.floor(points * 10) + tnt;
     }
 }

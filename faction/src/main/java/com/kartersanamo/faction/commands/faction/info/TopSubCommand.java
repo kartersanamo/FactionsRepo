@@ -23,7 +23,7 @@ public class TopSubCommand extends FactionSubCommand {
         super(factionSystem);
     }
 
-    private static ItemStack entry(int rank, Faction faction, String label, int value) {
+    private static ItemStack entry(int rank, Faction faction, String label, String value) {
         FactionPlayer leader = faction.getLeader();
         String leaderName = leader != null ? leader.getName() : "Unknown";
         ItemBuilder builder = new ItemBuilder(Material.SKULL_ITEM)
@@ -79,10 +79,10 @@ public class TopSubCommand extends FactionSubCommand {
         LeaderboardMenu menu = new LeaderboardMenu("&a&lTop Factions by " + label);
         int rank = 1;
         for (Faction faction : list) {
-            int value = switch (label) {
-                case "Power" -> faction.getPower();
-                case "Points" -> faction.getPoints();
-                default -> faction.getLand();
+            String value = switch (label) {
+                case "Power" -> String.valueOf(faction.getPower());
+                case "Points" -> Faction.formatPoints(faction.getPoints());
+                default -> String.valueOf(faction.getLand());
             };
             menu.add(entry(rank, faction, label, value));
             rank++;

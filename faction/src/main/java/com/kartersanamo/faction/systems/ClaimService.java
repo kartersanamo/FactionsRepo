@@ -17,9 +17,11 @@ import java.util.UUID;
  */
 public class ClaimService {
     private final FactionRegistry registry;
+    private final CoreService cores;
 
-    public ClaimService(FactionRegistry registry) {
+    public ClaimService(FactionRegistry registry, CoreService cores) {
         this.registry = registry;
+        this.cores = cores;
     }
 
     public FactionResult claimChunk(Player player, ChunkClaim claim) {
@@ -64,6 +66,7 @@ public class ClaimService {
         if (claim.toKey().equals(faction.getBaseClaimKey())) {
             faction.setBaseClaimKey(null);
         }
+        cores.removeCoreIfClaimLost(faction, claim);
         Bukkit.getPluginManager().callEvent(new LandUnclaimEvent(faction, claim));
         registry.save();
         return FactionResult.SUCCESS;
@@ -92,6 +95,7 @@ public class ClaimService {
         if (faction.getBaseClaimKey() != null) {
             faction.setBaseClaimKey(null);
         }
+        cores.removePlacedCore(faction, true);
         registry.save();
         return FactionResult.SUCCESS;
     }
@@ -110,6 +114,7 @@ public class ClaimService {
             return ownership;
         }
         faction.setBaseClaimKey(claim.toKey());
+        cores.removeCoreIfBaseChanged(faction);
         registry.save();
         return FactionResult.SUCCESS;
     }

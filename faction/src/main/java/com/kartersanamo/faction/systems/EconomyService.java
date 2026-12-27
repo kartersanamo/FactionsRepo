@@ -75,7 +75,7 @@ public class EconomyService {
         return FactionResult.SUCCESS;
     }
 
-    public FactionResult setPoints(Faction faction, int points) {
+    public FactionResult setPoints(Faction faction, double points) {
         if (faction == null) {
             return FactionResult.FACTION_NOT_FOUND;
         }

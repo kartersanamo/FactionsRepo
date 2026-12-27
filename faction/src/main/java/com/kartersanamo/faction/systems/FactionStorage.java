@@ -9,14 +9,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.logging.Logger;
 
 public class FactionStorage {
@@ -93,7 +86,7 @@ public class FactionStorage {
             faction.setPower(section.getInt("power", faction.getPower()));
             faction.setMaxPower(section.getInt("maxPower", faction.getMaxPower()));
             faction.setPowerBoost(section.getInt("powerBoost", 0));
-            faction.setPoints(section.getInt("points", 0));
+            faction.setPoints(section.getDouble("points", 0));
             faction.setTnt(section.getInt("tnt", 0));
             faction.setStrikes(section.getInt("strikes", 0));
             faction.setMaxVaults(section.getInt("maxVaults", faction.getMaxVaults()));
@@ -114,6 +107,16 @@ public class FactionStorage {
             faction.setBanned(readUuidSet(section.getStringList("banned")));
 
             faction.setBaseClaimKey(section.getString("baseClaimKey"));
+            faction.setCoreRaidCooldown(section.getLong("coreRaidCooldown", 0L));
+            faction.setCorePlacedAt(section.getLong("corePlacedAt", 0L));
+            String coreRaw = section.getString("core");
+            if (coreRaw != null && !coreRaw.isEmpty()) {
+                try {
+                    faction.setCoreLocation(NamedLocation.fromString(coreRaw));
+                } catch (IllegalArgumentException ignored) {
+                    faction.setCoreLocation(null);
+                }
+            }
 
             String homeRaw = section.getString("home");
             if (homeRaw != null && !homeRaw.isEmpty()) {
@@ -198,6 +201,11 @@ public class FactionStorage {
             section.set("creationDate", faction.getCreationDate().getTime());
             section.set("claims", new ArrayList<>(faction.getClaims()));
             section.set("baseClaimKey", faction.getBaseClaimKey());
+            section.set("coreRaidCooldown", faction.getCoreRaidCooldown());
+            section.set("corePlacedAt", faction.getCorePlacedAt());
+            if (faction.getCoreLocation() != null) {
+                section.set("core", faction.getCoreLocation().serialize());
+            }
             section.set("allyIds", writeUuidList(faction.getAllyIds()));
             section.set("enemyIds", writeUuidList(faction.getEnemyIds()));
             section.set("truceIds", writeUuidList(faction.getTruceIds()));
@@ -271,25 +279,7 @@ public class FactionStorage {
         return result;
     }
 
-    public static final class LoadedData {
-        public final Map<UUID, Faction> factions;
-        public final Map<UUID, UUID> playerToFaction;
-        public final Map<String, UUID> claims;
-        public final Map<UUID, Set<UUID>> invites;
-        public final Map<UUID, Set<UUID>> altInvites;
-
-        public LoadedData(
-                Map<UUID, Faction> factions,
-                Map<UUID, UUID> playerToFaction,
-                Map<String, UUID> claims,
-                Map<UUID, Set<UUID>> invites,
-                Map<UUID, Set<UUID>> altInvites
-        ) {
-            this.factions = factions;
-            this.playerToFaction = playerToFaction;
-            this.claims = claims;
-            this.invites = invites;
-            this.altInvites = altInvites;
-        }
+    public record LoadedData(Map<UUID, Faction> factions, Map<UUID, UUID> playerToFaction, Map<String, UUID> claims,
+                             Map<UUID, Set<UUID>> invites, Map<UUID, Set<UUID>> altInvites) {
     }
 }

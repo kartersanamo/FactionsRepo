@@ -32,6 +32,14 @@ public enum FactionResult {
     NO_HOME,
     WARP_MISSING,
     SELF,
+    CORE_ALREADY_PLACED,
+    CORE_NOT_PLACED,
+    CORE_NOT_IN_BASE,
+    CORE_COOLDOWN,
+    CORE_SHIELDED,
+    CORE_PEACEFUL,
+    CORE_FRIENDLY,
+    CORE_NEED_OWN,
     FAILED;
 
     public boolean ok() {

@@ -1,12 +1,7 @@
 package com.kartersanamo.faction.systems;
 
 import com.kartersanamo.faction.messages.Messages;
-import com.kartersanamo.faction.model.ChunkClaim;
-import com.kartersanamo.faction.model.Faction;
-import com.kartersanamo.faction.model.FactionPlayer;
-import com.kartersanamo.faction.model.FactionRelation;
-import com.kartersanamo.faction.model.FactionResult;
-import com.kartersanamo.faction.model.FactionRole;
+import com.kartersanamo.faction.model.*;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -28,15 +23,19 @@ public class FactionSystem {
     private final ClaimService claims;
     private final HomeWarpService homeWarps;
     private final EconomyService economy;
+    private final CoreService cores;
+    private final PointAwardService points;
 
     public FactionSystem(JavaPlugin plugin) {
         this.registry = new FactionRegistry(plugin);
         this.relations = new RelationService(registry);
-        this.membership = new MembershipService(registry, relations);
+        this.cores = new CoreService(registry);
+        this.membership = new MembershipService(registry, relations, cores);
         this.roles = new RoleService(registry);
-        this.claims = new ClaimService(registry);
+        this.claims = new ClaimService(registry, cores);
         this.homeWarps = new HomeWarpService(registry);
         this.economy = new EconomyService(registry);
+        this.points = new PointAwardService(registry);
     }
 
     public FactionRegistry getRegistry() {
@@ -67,13 +66,28 @@ public class FactionSystem {
         return economy;
     }
 
+    public CoreService getCores() {
+        return cores;
+    }
+
+    public PointAwardService getPoints() {
+        return points;
+    }
+
     // Registry
 
     public void load() {
         registry.load();
+        cores.restoreCores();
+        points.start();
     }
 
     public void save() {
+        registry.save();
+    }
+
+    public void shutdown() {
+        points.stop();
         registry.save();
     }
 
@@ -159,6 +173,10 @@ public class FactionSystem {
 
     public List<Faction> listFactionsSortedByPoints() {
         return registry.listFactionsSortedByPoints();
+    }
+
+    public List<Faction> listFactionsSortedByValue() {
+        return registry.listFactionsSortedByValue();
     }
 
     public Set<UUID> getInvites(UUID playerId) {
@@ -385,8 +403,60 @@ public class FactionSystem {
         return economy.removeTnt(faction, amount);
     }
 
-    public FactionResult setPoints(Faction faction, int points) {
+    public FactionResult setPoints(Faction faction, double points) {
         return economy.setPoints(faction, points);
+    }
+
+    public boolean awardPoints(Player player, String sourceId) {
+        return points.awardConfigured(player, sourceId);
+    }
+
+    public boolean awardPoints(Faction faction, String sourceId) {
+        return points.awardConfigured(faction, sourceId);
+    }
+
+    public boolean awardPoints(Faction faction, String reason, double amount) {
+        return points.award(faction, reason, amount);
+    }
+
+    public FactionResult giveCoreItem(Player player) {
+        return cores.giveCoreItem(player);
+    }
+
+    public FactionResult placeCore(Player player, org.bukkit.block.Block block) {
+        return cores.placeCore(player, block);
+    }
+
+    public FactionResult pickupCore(Player player, Faction faction) {
+        return cores.pickupCore(player, faction);
+    }
+
+    public FactionResult raidCore(Player player, Faction target) {
+        return cores.raidCore(player, target);
+    }
+
+    public boolean isCoreItem(org.bukkit.inventory.ItemStack item) {
+        return cores.isCoreItem(item);
+    }
+
+    public boolean isFactionCoreBlock(org.bukkit.Location location) {
+        return cores.isCoreBlock(location);
+    }
+
+    public Faction getFactionByCore(org.bukkit.Location location) {
+        return cores.getFactionByCore(location);
+    }
+
+    public void removeCoreItems(Player player) {
+        cores.removeCoreItems(player);
+    }
+
+    public void removePlacedCore(Faction faction, boolean resetPoints) {
+        cores.removePlacedCore(faction, resetPoints);
+    }
+
+    public String formatCoreCooldown(Faction faction) {
+        return cores.formatRemaining(faction.getCoreRaidCooldown());
     }
 
     public FactionResult setPowerBoost(Faction faction, int boost) {

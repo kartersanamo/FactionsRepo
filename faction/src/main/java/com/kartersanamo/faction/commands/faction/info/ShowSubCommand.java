@@ -7,8 +7,8 @@ import co.aikar.commands.annotation.Syntax;
 import com.kartersanamo.faction.commands.FactionSubCommand;
 import com.kartersanamo.faction.model.Faction;
 import com.kartersanamo.faction.model.FactionPlayer;
-import org.bukkit.entity.Player;
 import com.kartersanamo.faction.systems.FactionSystem;
+import org.bukkit.entity.Player;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -66,7 +66,8 @@ public class ShowSubCommand extends FactionSubCommand {
                 "allies", coloredList("&d", factionSystem.formatFactionNames(faction.getAllyIds())),
                 "truces", coloredList("&e", factionSystem.formatFactionNames(faction.getTruceIds())),
                 "enemies", coloredList("&c", factionSystem.formatFactionNames(faction.getEnemyIds())),
-                "points", faction.getPoints(),
+                "points", Faction.formatPoints(faction.getPoints()),
+                "core", faction.hasCorePlaced() ? "&aPlaced" : "&cNot placed",
                 "value", faction.getValue(),
                 "online", online.size(),
                 "offline", offline.size(),

@@ -56,11 +56,11 @@ public class FactionRegistry {
 
     public void load() {
         FactionStorage.LoadedData data = storage.load();
-        this.factions = data.factions;
-        this.playerToFaction = data.playerToFaction;
-        this.claims = data.claims;
-        this.invites = data.invites;
-        this.altInvites = data.altInvites;
+        this.factions = data.factions();
+        this.playerToFaction = data.playerToFaction();
+        this.claims = data.claims();
+        this.invites = data.invites();
+        this.altInvites = data.altInvites();
         logger.info("Loaded " + factions.size() + " factions.");
     }
 
@@ -228,7 +228,13 @@ public class FactionRegistry {
 
     public List<Faction> listFactionsSortedByPoints() {
         List<Faction> list = new ArrayList<>(factions.values());
-        list.sort(Comparator.comparingInt(Faction::getPoints).reversed());
+        list.sort(Comparator.comparingDouble(Faction::getPoints).reversed());
+        return list;
+    }
+
+    public List<Faction> listFactionsSortedByValue() {
+        List<Faction> list = new ArrayList<>(factions.values());
+        list.sort(Comparator.comparingInt(Faction::getValue).reversed());
         return list;
     }
 

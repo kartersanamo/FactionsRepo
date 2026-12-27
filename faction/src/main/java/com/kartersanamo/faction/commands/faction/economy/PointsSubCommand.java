@@ -1,13 +1,12 @@
 package com.kartersanamo.faction.commands.faction.economy;
 
-import co.aikar.commands.annotation.CommandPermission;
 import co.aikar.commands.annotation.Optional;
 import co.aikar.commands.annotation.Subcommand;
 import com.kartersanamo.faction.commands.FactionSubCommand;
 import com.kartersanamo.faction.model.Faction;
 import com.kartersanamo.faction.model.FactionResult;
-import org.bukkit.entity.Player;
 import com.kartersanamo.faction.systems.FactionSystem;
+import org.bukkit.entity.Player;
 
 public class PointsSubCommand extends FactionSubCommand {
     public PointsSubCommand(FactionSystem factionSystem) { super(factionSystem); }
@@ -34,6 +33,9 @@ public class PointsSubCommand extends FactionSubCommand {
                 ? factionSystem.getFaction(player.getUniqueId())
                 : factionSystem.getFactionByName(factionName);
         if (faction == null) { msg(player, "general.faction-not-found"); return; }
-        msg(player, "points.info", "faction", faction.getName(), "points", faction.getPoints());
+        msg(player, "points.info", "faction", faction.getName(), "points", Faction.formatPoints(faction.getPoints()));
+        if (!faction.hasCorePlaced()) {
+            msg(player, "points.missing-core");
+        }
     }
 }

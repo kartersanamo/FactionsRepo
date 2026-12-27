@@ -53,7 +53,8 @@ Relations: `ally`, `enemy`, `truce`, `peaceful`
 
 Relation colors (via `FactionSystem.getRelation` / `getRelationColor`): self green, ally light purple, truce aqua, enemy red, neutral white.
 
-Claims: `claim`, `unclaim`, `unclaimall`, `autoclaim`, `map`, `showclaims`, `seechunk`, `setbase`, `corner`, `safeunclaimall`, `warzoneunclaimall`
+Claims: `claim`, `unclaim`, `unclaimall`, `autoclaim`, `map`, `showclaims`, `seechunk`, `setbase`, `setcore`, `core`,
+`corner`, `safeunclaimall`, `warzoneunclaimall`
 
 Teleport: `sethome`, `Home`, `delhome`, `setwarp`, `warp`, `stuck`, `wild`, `fly`, `near`, `coords`
 
@@ -83,12 +84,14 @@ Misc: `bundle`
 
 `systems` subsystems (each takes a `FactionRegistry`):
 
-| Class | Purpose |
-|-------|---------|
-| `FactionRegistry` | Shared state (factions, claims, invites, reserved names), lookups, persistence, broadcasts |
-| `MembershipService` | Create/leave/disband, invites, join, kick/ban, open, description, rules, rename |
-| `RoleService` | Default rank, titles, promote, set role, transfer leadership |
-| `RelationService` | Ally/enemy/truce relations, peaceful, permanent, grace |
-| `ClaimService` | Claim/unclaim, unclaim all, base claim, `canBuild` |
-| `HomeWarpService` | Home, warps, wild/stuck/corner teleport locations |
-| `EconomyService` | Money, TNT, points, power boost, strikes, max vaults |
+| Class               | Purpose                                                                                    |
+|---------------------|--------------------------------------------------------------------------------------------|
+| `FactionRegistry`   | Shared state (factions, claims, invites, reserved names), lookups, persistence, broadcasts |
+| `MembershipService` | Create/leave/disband, invites, join, kick/ban, open, description, rules, rename            |
+| `RoleService`       | Default rank, titles, promote, set role, transfer leadership                               |
+| `RelationService`   | Ally/enemy/truce relations, peaceful, permanent, grace                                     |
+| `ClaimService`      | Claim/unclaim, unclaim all, base claim, `canBuild`                                         |
+| `HomeWarpService`   | Home, warps, wild/stuck/corner teleport locations                                          |
+| `EconomyService`    | Money, TNT, points, power boost, strikes, max vaults                                       |
+| `CoreService`       | Faction Core placement, pickup, and raids                                                  |
+| `PointAwardService` | Activity point awards; requires a placed core                                              |

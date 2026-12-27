@@ -15,6 +15,7 @@ import com.kartersanamo.faction.commands.faction.relation.TruceSubCommand;
 import com.kartersanamo.faction.commands.faction.role.*;
 import com.kartersanamo.faction.commands.faction.teleport.*;
 import com.kartersanamo.faction.listener.ClaimProtectionListener;
+import com.kartersanamo.faction.listener.FactionCoreListener;
 import com.kartersanamo.faction.listener.FactionListener;
 import com.kartersanamo.faction.systems.FactionSystem;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -32,31 +33,6 @@ public class FactionPlugin extends JavaPlugin {
 
     public FactionSystem getFactionSystem() {
         return factionSystem;
-    }
-
-    @Override
-    public void onEnable() {
-        plugin = this;
-        factionSystem = new FactionSystem(this);
-        factionSystem.load();
-
-        BukkitCommandManager manager = new BukkitCommandManager(this);
-        for (BaseCommand command : createCommands(factionSystem)) {
-            manager.registerCommand(command);
-        }
-
-        getServer().getPluginManager().registerEvents(new ClaimProtectionListener(factionSystem), this);
-        getServer().getPluginManager().registerEvents(new FactionListener(factionSystem), this);
-        getLogger().info("Faction plugin has been enabled!");
-    }
-
-    @Override
-    public void onDisable() {
-        if (factionSystem != null) {
-            factionSystem.save();
-        }
-        plugin = null;
-        getLogger().info("Faction plugin has been disabled!");
     }
 
     private static List<BaseCommand> createCommands(FactionSystem factionSystem) {
@@ -95,6 +71,7 @@ public class FactionPlugin extends JavaPlugin {
                 new ShowClaimsSubCommand(factionSystem),
                 new SeeChunkSubCommand(factionSystem),
                 new SetBaseClaimSubCommand(factionSystem),
+                new SetCoreSubCommand(factionSystem),
                 new CornerSubCommand(factionSystem),
                 new SafeUnclaimAllSubCommand(factionSystem),
                 new WarzoneUnclaimAllSubCommand(factionSystem),
@@ -146,5 +123,31 @@ public class FactionPlugin extends JavaPlugin {
                 new StrikesSubCommand(factionSystem),
                 new BundleSubCommand(factionSystem)
         );
+    }
+
+    @Override
+    public void onEnable() {
+        plugin = this;
+        factionSystem = new FactionSystem(this);
+        factionSystem.load();
+
+        BukkitCommandManager manager = new BukkitCommandManager(this);
+        for (BaseCommand command : createCommands(factionSystem)) {
+            manager.registerCommand(command);
+        }
+
+        getServer().getPluginManager().registerEvents(new ClaimProtectionListener(factionSystem), this);
+        getServer().getPluginManager().registerEvents(new FactionListener(factionSystem), this);
+        getServer().getPluginManager().registerEvents(new FactionCoreListener(factionSystem), this);
+        getLogger().info("Faction plugin has been enabled!");
+    }
+
+    @Override
+    public void onDisable() {
+        if (factionSystem != null) {
+            factionSystem.shutdown();
+        }
+        plugin = null;
+        getLogger().info("Faction plugin has been disabled!");
     }
 }

@@ -1,16 +1,12 @@
 package com.kartersanamo.faction.systems;
 
-import com.kartersanamo.faction.model.ChunkClaim;
 import com.kartersanamo.faction.messages.Messages;
+import com.kartersanamo.faction.model.ChunkClaim;
 import com.kartersanamo.faction.model.Faction;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 public class ClaimMapRenderer {
     private static final int WIDTH = 46;
@@ -173,7 +169,19 @@ public class ClaimMapRenderer {
             return ChatColor.GRAY.toString() + WILDERNESS;
         }
 
+        if (isCoreChunk(owner, claim)) {
+            return ChatColor.GOLD.toString() + ChatColor.BOLD + "C" + ChatColor.RESET;
+        }
+
         return colors.get(owner.getId()).toString() + symbols.get(owner.getId());
+    }
+
+    private boolean isCoreChunk(Faction faction, ChunkClaim claim) {
+        if (!faction.hasCorePlaced() || faction.getCoreLocation() == null) {
+            return false;
+        }
+        org.bukkit.Location location = faction.getCoreLocation().toLocation();
+        return location != null && ChunkClaim.from(location).equals(claim);
     }
 
     private char symbolFor(Faction faction, Map<UUID, Character> symbols) {

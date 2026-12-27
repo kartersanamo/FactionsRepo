@@ -20,10 +20,12 @@ import java.util.UUID;
 public class MembershipService {
     private final FactionRegistry registry;
     private final RelationService relations;
+    private final CoreService cores;
 
-    public MembershipService(FactionRegistry registry, RelationService relations) {
+    public MembershipService(FactionRegistry registry, RelationService relations, CoreService cores) {
         this.registry = registry;
         this.relations = relations;
+        this.cores = cores;
     }
 
     public FactionResult createFaction(Player player, String factionName) {
@@ -298,6 +300,7 @@ public class MembershipService {
         FactionRegistry.clearFactionFromInviteMap(registry.invites(), faction.getId());
         FactionRegistry.clearFactionFromInviteMap(registry.altInvites(), faction.getId());
         relations.removeRelationsForFaction(faction.getId());
+        cores.removePlacedCore(faction, false);
         registry.factions().remove(faction.getId());
         Bukkit.getPluginManager().callEvent(new FactionDisbandEvent(faction));
         registry.save();
