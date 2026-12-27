@@ -1,13 +1,11 @@
 package com.kartersanamo.coinflip;
 
 import com.kartersanamo.core.menu.Menu;
-import com.kartersanamo.core.util.Brand;
-import com.kartersanamo.core.util.ItemBuilder;
-import com.kartersanamo.core.util.RandomUtil;
-import com.kartersanamo.core.util.StringUtil;
+import com.kartersanamo.core.util.*;
 import com.kartersanamo.economy.Economy;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -141,7 +139,7 @@ public class RollingCoinFlipMenu extends Menu {
                 }
                 wait = delayTicks;
             }
-        }.runTaskTimer(CoinFlipPlugin.getInstance(), 1L, 5L);
+        }.runTaskTimer(CoinFlipPlugin.getInstance(), 1L, 1L);
     }
 
     private void swapHead() {
@@ -154,6 +152,8 @@ public class RollingCoinFlipMenu extends Menu {
             this.currentHead = this.coinFlip.getCreator();
             setItem(4, this.creatorHead);
         }
+        SoundUtil.play(this.coinFlip.getCreator(), Sound.ORB_PICKUP);
+        SoundUtil.play(this.coinFlip.getOpponent(), Sound.ORB_PICKUP);
     }
 
     private void showWinner() {
