@@ -78,40 +78,6 @@ public class CoinFlipManager {
         coinFlip.accept(clicker);
     }
 
-    public int parseWager(String wagerStr) {
-        if (wagerStr == null || wagerStr.isBlank()) {
-            return -1;
-        }
-
-        String input = wagerStr.trim().toLowerCase();
-        double multiplier = 1;
-
-        if (input.endsWith("k")) {
-            multiplier = 1_000;
-            input = input.substring(0, input.length() - 1);
-        } else if (input.endsWith("m")) {
-            multiplier = 1_000_000;
-            input = input.substring(0, input.length() - 1);
-        }
-
-        if (!input.matches("\\d+(\\.\\d+)?")) {
-            return -1;
-        }
-
-        try {
-            double amount = Double.parseDouble(input) * multiplier;
-            long rounded = Math.round(amount);
-
-            if (rounded <= 0 || rounded > Integer.MAX_VALUE) {
-                return -1;
-            }
-
-            return (int) rounded;
-        } catch (NumberFormatException e) {
-            return -1;
-        }
-    }
-
     public void removeCoinFlip(CoinFlip coinFlip) {
         this.coinFlipMap.remove(coinFlip.getCreator().getUniqueId());
     }

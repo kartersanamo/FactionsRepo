@@ -5,6 +5,7 @@ import co.aikar.commands.annotation.*;
 import com.kartersanamo.core.menu.LogMenu;
 import com.kartersanamo.core.util.StringUtil;
 import com.kartersanamo.core.util.TimeUtil;
+import com.kartersanamo.economy.AmountParser;
 import com.kartersanamo.economy.Economy;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -33,11 +34,12 @@ public class CoinFlipCommand extends BaseCommand {
             return;
         }
 
-        int amount = coinFlipManager.parseWager(amountStr);
-        if (amount == -1) {
+        long parsed = AmountParser.parse(amountStr);
+        if (parsed <= 0L || parsed > Integer.MAX_VALUE) {
             player.sendMessage(CoinFlipPlugin.prefix("Failed! '&c%s&7' is not a valid wager, please try again!", amountStr));
             return;
         }
+        int amount = (int) parsed;
 
         if (amount < coinFlipManager.MINIMUM_WAGER) {
             player.sendMessage(CoinFlipPlugin.prefix("That amount is less than the minimum wager of &c%s&7, please try again!",

@@ -1,15 +1,15 @@
 package com.kartersanamo.economy;
 
-final class AmountParser {
+public final class AmountParser {
 
     private AmountParser() {
     }
 
-    static long parse(String amountStr) {
+    public static long parse(String amountStr) {
         return parse(amountStr, false);
     }
 
-    static long parseAllowZero(String amountStr) {
+    public static long parseAllowZero(String amountStr) {
         return parse(amountStr, true);
     }
 
