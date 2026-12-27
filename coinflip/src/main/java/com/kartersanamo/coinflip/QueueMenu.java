@@ -24,7 +24,7 @@ public class QueueMenu extends Menu {
         for (CoinFlip coinFlip : coinFlipManager.getAll()) {
             Player creator = coinFlip.getCreator();
             ItemStack item = new ItemBuilder(Material.SKULL_ITEM)
-                    .name("&f" + creator)
+                    .name("&f" + creator.getName())
                     .lore("&f",
                             "&e&lWager Amount",
                             " &7$" + coinFlip.getWager(),
