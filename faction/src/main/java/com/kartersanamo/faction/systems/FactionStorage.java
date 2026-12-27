@@ -25,6 +25,8 @@ public class FactionStorage {
               max_power INT NOT NULL,
               power_boost INT NOT NULL,
               points DOUBLE NOT NULL,
+              pvp_points DOUBLE NOT NULL,
+              expedition_points DOUBLE NOT NULL,
               tnt INT NOT NULL,
               strikes INT NOT NULL,
               max_vaults INT NOT NULL,
@@ -237,8 +239,22 @@ public class FactionStorage {
         if (!Database.create(DATABASE, SCHEMA)) {
             return false;
         }
+        ensureColumn("factions", "pvp_points", "DOUBLE NOT NULL DEFAULT 0");
+        ensureColumn("factions", "expedition_points", "DOUBLE NOT NULL DEFAULT 0");
         migrateYamlIfNeeded();
         return true;
+    }
+
+    private void ensureColumn(String table, String column, String definition) {
+        for (Map<String, Object> row : Database.query(DATABASE, "SHOW COLUMNS FROM " + table)) {
+            String field = asString(row.get("Field"), asString(row.get("field"), ""));
+            if (column.equalsIgnoreCase(field)) {
+                return;
+            }
+        }
+        if (Database.execute(DATABASE, "ALTER TABLE " + table + " ADD COLUMN " + column + " " + definition) < 0) {
+            logger.warning("Could not add " + table + "." + column);
+        }
     }
 
     public LoadedData load() {
@@ -344,6 +360,8 @@ public class FactionStorage {
             faction.setMaxPower(asInt(row.get("max_power"), faction.getMaxPower()));
             faction.setPowerBoost(asInt(row.get("power_boost"), 0));
             faction.setPoints(asDouble(row.get("points"), 0D));
+            faction.setPvpPoints(asDouble(row.get("pvp_points"), 0D));
+            faction.setExpeditionPoints(asDouble(row.get("expedition_points"), 0D));
             faction.setTnt(asInt(row.get("tnt"), 0));
             faction.setStrikes(asInt(row.get("strikes"), 0));
             faction.setMaxVaults(asInt(row.get("max_vaults"), faction.getMaxVaults()));
@@ -400,10 +418,11 @@ public class FactionStorage {
                 session.execute(
                         """
                                 INSERT INTO factions (
-                                  id, name, description, rules, power, max_power, power_boost, points, tnt, strikes,
+                                  id, name, description, rules, power, max_power, power_boost, points, pvp_points,
+                                  expedition_points, tnt, strikes,
                                   max_vaults, money, open, peaceful, permanent, grace_period, default_rank, creation_date,
                                   base_claim_key, core_location, core_placed_at, core_raid_cooldown, home
-                                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                                 """,
                         faction.getId().toString(),
                         faction.getName(),
@@ -413,6 +432,8 @@ public class FactionStorage {
                         faction.getMaxPower(),
                         faction.getPowerBoost(),
                         faction.getPoints(),
+                        faction.getPvpPoints(),
+                        faction.getExpeditionPoints(),
                         faction.getTnt(),
                         faction.getStrikes(),
                         faction.getMaxVaults(),
@@ -558,6 +579,8 @@ public class FactionStorage {
                 faction.setMaxPower(section.getInt("maxPower", faction.getMaxPower()));
                 faction.setPowerBoost(section.getInt("powerBoost", 0));
                 faction.setPoints(section.getDouble("points", 0));
+                faction.setPvpPoints(section.getDouble("pvpPoints", 0));
+                faction.setExpeditionPoints(section.getDouble("expeditionPoints", 0));
                 faction.setTnt(section.getInt("tnt", 0));
                 faction.setStrikes(section.getInt("strikes", 0));
                 faction.setMaxVaults(section.getInt("maxVaults", faction.getMaxVaults()));

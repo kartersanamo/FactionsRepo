@@ -18,7 +18,8 @@ Main class: `com.kartersanamo.faction.FactionPlugin` (`plugin.yml`).
 
 - Persists to the `faction` MySQL database (load on enable, save on disable and after changes). An existing
   `factions.yml` is imported once, then renamed to `factions.yml.migrated`.
-- Config: `plugins/Faction/config.yml`. Award amounts and intervals live under `base-points`.
+- Config: `plugins/Faction/config.yml`. Award amounts and intervals live under `base-points`, `pvp-points`, and
+  `expedition-points`. `/f top` opens `FTopGUI`, ranked by Base Points, with PVP and Expedition boards.
 - Player text is hardcoded in `Messages`. `/f reload` reloads faction data and config from disk.
 - Claim protection (bypass via `/f bypass`).
 - Autoclaim, faction/ally chat, and fly-in-claims via `FactionListener`.
@@ -65,7 +66,8 @@ Teleport: `sethome`, `Home`, `delhome`, `setwarp`, `warp`, `stuck`, `wild`, `fly
 
 Economy: `money`, `power`, `powerboost`, `points`, `tnt`, `tntfill`, `vault`, `chest`, `viewchest`, `boosters`, `givebooster`, `upgrades`, `setmaxvaults`
 
-Info: `show`/`who`, `help`, `list`, `top`, `desc`, `tag`, `rules`, `announce`, `chat`, `scoreboard`, `logins`, `logs`, `status`, `version`
+Info: `show`/`who`, `help`, `list`, `top [base|pvp|expedition|land|power]`, `desc`, `tag`, `rules`, `announce`, `chat`,
+`scoreboard`, `logins`, `logs`, `status`, `version`
 
 Admin: `saveall`, `reload`, `bypass`, `chatspy`, `config`, `debug`, `grace`, `permanent`, `strikes`,
 `/factioncore view|regen`

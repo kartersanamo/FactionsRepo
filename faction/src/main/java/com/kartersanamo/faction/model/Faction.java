@@ -11,6 +11,8 @@ public class Faction {
     private int maxPower;
     private int powerBoost;
     private double points;
+    private double pvpPoints;
+    private double expeditionPoints;
     private int tnt;
     private int strikes;
     private int maxVaults;
@@ -126,6 +128,22 @@ public class Faction {
 
     public void setPoints(double points) {
         this.points = Math.max(0D, points);
+    }
+
+    public double getPvpPoints() {
+        return pvpPoints;
+    }
+
+    public void setPvpPoints(double pvpPoints) {
+        this.pvpPoints = pvpPoints;
+    }
+
+    public double getExpeditionPoints() {
+        return expeditionPoints;
+    }
+
+    public void setExpeditionPoints(double expeditionPoints) {
+        this.expeditionPoints = expeditionPoints;
     }
 
     public int getTnt() {

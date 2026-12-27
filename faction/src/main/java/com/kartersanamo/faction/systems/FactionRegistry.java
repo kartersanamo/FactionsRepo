@@ -227,7 +227,22 @@ public class FactionRegistry {
 
     public List<Faction> listFactionsSortedByPoints() {
         List<Faction> list = new ArrayList<>(factions.values());
-        list.sort(Comparator.comparingDouble(Faction::getPoints).reversed());
+        list.sort(Comparator.comparingDouble(Faction::getPoints).reversed()
+                .thenComparing(Faction::getName, String.CASE_INSENSITIVE_ORDER));
+        return list;
+    }
+
+    public List<Faction> listFactionsSortedByPvpPoints() {
+        List<Faction> list = new ArrayList<>(factions.values());
+        list.sort(Comparator.comparingDouble(Faction::getPvpPoints).reversed()
+                .thenComparing(Faction::getName, String.CASE_INSENSITIVE_ORDER));
+        return list;
+    }
+
+    public List<Faction> listFactionsSortedByExpeditionPoints() {
+        List<Faction> list = new ArrayList<>(factions.values());
+        list.sort(Comparator.comparingDouble(Faction::getExpeditionPoints).reversed()
+                .thenComparing(Faction::getName, String.CASE_INSENSITIVE_ORDER));
         return list;
     }
 

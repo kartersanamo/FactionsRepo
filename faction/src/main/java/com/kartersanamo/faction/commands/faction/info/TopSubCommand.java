@@ -2,10 +2,12 @@ package com.kartersanamo.faction.commands.faction.info;
 
 import co.aikar.commands.annotation.CommandCompletion;
 import co.aikar.commands.annotation.Default;
+import co.aikar.commands.annotation.Optional;
 import co.aikar.commands.annotation.Subcommand;
 import com.kartersanamo.core.menu.LeaderboardMenu;
 import com.kartersanamo.core.util.ItemBuilder;
 import com.kartersanamo.faction.commands.FactionSubCommand;
+import com.kartersanamo.faction.menu.FTopGUI;
 import com.kartersanamo.faction.model.Faction;
 import com.kartersanamo.faction.model.FactionPlayer;
 import com.kartersanamo.faction.systems.FactionSystem;
@@ -61,16 +63,31 @@ public class TopSubCommand extends FactionSubCommand {
     }
 
     @Subcommand("top")
-    @CommandCompletion("land|power|points")
-    public void onTop(Player player, @Default("land") String type) {
+    @CommandCompletion("base|pvp|expedition|points|land|power")
+    public void onTop(Player player, @Optional @Default String type) {
+        if (type == null || type.isBlank()) {
+            new FTopGUI(factionSystem).openFor(player);
+            return;
+        }
+
+        if (type.equalsIgnoreCase("base") || type.equalsIgnoreCase("points")) {
+            new FTopGUI(factionSystem, FTopGUI.Board.BASE).openFor(player);
+            return;
+        }
+        if (type.equalsIgnoreCase("pvp")) {
+            new FTopGUI(factionSystem, FTopGUI.Board.PVP).openFor(player);
+            return;
+        }
+        if (type.equalsIgnoreCase("expedition") || type.equalsIgnoreCase("expeditions") || type.equalsIgnoreCase("exp")) {
+            new FTopGUI(factionSystem, FTopGUI.Board.EXPEDITION).openFor(player);
+            return;
+        }
+
         List<Faction> list;
         String label;
         if (type.equalsIgnoreCase("power")) {
             list = factionSystem.listFactionsSortedByPower();
             label = "Power";
-        } else if (type.equalsIgnoreCase("points")) {
-            list = factionSystem.listFactionsSortedByPoints();
-            label = "Points";
         } else {
             list = factionSystem.listFactionsSortedByLand();
             label = "Land";
@@ -79,11 +96,7 @@ public class TopSubCommand extends FactionSubCommand {
         LeaderboardMenu menu = new LeaderboardMenu("&a&lTop Factions by " + label);
         int rank = 1;
         for (Faction faction : list) {
-            String value = switch (label) {
-                case "Power" -> String.valueOf(faction.getPower());
-                case "Points" -> Faction.formatPoints(faction.getPoints());
-                default -> String.valueOf(faction.getLand());
-            };
+            String value = "Power".equals(label) ? String.valueOf(faction.getPower()) : String.valueOf(faction.getLand());
             menu.add(entry(rank, faction, label, value));
             rank++;
             if (rank > TOP_SIZE) {

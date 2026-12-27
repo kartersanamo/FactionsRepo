@@ -71,3 +71,40 @@ base-points:
 
   mini-games:
     points: 2
+
+pvp-points:
+  koth-capture: 50
+  warp-koth-capture: 75
+  warp-mountain-win: 100
+  warp-mountain-mining: 1
+  warp-mountain-chests: 1
+  hardpoint-win: 50
+  warp-hardpoint-win: 75
+  dtc-win: 50
+  secure-the-ship-win: 50
+  capture-the-flag-win: 50
+  oddball-win: 50
+  dead-mans-chest-win: 50
+  ferocity-win: 1000
+  player-kill-rank-1: 3
+  player-kill-rank-2: 2
+  player-kill-rank-3: 1
+  warzone-boss-kill: 50
+  cerberus-kill: 50
+  citadel-capture: 1000
+  conquest-capture: 1000
+  holding-outpost: 3
+  holding-outpost-interval-minutes: 60
+  holding-stronghold: 3
+  holding-stronghold-interval-minutes: 15
+  player-death-percent: 1
+  byog-tournament: 125
+  monument-victory: 250
+
+expedition-points:
+  player-kill: 1
+  player-death: -1
+  koth-capture: 300
+  outpost: 3
+  boss-kill: 50
+  boss-event-most-damage: 200

@@ -179,6 +179,14 @@ public class FactionSystem {
         return registry.listFactionsSortedByPoints();
     }
 
+    public List<Faction> listFactionsSortedByPvpPoints() {
+        return registry.listFactionsSortedByPvpPoints();
+    }
+
+    public List<Faction> listFactionsSortedByExpeditionPoints() {
+        return registry.listFactionsSortedByExpeditionPoints();
+    }
+
     public List<Faction> listFactionsSortedByValue() {
         return registry.listFactionsSortedByValue();
     }
