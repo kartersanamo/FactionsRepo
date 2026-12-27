@@ -8,9 +8,9 @@ Core factions plugin: faction entities, players, claims, relations, and `/f` com
 mvn -pl faction -am package
 ```
 
-Install `core/target/Core.jar`, `database/target/Database.jar`, and `faction/target/Faction.jar`. ACF is shaded from the
-parent POM (`com.kartersanamo.libs.aikar`). Faction depends on Core and Database (`plugin.yml`
-`depend: [Core, Database]`).
+Install `core/target/Core.jar`, `database/target/Database.jar`, `rank/target/Rank.jar`, `economy/target/Economy.jar`,
+and `faction/target/Faction.jar`. ACF is shaded from the parent POM (`com.kartersanamo.libs.aikar`). Faction depends on
+Core, Database, Rank, and Economy (`plugin.yml` `depend: [Core, Database, Rank, Economy]`).
 
 Main class: `com.kartersanamo.faction.FactionPlugin` (`plugin.yml`).
 

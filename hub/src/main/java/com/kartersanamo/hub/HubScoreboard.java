@@ -3,6 +3,7 @@ package com.kartersanamo.hub;
 import com.kartersanamo.core.util.Brand;
 import com.kartersanamo.core.util.BungeeUtil;
 import com.kartersanamo.hub.server.ServerStatus;
+import com.kartersanamo.rank.RankAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -90,7 +91,7 @@ public class HubScoreboard {
         ChatColor secondaryColor = Brand.getSecondaryColor();
 
         setLine(board, 10, secondaryColor + "" + ChatColor.BOLD + player.getName());
-        setLine(board, 9, primaryColor + " | Rank: " + ChatColor.WHITE + rankName(player));
+        setLine(board, 9, primaryColor + " | Rank: " + ChatColor.WHITE + RankAPI.getDisplayName(player.getUniqueId()));
         setLine(board, 8, ChatColor.GRAY + "");
         setLine(board, 7, secondaryColor + "Server " + ChatColor.WHITE + "(" + BungeeUtil.getNetworkPlayerCount() + ")");
         setLine(board, 6, (ServerStatus.isOnline("factions") ? primaryColor : ChatColor.RED) + " | Factions: " + ChatColor.WHITE + BungeeUtil.getPlayerCount("factions"));
@@ -147,18 +148,5 @@ public class HubScoreboard {
 
     private static String teamName(int line) {
         return "hub" + line;
-    }
-
-    private static String rankName(Player player) {
-        if (player == null || !Bukkit.getPluginManager().isPluginEnabled("Rank")) {
-            return "Member";
-        }
-        try {
-            Class<?> api = Class.forName("com.kartersanamo.rank.RankAPI");
-            Object name = api.getMethod("getDisplayName", java.util.UUID.class).invoke(null, player.getUniqueId());
-            return name == null ? "Member" : String.valueOf(name);
-        } catch (ReflectiveOperationException ignored) {
-            return "Member";
-        }
     }
 }

@@ -9,8 +9,6 @@ import lombok.Getter;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.UUID;
-
 @Getter
 public class RankPlugin extends JavaPlugin {
 
@@ -25,25 +23,6 @@ public class RankPlugin extends JavaPlugin {
 
     public static PluginConfig config() {
         return plugin.pluginConfig;
-    }
-
-    /**
-     * Instance lookup used by other plugins through reflection.
-     */
-    public String getRank(UUID uuid) {
-        return RankAPI.getRank(uuid);
-    }
-
-    public String getRank(String name) {
-        return RankAPI.getRank(name);
-    }
-
-    public String getPrimaryGroup(UUID uuid) {
-        return RankAPI.getRank(uuid);
-    }
-
-    public String getDisplayName(UUID uuid) {
-        return RankAPI.getDisplayName(uuid);
     }
 
     private void migrateLegacyConfig() {

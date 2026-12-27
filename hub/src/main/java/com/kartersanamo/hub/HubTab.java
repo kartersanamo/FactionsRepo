@@ -2,6 +2,7 @@ package com.kartersanamo.hub;
 
 import com.kartersanamo.core.util.Brand;
 import com.kartersanamo.core.util.BungeeUtil;
+import com.kartersanamo.rank.RankAPI;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -39,23 +40,11 @@ public final class HubTab {
     }
 
     private static ChatColor tabColor(Player player) {
-        if (player == null || !Bukkit.getPluginManager().isPluginEnabled("Rank")) {
+        String translated = ChatColor.translateAlternateColorCodes('&', RankAPI.getColor(player.getUniqueId()));
+        if (translated.isEmpty()) {
             return ChatColor.GREEN;
         }
-        try {
-            Class<?> api = Class.forName("com.kartersanamo.rank.RankAPI");
-            Object raw = api.getMethod("getColor", java.util.UUID.class).invoke(null, player.getUniqueId());
-            if (raw == null) {
-                return ChatColor.GREEN;
-            }
-            String translated = ChatColor.translateAlternateColorCodes('&', String.valueOf(raw));
-            if (translated.isEmpty()) {
-                return ChatColor.GREEN;
-            }
-            ChatColor color = ChatColor.getByChar(translated.charAt(translated.length() - 1));
-            return color == null ? ChatColor.GREEN : color;
-        } catch (ReflectiveOperationException ignored) {
-            return ChatColor.GREEN;
-        }
+        ChatColor color = ChatColor.getByChar(translated.charAt(translated.length() - 1));
+        return color == null ? ChatColor.GREEN : color;
     }
 }
