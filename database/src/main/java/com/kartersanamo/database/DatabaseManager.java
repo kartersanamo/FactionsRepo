@@ -113,9 +113,13 @@ final class DatabaseManager {
                  Statement statement = connection.createStatement()) {
                 statement.execute("SELECT 1");
             }
+            plugin.getLogger().info("Connected to MySQL at " + host + ":" + port);
             return true;
-        } catch (SQLException exception) {
-            plugin.getLogger().log(Level.SEVERE, "MySQL connection failed", exception);
+        } catch (Exception exception) {
+            plugin.getLogger().log(Level.SEVERE,
+                    "MySQL connection failed to " + host + ":" + port
+                            + ". Is the server running, and do plugins/Database/config.yml credentials match?",
+                    exception);
             close();
             return false;
         }
@@ -235,7 +239,8 @@ final class DatabaseManager {
         config.setMaximumPoolSize(size);
         config.setMinimumIdle(1);
         config.setConnectionTimeout(5_000);
-        config.setDriverClassName("com.mysql.cj.jdbc.Driver");
+        config.setDriverClassName("com.kartersanamo.libs.mysql.cj.jdbc.Driver");
+        config.setInitializationFailTimeout(5_000);
         return new HikariDataSource(config);
     }
 

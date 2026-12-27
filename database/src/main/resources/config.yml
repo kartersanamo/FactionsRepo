@@ -1,4 +1,6 @@
 mysql:
+  # Use a host the Minecraft server can reach. Inside Docker, localhost is the
+  # game container itself, not the machine running MySQL.
   host: localhost
   port: 3306
   username: root

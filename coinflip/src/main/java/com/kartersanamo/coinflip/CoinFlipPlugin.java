@@ -29,6 +29,11 @@ public class CoinFlipPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         plugin = this;
+        if (!getServer().getPluginManager().isPluginEnabled("Database")) {
+            getLogger().severe("Database is not enabled. Disabling CoinFlip.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         if (!statsStore.setup()) {
             getLogger().severe("Could not create the coinflip database. Disabling CoinFlip.");
             getServer().getPluginManager().disablePlugin(this);
