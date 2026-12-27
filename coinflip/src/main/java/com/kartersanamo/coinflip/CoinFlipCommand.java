@@ -11,7 +11,6 @@ import org.bukkit.entity.Player;
 
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
@@ -134,7 +133,7 @@ public class CoinFlipCommand extends BaseCommand {
             return TimeUtil.formatUnix(date.getTime());
         }
         if (value instanceof LocalDateTime localDateTime) {
-            return TimeUtil.formatUnix(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli());
+            return TimeUtil.formatUnix(localDateTime.atZone(TimeUtil.timezone()).toInstant().toEpochMilli());
         }
         return value == null ? "Unknown" : value.toString();
     }

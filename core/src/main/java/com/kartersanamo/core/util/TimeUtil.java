@@ -3,18 +3,32 @@ package com.kartersanamo.core.util;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.TimeZone;
 
 public class TimeUtil {
 
+    /**
+     * Global timezone used by every plugin. Eastern Time, including EST/EDT.
+     */
+    public static final ZoneId TIMEZONE = ZoneId.of("America/New_York");
+
     private static final DateTimeFormatter FORMATTER =
-            DateTimeFormatter.ofPattern("MMM dd, yyyy HH:mm")
-                    .withZone(ZoneId.systemDefault());
+            DateTimeFormatter.ofPattern("MMM dd, yyyy HH:mm z")
+                    .withZone(TIMEZONE);
+
+    public static void applyDefault() {
+        TimeZone.setDefault(TimeZone.getTimeZone(TIMEZONE));
+    }
+
+    public static ZoneId timezone() {
+        return TIMEZONE;
+    }
 
     public static String formatUnix(long unixMillis) {
         if (unixMillis == 0) {
             return "None";
         }
-        return FORMATTER.format(Instant.ofEpochMilli(unixMillis)) + " UTC";
+        return FORMATTER.format(Instant.ofEpochMilli(unixMillis));
     }
 
     public static String formatAge(long startedAtMillis) {

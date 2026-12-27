@@ -9,6 +9,7 @@ import com.kartersanamo.core.commands.gamemode.*;
 import com.kartersanamo.core.item.CustomItems;
 import com.kartersanamo.core.menu.MenuManager;
 import com.kartersanamo.core.util.BungeeUtil;
+import com.kartersanamo.core.util.TimeUtil;
 import lombok.Getter;
 import org.bukkit.GameMode;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -22,9 +23,19 @@ public class CorePlugin extends JavaPlugin {
     public static CorePlugin instance;
     private MenuManager menuManager;
 
+    static {
+        TimeUtil.applyDefault();
+    }
+
+    @Override
+    public void onLoad() {
+        TimeUtil.applyDefault();
+    }
+
     @Override
     public void onEnable() {
         instance = this;
+        TimeUtil.applyDefault();
         this.menuManager = MenuManager.getInstance(this);
         CustomItems.install(this);
         BungeeUtil.register(this);
