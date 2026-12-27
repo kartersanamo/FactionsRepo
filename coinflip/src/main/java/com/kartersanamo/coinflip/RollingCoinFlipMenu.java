@@ -141,7 +141,7 @@ public class RollingCoinFlipMenu extends Menu {
                 }
                 wait = delayTicks;
             }
-        }.runTaskTimer(CoinFlipPlugin.getInstance(), 1L, 1L);
+        }.runTaskTimer(CoinFlipPlugin.getInstance(), 1L, 5L);
     }
 
     private void swapHead() {
