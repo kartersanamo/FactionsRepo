@@ -5,7 +5,7 @@ import com.kartersanamo.core.util.ColorUtil;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class CoinFlipPlugin extends JavaPlugin {
-    private final static String PREFIX = ColorUtil.translate("&a&lCoinflip&8» &7");
+    private final static String PREFIX = ColorUtil.translate("&a&lCoinflip &8» &7");
     private final CoinFlipManager coinFlipManager;
 
     public CoinFlipPlugin() {

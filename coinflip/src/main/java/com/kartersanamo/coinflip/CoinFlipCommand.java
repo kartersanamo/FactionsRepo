@@ -30,7 +30,8 @@ public class CoinFlipCommand extends BaseCommand {
         }
 
         if (amount < coinFlipManager.MINIMUM_WAGER) {
-            player.sendMessage(CoinFlipPlugin.prefix("That amount is less than the minimum wager of &c%s&7, please try again!", coinFlipManager.MINIMUM_WAGER));
+            player.sendMessage(CoinFlipPlugin.prefix("That amount is less than the minimum wager of &c%s&7, please try again!",
+                    Economy.format(coinFlipManager.MINIMUM_WAGER)));
             return;
         }
 
@@ -60,6 +61,6 @@ public class CoinFlipCommand extends BaseCommand {
             player.sendMessage(CoinFlipPlugin.prefix("You do not have a pending coin flip request!"));
             return;
         }
-        player.sendMessage(CoinFlipPlugin.prefix("You have canceled your coin flip of '&a%s&7'.", amount));
+        player.sendMessage(CoinFlipPlugin.prefix("You have canceled your coin flip of '&a%s&7'.", Economy.format(amount)));
     }
 }

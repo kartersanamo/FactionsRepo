@@ -28,7 +28,7 @@ public class CoinFlip {
 
     public void accept(Player opponent) {
         this.opponent = opponent;
-        creator.sendMessage(CoinFlipPlugin.prefix(opponent.getDisguisedName() + " has accepted your coinflip of &a%s&7.", this.wager));
+        creator.sendMessage(CoinFlipPlugin.prefix("&f%s &7has accepted your coinflip of &a%s&7.", opponent.getDisguisedName(), Economy.format(this.wager)));
         // start rolling
         // choose winner
         // give money
