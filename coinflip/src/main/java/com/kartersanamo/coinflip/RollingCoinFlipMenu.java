@@ -12,9 +12,9 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 public class RollingCoinFlipMenu extends Menu {
     private final CoinFlip coinFlip;
-    private Player currentHead;
-    private ItemStack creatorHead;
-    private ItemStack opponentHead;
+    private CoinFlipSide currentSide;
+    private ItemStack headsItem;
+    private ItemStack tailsItem;
 
     public RollingCoinFlipMenu(CoinFlip coinFlip) {
         super(
@@ -26,10 +26,14 @@ public class RollingCoinFlipMenu extends Menu {
         build();
     }
 
+    private static CoinFlipSide opposite(CoinFlipSide side) {
+        return side == CoinFlipSide.HEADS ? CoinFlipSide.TAILS : CoinFlipSide.HEADS;
+    }
+
     private void build() {
-        createHeads();
+        createSideItems();
         CoinFlipSide side = coinFlip.getCoinFlipSide();
-        CoinFlipSide opponentSide = side == CoinFlipSide.HEADS ? CoinFlipSide.TAILS : CoinFlipSide.HEADS;
+        CoinFlipSide opponentSide = opposite(side);
         Player creator = coinFlip.getCreator();
         Player opponent = coinFlip.getOpponent();
 
@@ -49,35 +53,25 @@ public class RollingCoinFlipMenu extends Menu {
                         " &7" + StringUtil.title(opponentSide.name()))
                 .build();
 
-        ItemStack headsItem = new ItemBuilder(Material.DIAMOND)
-                .name(Brand.getPrimaryColor() + "Heads")
-                .glow()
-                .build();
-
-        ItemStack tailsItem = new ItemBuilder(Material.EMERALD)
-                .name(Brand.getPrimaryColor() + "Tails")
-                .glow()
-                .build();
-
         setItem(0, creatorItem);
-        setItem(1, side == CoinFlipSide.HEADS ? headsItem : tailsItem);
+        setItem(1, itemFor(side));
         setItem(8, opponentItem);
-        setItem(7, opponentSide == CoinFlipSide.HEADS ? headsItem : tailsItem);
+        setItem(7, itemFor(opponentSide));
 
         startCountdown();
     }
 
-    private void createHeads() {
-        if (this.creatorHead == null) {
-            this.creatorHead = new ItemBuilder(Material.SKULL_ITEM)
-                    .texture(this.coinFlip.getCreator().getSkin())
-                    .name("&f" + this.coinFlip.getCreator().getDisguisedName())
+    private void createSideItems() {
+        if (this.headsItem == null) {
+            this.headsItem = new ItemBuilder(Material.DIAMOND)
+                    .name(Brand.getPrimaryColor() + "Heads")
+                    .glow()
                     .build();
         }
-        if (this.opponentHead == null) {
-            this.opponentHead = new ItemBuilder(Material.SKULL_ITEM)
-                    .texture(this.coinFlip.getOpponent().getSkin())
-                    .name("&f" + this.coinFlip.getOpponent().getDisguisedName())
+        if (this.tailsItem == null) {
+            this.tailsItem = new ItemBuilder(Material.EMERALD)
+                    .name(Brand.getPrimaryColor() + "Tails")
+                    .glow()
                     .build();
         }
     }
@@ -101,10 +95,7 @@ public class RollingCoinFlipMenu extends Menu {
                         .build();
 
                 setItem(4, countItem);
-
-                // This is needed to show updates to bypass Spigot's fastSync
-                coinFlip.getCreator().updateInventory();
-                coinFlip.getOpponent().updateInventory();
+                refreshViewers();
 
                 SoundUtil.play(coinFlip.getCreator(), Sound.NOTE_PLING);
                 SoundUtil.play(coinFlip.getOpponent(), Sound.NOTE_PLING);
@@ -114,8 +105,8 @@ public class RollingCoinFlipMenu extends Menu {
     }
 
     private void startRoll() {
-        this.currentHead = this.coinFlip.getCreator();
-        setItem(4, this.creatorHead);
+        this.currentSide = CoinFlipSide.HEADS;
+        setItem(4, this.headsItem);
 
         new BukkitRunnable() {
             int swapsLeft = RandomUtil.getRandInt(28, 36);
@@ -129,11 +120,8 @@ public class RollingCoinFlipMenu extends Menu {
                     return;
                 }
 
-                swapHead();
-
-                // This is needed to show updates to bypass Spigot's fastSync
-                coinFlip.getCreator().updateInventory();
-                coinFlip.getOpponent().updateInventory();
+                swapSide();
+                refreshViewers();
 
                 SoundUtil.play(coinFlip.getCreator(), Sound.NOTE_PLING);
                 SoundUtil.play(coinFlip.getOpponent(), Sound.NOTE_PLING);
@@ -141,7 +129,8 @@ public class RollingCoinFlipMenu extends Menu {
 
                 if (swapsLeft <= 0) {
                     showWinner();
-                    // do payout later to allow winner to correct ^ if needed
+                    refreshViewers();
+                    // do payout later to allow winner to correct if needed
                     new BukkitRunnable() {
                         @Override
                         public void run() {
@@ -161,24 +150,30 @@ public class RollingCoinFlipMenu extends Menu {
         }.runTaskTimer(CoinFlipPlugin.getInstance(), 1L, 1L);
     }
 
-    private void swapHead() {
-        // Current head is creator, swap to opponent
-        if (this.currentHead.getUniqueId().equals(this.coinFlip.getCreator().getUniqueId())) {
-            this.currentHead = this.coinFlip.getOpponent();
-            setItem(4, this.opponentHead);
-            // Current head is opponent, swap to creator
-        } else {
-            this.currentHead = this.coinFlip.getCreator();
-            setItem(4, this.creatorHead);
-        }
+    private void swapSide() {
+        this.currentSide = opposite(this.currentSide);
+        setItem(4, itemFor(this.currentSide));
     }
 
     private void showWinner() {
-        // We need to check if the head currently there is the right head
-        Player currentHead = this.currentHead;
-        Player winner = this.coinFlip.getWinner();
-        if (!(currentHead.getUniqueId().equals(winner.getUniqueId()))) {
-            swapHead();
+        if (this.currentSide != winningSide()) {
+            swapSide();
         }
+    }
+
+    private CoinFlipSide winningSide() {
+        if (coinFlip.getWinner().getUniqueId().equals(coinFlip.getCreator().getUniqueId())) {
+            return coinFlip.getCoinFlipSide();
+        }
+        return opposite(coinFlip.getCoinFlipSide());
+    }
+
+    private ItemStack itemFor(CoinFlipSide side) {
+        return side == CoinFlipSide.HEADS ? this.headsItem : this.tailsItem;
+    }
+
+    private void refreshViewers() {
+        coinFlip.getCreator().updateInventory();
+        coinFlip.getOpponent().updateInventory();
     }
 }
