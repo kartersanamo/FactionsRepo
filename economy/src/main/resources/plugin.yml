@@ -4,3 +4,6 @@ main: com.kartersanamo.economy.EconomyPlugin
 author: Karter Sanamo
 description: A full feature economy plugin
 depend: [ Core, Database ]
+permissions:
+  economy.commands.balance:
+    default: true

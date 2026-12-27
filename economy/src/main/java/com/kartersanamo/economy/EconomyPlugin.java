@@ -1,5 +1,6 @@
 package com.kartersanamo.economy;
 
+import co.aikar.commands.BukkitCommandManager;
 import com.kartersanamo.core.config.PluginConfig;
 import lombok.Getter;
 import org.bukkit.entity.Player;
@@ -41,6 +42,8 @@ public class EconomyPlugin extends JavaPlugin implements Listener {
         }
 
         getServer().getPluginManager().registerEvents(this, this);
+        BukkitCommandManager commandManager = new BukkitCommandManager(this);
+        commandManager.registerCommand(new BalanceCommand());
         for (Player player : getServer().getOnlinePlayers()) {
             store.ensureAccount(player.getUniqueId(), player.getName());
         }
