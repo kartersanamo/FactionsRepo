@@ -49,8 +49,8 @@ public final class PermissionManager {
         return calculator.checkRank(RankAPI.getRank(player.getUniqueId()), permission);
     }
 
-    public PermissionCheck checkRank(String rankId, String permission) {
-        return calculator.checkRank(rankId, permission);
+    private static String resolveRank(String rankId) {
+        return RankAPI.resolveId(rankId);
     }
 
     public PermissionCheck checkPlayer(UUID uuid, String permission) {
@@ -72,12 +72,12 @@ public final class PermissionManager {
         return player != null && player.hasPermission(permission);
     }
 
-    public Map<String, Boolean> rankNodes(String rankId) {
-        return store.nodes(rankId);
+    public PermissionCheck checkRank(String rankId, String permission) {
+        return calculator.checkRank(resolveRank(rankId), permission);
     }
 
-    public Map<String, Boolean> effectiveNodes(String rankId) {
-        return calculator.effectiveNodes(rankId);
+    public Map<String, Boolean> rankNodes(String rankId) {
+        return store.nodes(resolveRank(rankId));
     }
 
     public boolean give(String rankId, String permission) {
@@ -88,22 +88,16 @@ public final class PermissionManager {
         return set(rankId, permission, false);
     }
 
-    public boolean take(String rankId, String permission) {
-        if (!RankAPI.hasRank(rankId) || !PermissionCalculator.validNode(permission)) {
-            return false;
-        }
-        boolean updated = store.unset(rankId, PermissionCalculator.normalize(permission));
-        if (updated) {
-            refreshAll();
-        }
-        return updated;
+    public Map<String, Boolean> effectiveNodes(String rankId) {
+        return calculator.effectiveNodes(resolveRank(rankId));
     }
 
-    public boolean clear(String rankId) {
-        if (!RankAPI.hasRank(rankId)) {
+    public boolean take(String rankId, String permission) {
+        String resolved = resolveRank(rankId);
+        if (resolved == null || !PermissionCalculator.validNode(permission)) {
             return false;
         }
-        boolean updated = store.clear(rankId.toLowerCase(Locale.ROOT));
+        boolean updated = store.unset(resolved, PermissionCalculator.normalize(permission));
         if (updated) {
             refreshAll();
         }
@@ -189,11 +183,12 @@ public final class PermissionManager {
         }
     }
 
-    private boolean set(String rankId, String permission, boolean value) {
-        if (!RankAPI.hasRank(rankId) || !PermissionCalculator.validNode(permission)) {
+    public boolean clear(String rankId) {
+        String resolved = resolveRank(rankId);
+        if (resolved == null) {
             return false;
         }
-        boolean updated = store.set(rankId, PermissionCalculator.normalize(permission), value);
+        boolean updated = store.clear(resolved);
         if (updated) {
             refreshAll();
         }
@@ -226,6 +221,18 @@ public final class PermissionManager {
         if (granted > 0) {
             plugin.getLogger().info("Seeded " + granted + " permission(s) from config.");
         }
+    }
+
+    private boolean set(String rankId, String permission, boolean value) {
+        String resolved = resolveRank(rankId);
+        if (resolved == null || !PermissionCalculator.validNode(permission)) {
+            return false;
+        }
+        boolean updated = store.set(resolved, PermissionCalculator.normalize(permission), value);
+        if (updated) {
+            refreshAll();
+        }
+        return updated;
     }
 
     private Map<String, Boolean> expandForAttachment(String rankId) {

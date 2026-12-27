@@ -92,7 +92,10 @@ public final class MemberHover {
         if (plugin == null || !plugin.isEnabled()) {
             return null;
         }
-        Object value = invoke(plugin, "getRank", uuid);
+        Object value = invoke(plugin, "getDisplayName", uuid);
+        if (value == null) {
+            value = invoke(plugin, "getRank", uuid);
+        }
         if (value == null) {
             value = invoke(plugin, "getRank", name);
         }

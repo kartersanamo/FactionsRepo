@@ -4,3 +4,4 @@ main: com.kartersanamo.hub.HubPlugin
 author: Karter Sanamo
 description: Hub join items and server selector.
 depend: [ Core, Database ]
+softdepend: [ Rank ]

@@ -1,5 +1,7 @@
 package com.kartersanamo.rank;
 
+import org.bukkit.entity.Player;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -21,9 +23,23 @@ public final class RankAPI {
         return manager != null && manager.hasRank(rankId);
     }
 
+    public static String resolveId(String rankId) {
+        RankManager manager = manager();
+        return manager == null ? null : manager.resolveId(rankId);
+    }
+
     public static Rank getRankData(String rankId) {
         RankManager manager = manager();
         return manager == null ? null : manager.getRankData(rankId);
+    }
+
+    public static Rank rankOf(UUID uuid) {
+        RankManager manager = manager();
+        return manager == null ? null : manager.rankOf(uuid);
+    }
+
+    public static Rank rankOf(Player player) {
+        return player == null ? null : rankOf(player.getUniqueId());
     }
 
     public static List<Rank> getRanks() {
@@ -54,9 +70,39 @@ public final class RankAPI {
         return manager == null ? defaultRank() : manager.getRank(name);
     }
 
+    public static String getDisplayName(UUID uuid) {
+        Rank rank = rankOf(uuid);
+        return rank == null ? defaultRank() : rank.displayName();
+    }
+
+    public static String getPrefix(UUID uuid) {
+        Rank rank = rankOf(uuid);
+        return rank == null ? "" : rank.prefix();
+    }
+
+    public static String getColor(UUID uuid) {
+        Rank rank = rankOf(uuid);
+        return rank == null ? "&f" : rank.color();
+    }
+
+    public static boolean isStaff(UUID uuid) {
+        Rank rank = rankOf(uuid);
+        return rank != null && rank.staff();
+    }
+
     public static boolean setRank(UUID uuid, String name, String rankId) {
         RankManager manager = manager();
         return manager != null && manager.setRank(uuid, name, rankId);
+    }
+
+    public static Rank nextRank(String rankId) {
+        RankManager manager = manager();
+        return manager == null ? null : manager.nextRank(rankId);
+    }
+
+    public static Rank previousRank(String rankId) {
+        RankManager manager = manager();
+        return manager == null ? null : manager.previousRank(rankId);
     }
 
     public static UUID resolveUuid(String name) {

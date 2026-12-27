@@ -11,16 +11,14 @@ import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
-@CommandAlias("setrank")
+@CommandAlias("setrank|rankset")
 @CommandPermission("rank.admin")
 public final class SetRankCommand extends BaseCommand {
 
-    @Default
-    @Syntax("<player> <rank>")
-    @CommandCompletion("@players @ranks")
-    public void onSetRank(CommandSender sender, String targetName, String rankId) {
-        if (!RankAPI.hasRank(rankId)) {
-            RankMessages.error(sender, "Unknown rank '" + rankId + "'. Use /ranks.");
+    static void apply(CommandSender sender, String targetName, String rankInput) {
+        String rankId = RankAPI.resolveId(rankInput);
+        if (rankId == null) {
+            RankMessages.error(sender, "Unknown rank '" + rankInput + "'. Use /ranks list.");
             return;
         }
         UUID uuid = RankAPI.resolveUuid(targetName);
@@ -40,5 +38,12 @@ public final class SetRankCommand extends BaseCommand {
         if (target != null && target != sender) {
             RankMessages.info(target, "Your rank is now " + display + ".");
         }
+    }
+
+    @Default
+    @Syntax("<player> <rank>")
+    @CommandCompletion("@players @ranks")
+    public void onSetRank(CommandSender sender, String targetName, String rankId) {
+        apply(sender, targetName, rankId);
     }
 }

@@ -45,8 +45,12 @@ All `/perm` commands require `permission.admin` (op by default). Aliases: `/perm
 
 ```java
 PermissionAPI.has(player, "core.commands.fly");
-PermissionAPI.give("vip", "home.extra");
-PermissionAPI.checkRank("admin", "factions.admin");
+PermissionAPI.
+
+give("sequoia","home.extra");
+PermissionAPI.
+
+checkRank("administrator","factions.admin");
 ```
 
 Other plugins should keep using Bukkit `player.hasPermission(...)`. Permission injects those checks.

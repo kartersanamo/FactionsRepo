@@ -1,64 +1,175 @@
 # Players with no stored rank receive this rank.
+config-version: 2
 default-rank: member
 
-# Rank ids are lowercase. inherit is optional and must name another rank in this list.
+# Rank ids are lowercase. inherit must name another rank in this list.
 # Permission nodes live in the Permission plugin and follow this inherit chain.
+# prefix is the nametag/chat tag. Keep it short; 1.8 nametags clip long prefixes.
 ranks:
   member:
     display-name: Member
+    group: player
     weight: 0
     prefix: "&7"
     color: "&7"
-  vip:
-    display-name: VIP
+    material: PAPER
+  sprout:
+    display-name: Sprout
+    group: player
     weight: 10
     inherit: member
-    prefix: "&a[VIP] "
+    prefix: "&a[Sprout] "
     color: "&a"
-  mvp:
-    display-name: MVP
+    material: SAPLING
+  bloom:
+    display-name: Bloom
+    group: player
     weight: 20
-    inherit: vip
-    prefix: "&b[MVP] "
-    color: "&b"
-  elite:
-    display-name: Elite
-    weight: 30
-    inherit: mvp
-    prefix: "&d[Elite] "
+    inherit: sprout
+    prefix: "&d[Bloom] "
     color: "&d"
+    material: RED_ROSE
+  grove:
+    display-name: Grove
+    group: player
+    weight: 30
+    inherit: bloom
+    prefix: "&2[Grove] "
+    color: "&2"
+    material: LOG
+  cedar:
+    display-name: Cedar
+    group: player
+    weight: 40
+    inherit: grove
+    prefix: "&6[Cedar] "
+    color: "&6"
+    material: LOG_2
+  sequoia:
+    display-name: Sequoia
+    group: player
+    weight: 50
+    inherit: cedar
+    prefix: "&c[Sequoia] "
+    color: "&c"
+    material: LEAVES
+  sequoia-plus:
+    display-name: Sequoia+
+    group: player
+    weight: 55
+    inherit: sequoia
+    prefix: "&c[Sequoia&4+&c] "
+    color: "&c"
+    material: GOLDEN_APPLE
+    aliases:
+      - sequoia+
+      - sequoiaplus
+      - sequoia_plus
+  elder:
+    display-name: Elder
+    group: player
+    weight: 60
+    inherit: sequoia-plus
+    prefix: "&5[Elder] "
+    color: "&5"
+    material: NETHER_STAR
   helper:
     display-name: Helper
-    weight: 80
-    inherit: elite
+    group: staff
+    weight: 100
+    inherit: elder
     staff: true
     prefix: "&9[Helper] "
     color: "&9"
-  mod:
-    display-name: Mod
-    weight: 90
+    material: BOOK
+  moderator:
+    display-name: Moderator
+    group: staff
+    weight: 110
     inherit: helper
     staff: true
     prefix: "&2[Mod] "
     color: "&2"
-  admin:
-    display-name: Admin
-    weight: 100
-    inherit: mod
+    material: IRON_SWORD
+    aliases:
+      - mod
+  senior-moderator:
+    display-name: Senior Moderator
+    group: staff
+    weight: 120
+    inherit: moderator
+    staff: true
+    prefix: "&2[SrMod] "
+    color: "&2"
+    material: DIAMOND_SWORD
+    aliases:
+      - srmod
+      - seniormod
+      - senior-mod
+      - seniormoderator
+  junior-administrator:
+    display-name: Junior Administrator
+    group: staff
+    weight: 130
+    inherit: senior-moderator
+    staff: true
+    prefix: "&c[JrAdmin] "
+    color: "&c"
+    material: GOLD_INGOT
+    aliases:
+      - jradmin
+      - junior-admin
+      - junioradmin
+  administrator:
+    display-name: Administrator
+    group: staff
+    weight: 140
+    inherit: junior-administrator
     staff: true
     prefix: "&c[Admin] "
     color: "&c"
+    material: DIAMOND
+    aliases:
+      - admin
+  senior-administrator:
+    display-name: Senior Administrator
+    group: staff
+    weight: 150
+    inherit: administrator
+    staff: true
+    prefix: "&4[SrAdmin] "
+    color: "&4"
+    material: EMERALD
+    aliases:
+      - sradmin
+      - senior-admin
+      - senioradmin
+  manager:
+    display-name: Manager
+    group: staff
+    weight: 160
+    inherit: senior-administrator
+    staff: true
+    prefix: "&6[Manager] "
+    color: "&6"
+    material: WATCH
   developer:
     display-name: Developer
-    weight: 110
-    inherit: admin
+    group: staff
+    weight: 170
+    inherit: manager
     staff: true
-    prefix: "&3[Developer] "
+    prefix: "&3[Dev] "
     color: "&3"
+    material: COMMAND
+    aliases:
+      - dev
   owner:
     display-name: Owner
-    weight: 120
+    group: staff
+    weight: 180
     inherit: developer
     staff: true
     prefix: "&4[Owner] "
     color: "&4"
+    material: BEACON

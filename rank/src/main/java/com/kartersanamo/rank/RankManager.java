@@ -3,6 +3,7 @@ package com.kartersanamo.rank;
 import com.kartersanamo.core.config.PluginConfig;
 import com.kartersanamo.rank.event.PlayerRankChangeEvent;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 
@@ -10,9 +11,12 @@ import java.util.*;
 
 public final class RankManager {
 
+    private static final int MAX_PREFIX_LENGTH = 32;
+
     private final RankPlugin plugin;
     private final RankStore store;
     private final Map<String, Rank> ranks = new LinkedHashMap<>();
+    private final Map<String, String> lookup = new LinkedHashMap<>();
     private String defaultRank = "member";
 
     RankManager(RankPlugin plugin) {
@@ -28,9 +32,29 @@ public final class RankManager {
         return !ranks.isEmpty();
     }
 
+    private static String normalizeKey(String value) {
+        return value.trim().toLowerCase(Locale.ROOT).replace(' ', '-');
+    }
+
+    String defaultRank() {
+        return defaultRank;
+    }
+
+    private static Material parseMaterial(String value) {
+        if (value == null || value.isBlank()) {
+            return Material.PAPER;
+        }
+        try {
+            return Material.valueOf(value.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException ignored) {
+            return Material.PAPER;
+        }
+    }
+
     void reloadRanks() {
         PluginConfig config = RankPlugin.config();
         ranks.clear();
+        lookup.clear();
         ConfigurationSection section = config.raw().getConfigurationSection("ranks");
         if (section != null) {
             for (String key : section.getKeys(false)) {
@@ -38,27 +62,44 @@ public final class RankManager {
                 if (rankSection == null) {
                     continue;
                 }
-                String id = key.toLowerCase(Locale.ROOT);
+                String id = normalizeKey(key);
                 String inherit = rankSection.getString("inherit");
                 if (inherit != null && inherit.isBlank()) {
                     inherit = null;
                 } else if (inherit != null) {
-                    inherit = inherit.toLowerCase(Locale.ROOT);
+                    inherit = normalizeKey(inherit);
                 }
-                ranks.put(id, new Rank(
+                String prefix = rankSection.getString("prefix", "");
+                if (prefix != null && prefix.length() > MAX_PREFIX_LENGTH) {
+                    plugin.getLogger().warning("Rank " + id + " prefix is longer than " + MAX_PREFIX_LENGTH + " characters.");
+                    prefix = prefix.substring(0, MAX_PREFIX_LENGTH);
+                }
+                boolean staff = rankSection.getBoolean("staff", false);
+                Rank rank = new Rank(
                         id,
                         rankSection.getString("display-name", id),
+                        rankSection.getString("group", staff ? "staff" : "player"),
                         rankSection.getInt("weight", 0),
                         inherit,
-                        rankSection.getBoolean("staff", false),
-                        rankSection.getString("prefix", ""),
-                        rankSection.getString("color", "&f")
-                ));
+                        staff,
+                        prefix == null ? "" : prefix,
+                        rankSection.getString("color", "&f"),
+                        parseMaterial(rankSection.getString("material", "PAPER")),
+                        rankSection.getStringList("aliases")
+                );
+                ranks.put(id, rank);
+                index(id, id);
+                index(rank.displayName(), id);
+                index(rank.displayName().replace(" ", ""), id);
+                index(rank.displayName().replace(" ", "-"), id);
+                for (String alias : rank.aliases()) {
+                    index(alias, id);
+                }
             }
         }
 
         String configuredDefault = config.getString("default-rank", "member");
-        defaultRank = configuredDefault == null ? "member" : configuredDefault.toLowerCase(Locale.ROOT);
+        defaultRank = configuredDefault == null ? "member" : normalizeKey(configuredDefault);
         if (!ranks.containsKey(defaultRank) && !ranks.isEmpty()) {
             defaultRank = ranks.keySet().iterator().next();
             plugin.getLogger().warning("default-rank is missing from ranks. Using " + defaultRank + ".");
@@ -71,26 +112,35 @@ public final class RankManager {
         }
     }
 
-    String defaultRank() {
-        return defaultRank;
-    }
-
     boolean hasRank(String rankId) {
-        return rankId != null && ranks.containsKey(rankId.toLowerCase(Locale.ROOT));
+        return resolveId(rankId) != null;
     }
 
-    Rank getRankData(String rankId) {
-        if (rankId == null) {
-            return ranks.get(defaultRank);
+    String resolveId(String input) {
+        if (input == null || input.isBlank()) {
+            return null;
         }
-        Rank rank = ranks.get(rankId.toLowerCase(Locale.ROOT));
-        return rank != null ? rank : ranks.get(defaultRank);
+        String key = normalizeKey(input);
+        String resolved = lookup.get(key);
+        if (resolved != null) {
+            return resolved;
+        }
+        return lookup.get(key.replace("+", "-plus").replace("_", "-"));
     }
 
     List<Rank> getRanks() {
         List<Rank> list = new ArrayList<>(ranks.values());
         list.sort(Comparator.comparingInt(Rank::weight).thenComparing(Rank::id));
         return list;
+    }
+
+    Rank getRankData(String rankId) {
+        String resolved = resolveId(rankId);
+        if (resolved == null) {
+            return ranks.get(defaultRank);
+        }
+        Rank rank = ranks.get(resolved);
+        return rank != null ? rank : ranks.get(defaultRank);
     }
 
     List<String> rankIds() {
@@ -116,14 +166,27 @@ public final class RankManager {
         return chain;
     }
 
-    String getRank(UUID uuid) {
-        String stored = store.lookupStoredRank(uuid, defaultRank);
-        return hasRank(stored) ? stored : defaultRank;
+    Rank rankOf(UUID uuid) {
+        return getRankData(getRank(uuid));
     }
 
     String getRank(String name) {
         UUID uuid = store.resolveUuid(name);
         return uuid == null ? defaultRank : getRank(uuid);
+    }
+
+    List<Rank> ranksInGroup(String group) {
+        return getRanks().stream().filter(rank -> rank.group().equalsIgnoreCase(group)).toList();
+    }
+
+    public void unload(UUID uuid) {
+        store.unload(uuid);
+    }
+
+    String getRank(UUID uuid) {
+        String stored = store.lookupStoredRank(uuid, defaultRank);
+        String resolved = resolveId(stored);
+        return resolved != null ? resolved : defaultRank;
     }
 
     public void load(Player player) {
@@ -132,26 +195,29 @@ public final class RankManager {
         }
         store.load(player.getUniqueId(), player.getName(), defaultRank);
         String stored = store.getRank(player.getUniqueId());
-        if (stored != null && !hasRank(stored)) {
+        String resolved = resolveId(stored);
+        if (resolved == null) {
             store.save(player.getUniqueId(), player.getName(), defaultRank);
+        } else if (!resolved.equals(stored)) {
+            store.save(player.getUniqueId(), player.getName(), resolved);
         }
-    }
-
-    public void unload(UUID uuid) {
-        store.unload(uuid);
     }
 
     boolean setRank(UUID uuid, String name, String rankId) {
-        if (uuid == null || !hasRank(rankId)) {
+        String next = resolveId(rankId);
+        if (uuid == null || next == null) {
             return false;
         }
-        String next = rankId.toLowerCase(Locale.ROOT);
         String previous = getRank(uuid);
         if (!store.save(uuid, name == null ? store.resolveName(uuid) : name, next)) {
             return false;
         }
         if (!previous.equals(next)) {
             Bukkit.getPluginManager().callEvent(new PlayerRankChangeEvent(uuid, previous, next));
+        }
+        Player online = Bukkit.getPlayer(uuid);
+        if (online != null) {
+            plugin.getDisplay().apply(online);
         }
         return true;
     }
@@ -164,11 +230,37 @@ public final class RankManager {
         return store.resolveName(uuid);
     }
 
-    private String normalizeExisting(String rankId) {
-        if (rankId == null || rankId.isBlank()) {
-            return defaultRank;
+    Rank nextRank(String rankId) {
+        List<Rank> ordered = getRanks();
+        String current = resolveId(rankId);
+        for (int i = 0; i < ordered.size(); i++) {
+            if (ordered.get(i).id().equals(current) && i + 1 < ordered.size()) {
+                return ordered.get(i + 1);
+            }
         }
-        String id = rankId.toLowerCase(Locale.ROOT);
-        return ranks.containsKey(id) ? id : defaultRank;
+        return null;
+    }
+
+    Rank previousRank(String rankId) {
+        List<Rank> ordered = getRanks();
+        String current = resolveId(rankId);
+        for (int i = 0; i < ordered.size(); i++) {
+            if (ordered.get(i).id().equals(current) && i > 0) {
+                return ordered.get(i - 1);
+            }
+        }
+        return null;
+    }
+
+    private void index(String raw, String id) {
+        if (raw == null || raw.isBlank()) {
+            return;
+        }
+        lookup.put(normalizeKey(raw), id);
+    }
+
+    private String normalizeExisting(String rankId) {
+        String resolved = resolveId(rankId);
+        return resolved != null ? resolved : defaultRank;
     }
 }

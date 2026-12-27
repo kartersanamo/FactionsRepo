@@ -2,10 +2,7 @@ package com.kartersanamo.rank;
 
 import co.aikar.commands.BukkitCommandManager;
 import com.kartersanamo.core.config.PluginConfig;
-import com.kartersanamo.rank.commands.RankCommand;
-import com.kartersanamo.rank.commands.RankPluginCommand;
-import com.kartersanamo.rank.commands.RanksCommand;
-import com.kartersanamo.rank.commands.SetRankCommand;
+import com.kartersanamo.rank.commands.*;
 import com.kartersanamo.rank.event.RankReloadEvent;
 import com.kartersanamo.rank.listeners.RankPlayerListener;
 import lombok.Getter;
@@ -20,6 +17,7 @@ public class RankPlugin extends JavaPlugin {
     private static RankPlugin plugin;
     private PluginConfig pluginConfig;
     private RankManager rankManager;
+    private RankDisplay display;
 
     public static RankPlugin getInstance() {
         return plugin;
@@ -44,6 +42,29 @@ public class RankPlugin extends JavaPlugin {
         return RankAPI.getRank(uuid);
     }
 
+    public String getDisplayName(UUID uuid) {
+        return RankAPI.getDisplayName(uuid);
+    }
+
+    private void migrateLegacyConfig() {
+        int version = pluginConfig.getInt("config-version", 1);
+        org.bukkit.configuration.ConfigurationSection ranks = pluginConfig.raw().getConfigurationSection("ranks");
+        boolean legacy = ranks == null
+                || ranks.contains("vip")
+                || ranks.contains("mvp")
+                || ranks.contains("elite")
+                || !ranks.contains("sprout")
+                || !ranks.contains("sequoia-plus")
+                || !ranks.contains("elder")
+                || !ranks.contains("owner");
+        if (version >= 2 && !legacy) {
+            return;
+        }
+        saveResource("config.yml", true);
+        pluginConfig.reload();
+        getLogger().info("Updated Rank config to the current rank ladder.");
+    }
+
     @Override
     public void onEnable() {
         plugin = this;
@@ -54,27 +75,34 @@ public class RankPlugin extends JavaPlugin {
         }
 
         pluginConfig = new PluginConfig(this);
+        migrateLegacyConfig();
         rankManager = new RankManager(this);
         if (!rankManager.setup()) {
             getLogger().severe("Could not create the rank database or load ranks. Disabling Rank.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+        display = new RankDisplay(rankManager);
 
-        getServer().getPluginManager().registerEvents(new RankPlayerListener(rankManager), this);
+        getServer().getPluginManager().registerEvents(new RankPlayerListener(rankManager, display), this);
         registerCommands();
 
         for (Player player : getServer().getOnlinePlayers()) {
             rankManager.load(player);
+            display.apply(player);
         }
+        getServer().getScheduler().runTaskTimer(this, display::refreshNametags, 20L, 20L);
 
-        getLogger().info("RankPlugin has been enabled!");
+        getLogger().info("RankPlugin has been enabled with " + RankAPI.getRanks().size() + " ranks.");
     }
 
     @Override
     public void onDisable() {
         if (rankManager != null) {
             for (Player player : getServer().getOnlinePlayers()) {
+                if (display != null) {
+                    display.clear(player);
+                }
                 rankManager.unload(player.getUniqueId());
             }
         }
@@ -86,6 +114,7 @@ public class RankPlugin extends JavaPlugin {
         rankManager.reloadRanks();
         for (Player player : getServer().getOnlinePlayers()) {
             rankManager.load(player);
+            display.apply(player);
         }
         getServer().getPluginManager().callEvent(new RankReloadEvent());
     }
@@ -96,6 +125,8 @@ public class RankPlugin extends JavaPlugin {
         commandManager.registerCommand(new RankCommand());
         commandManager.registerCommand(new RanksCommand());
         commandManager.registerCommand(new SetRankCommand());
+        commandManager.registerCommand(new PromoteRankCommand());
+        commandManager.registerCommand(new DemoteRankCommand());
         commandManager.registerCommand(new RankPluginCommand(this));
     }
 }
