@@ -59,7 +59,7 @@ public class EcoCommand extends BaseCommand {
         notifyTarget(target.uuid, "Your balance was set to &a" + Economy.format(amount) + "&7.");
     }
 
-    @Subcommand("add")
+    @Subcommand("add|give")
     @Syntax("<ign> <amount>")
     @CommandCompletion("@players")
     public void onAdd(CommandSender sender, String ign, String amountStr) {
