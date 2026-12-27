@@ -23,6 +23,8 @@ public class Faction {
     private boolean peaceful;
     private boolean permanent;
     private boolean grace;
+    private int shieldStartHour = -1;
+    private long shieldSetAt;
     private Date creationDate;
     private Set<UUID> allyIds;
     private Set<UUID> enemyIds;
@@ -211,6 +213,26 @@ public class Faction {
         this.grace = grace;
     }
 
+    public int getShieldStartHour() {
+        return shieldStartHour;
+    }
+
+    public void setShieldStartHour(int shieldStartHour) {
+        this.shieldStartHour = shieldStartHour;
+    }
+
+    public long getShieldSetAt() {
+        return shieldSetAt;
+    }
+
+    public void setShieldSetAt(long shieldSetAt) {
+        this.shieldSetAt = shieldSetAt;
+    }
+
+    public boolean hasShieldTime() {
+        return shieldStartHour >= 0 && shieldStartHour <= 23 && shieldSetAt > 0L;
+    }
+
     public Date getCreationDate() {
         return creationDate;
     }
@@ -397,9 +419,15 @@ public class Faction {
         }
     }
 
-    /** Grace period acts as a temporary raid shield. */
+    /**
+     * Grace period acts as a temporary raid shield. Timed shields are checked by ShieldService.
+     */
     public boolean isShielded() {
         return grace;
+    }
+
+    public boolean isBaseClaim(String claimKey) {
+        return baseClaimKey != null && baseClaimKey.equals(claimKey);
     }
 
     public List<FactionPlayer> getMainMembers() {

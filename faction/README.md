@@ -19,8 +19,9 @@ Main class: `com.kartersanamo.faction.FactionPlugin` (`plugin.yml`).
 - Persists to the `faction` MySQL database (load on enable, save on disable and after changes). An existing
   `factions.yml` is imported once, then renamed to `factions.yml.migrated`.
 - Config: `plugins/Faction/config.yml`. `power-per-member` is the max power each main member adds (default 20).
-  Award amounts and intervals live under `base-points`, `pvp-points`, and `expedition-points`. `/f top` opens
-  `FTopGUI`, ranked by Base Points, with PVP and Expedition boards.
+  Shield windows use `shield.duration-hours` (default 7), `shield.first-activation-delay-hours` (default 24), and
+  `shield.timezone`. Award amounts and intervals live under `base-points`, `pvp-points`, and `expedition-points`.
+  `/f top` opens `FTopGUI`, ranked by Base Points, with PVP and Expedition boards.
 - Player text is hardcoded in `Messages`. `/f reload` reloads faction data and config from disk.
 - Claim protection (bypass via `/f bypass`).
 - Autoclaim, faction/ally chat, and fly-in-claims via `FactionListener`.
@@ -60,7 +61,7 @@ Relations: `ally`, `enemy`, `truce`, `peaceful`
 Relation colors (via `FactionSystem.getRelation` / `getRelationColor`): self green, ally light purple, truce aqua, enemy red, neutral white.
 
 Claims: `claim [radius]`, `unclaim [radius]`, `unclaimall`, `autoclaim`, `map`, `showclaims`, `seechunk`, `setbase`,
-`setcore`, `core`,
+`shield [time]`, `setcore`, `core`,
 `corner`, `safeunclaimall`, `warzoneunclaimall`
 
 Teleport: `sethome`, `Home`, `delhome`, `setwarp`, `warp`, `stuck`, `wild`, `fly`, `near`, `coords`
@@ -104,3 +105,4 @@ Misc: `bundle`
 | `EconomyService`    | Money, TNT, points, power boost, strikes, max vaults                                       |
 | `CoreService`       | Faction Core placement, pickup, and raids                                                  |
 | `PointAwardService` | Activity point awards from `config.yml`; requires a placed core                            |
+| `ShieldService`     | Timed faction shields, 24h first-activation delay, base-claim explosion lock               |

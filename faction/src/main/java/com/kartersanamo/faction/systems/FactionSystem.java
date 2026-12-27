@@ -25,6 +25,7 @@ public class FactionSystem {
     private final EconomyService economy;
     private final CoreService cores;
     private final PointAwardService points;
+    private final ShieldService shields;
 
     public FactionSystem(JavaPlugin plugin) {
         this.registry = new FactionRegistry(plugin);
@@ -36,6 +37,7 @@ public class FactionSystem {
         this.homeWarps = new HomeWarpService(registry);
         this.economy = new EconomyService(registry);
         this.points = new PointAwardService(registry);
+        this.shields = new ShieldService(registry);
     }
 
     public FactionRegistry getRegistry() {
@@ -74,6 +76,10 @@ public class FactionSystem {
         return points;
     }
 
+    public ShieldService getShields() {
+        return shields;
+    }
+
     // Registry
 
     public boolean setupStorage() {
@@ -84,6 +90,7 @@ public class FactionSystem {
         registry.load();
         cores.restoreCores();
         points.start();
+        shields.start();
     }
 
     public void save() {
@@ -92,6 +99,7 @@ public class FactionSystem {
 
     public void shutdown() {
         points.stop();
+        shields.stop();
         registry.save();
     }
 
@@ -351,6 +359,18 @@ public class FactionSystem {
         return claims.setBaseClaim(player, claim);
     }
 
+    public FactionResult setShieldTime(Player player, String time) {
+        return shields.setShieldTime(player, time);
+    }
+
+    public boolean isShieldActive(Faction faction) {
+        return shields.isActive(faction);
+    }
+
+    public boolean isBaseShielded(org.bukkit.Location location) {
+        return shields.isBaseShielded(location);
+    }
+
     public boolean canBuild(Player player, ChunkClaim claim) {
         return claims.canBuild(player, claim);
     }
@@ -444,6 +464,9 @@ public class FactionSystem {
     }
 
     public FactionResult raidCore(Player player, Faction target) {
+        if (target != null && shields.isActive(target)) {
+            return FactionResult.CORE_SHIELDED;
+        }
         return cores.raidCore(player, target);
     }
 

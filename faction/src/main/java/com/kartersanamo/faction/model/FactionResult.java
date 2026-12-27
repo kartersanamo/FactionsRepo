@@ -41,6 +41,7 @@ public enum FactionResult {
     CORE_FRIENDLY,
     CORE_NEED_OWN,
     CORE_PLACED,
+    INVALID_TIME,
     FAILED;
 
     public boolean ok() {

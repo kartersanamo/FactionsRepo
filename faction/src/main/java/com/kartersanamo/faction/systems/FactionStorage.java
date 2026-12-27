@@ -35,6 +35,8 @@ public class FactionStorage {
               peaceful TINYINT(1) NOT NULL,
               permanent TINYINT(1) NOT NULL,
               grace_period TINYINT(1) NOT NULL,
+              shield_start_hour INT NOT NULL,
+              shield_set_at BIGINT NOT NULL,
               default_rank VARCHAR(16) NOT NULL,
               creation_date BIGINT NOT NULL,
               base_claim_key VARCHAR(64) NULL,
@@ -241,6 +243,8 @@ public class FactionStorage {
         }
         ensureColumn("factions", "pvp_points", "DOUBLE NOT NULL DEFAULT 0");
         ensureColumn("factions", "expedition_points", "DOUBLE NOT NULL DEFAULT 0");
+        ensureColumn("factions", "shield_start_hour", "INT NOT NULL DEFAULT -1");
+        ensureColumn("factions", "shield_set_at", "BIGINT NOT NULL DEFAULT 0");
         migrateYamlIfNeeded();
         return true;
     }
@@ -370,6 +374,8 @@ public class FactionStorage {
             faction.setPeaceful(asBool(row.get("peaceful")));
             faction.setPermanent(asBool(row.get("permanent")));
             faction.setGrace(asBool(row.get("grace_period")));
+            faction.setShieldStartHour(asInt(row.get("shield_start_hour"), -1));
+            faction.setShieldSetAt(asLong(row.get("shield_set_at"), 0L));
             faction.setDefaultRank(parseRole(asString(row.get("default_rank"), "MEMBER")));
             faction.setCreationDate(new Date(asLong(row.get("creation_date"), System.currentTimeMillis())));
             faction.setAllyIds(allies.getOrDefault(factionId, new HashSet<>()));
@@ -420,9 +426,10 @@ public class FactionStorage {
                                 INSERT INTO factions (
                                   id, name, description, rules, power, max_power, power_boost, points, pvp_points,
                                   expedition_points, tnt, strikes,
-                                  max_vaults, money, open, peaceful, permanent, grace_period, default_rank, creation_date,
+                                  max_vaults, money, open, peaceful, permanent, grace_period, shield_start_hour,
+                                  shield_set_at, default_rank, creation_date,
                                   base_claim_key, core_location, core_placed_at, core_raid_cooldown, home
-                                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                                 """,
                         faction.getId().toString(),
                         faction.getName(),
@@ -442,6 +449,8 @@ public class FactionStorage {
                         faction.isPeaceful() ? 1 : 0,
                         faction.isPermanent() ? 1 : 0,
                         faction.isGrace() ? 1 : 0,
+                        faction.getShieldStartHour(),
+                        faction.getShieldSetAt(),
                         faction.getDefaultRank().name(),
                         faction.getCreationDate().getTime(),
                         faction.getBaseClaimKey(),
@@ -589,6 +598,8 @@ public class FactionStorage {
                 faction.setPeaceful(section.getBoolean("peaceful", false));
                 faction.setPermanent(section.getBoolean("permanent", false));
                 faction.setGrace(section.getBoolean("grace", false));
+                faction.setShieldStartHour(section.getInt("shieldStartHour", -1));
+                faction.setShieldSetAt(section.getLong("shieldSetAt", 0L));
                 faction.setDefaultRank(parseRole(section.getString("defaultRank", "MEMBER")));
                 if (section.contains("creationDate")) {
                     faction.setCreationDate(new Date(section.getLong("creationDate")));

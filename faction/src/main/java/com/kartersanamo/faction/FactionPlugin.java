@@ -18,6 +18,7 @@ import com.kartersanamo.faction.commands.faction.teleport.*;
 import com.kartersanamo.faction.listener.ClaimProtectionListener;
 import com.kartersanamo.faction.listener.FactionCoreListener;
 import com.kartersanamo.faction.listener.FactionListener;
+import com.kartersanamo.faction.listener.ShieldListener;
 import com.kartersanamo.faction.systems.FactionSystem;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -72,6 +73,7 @@ public class FactionPlugin extends JavaPlugin {
                 new ShowClaimsSubCommand(factionSystem),
                 new SeeChunkSubCommand(factionSystem),
                 new SetBaseClaimSubCommand(factionSystem),
+                new ShieldSubCommand(factionSystem),
                 new SetCoreSubCommand(factionSystem),
                 new CornerSubCommand(factionSystem),
                 new SafeUnclaimAllSubCommand(factionSystem),
@@ -153,6 +155,7 @@ public class FactionPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ClaimProtectionListener(factionSystem), this);
         getServer().getPluginManager().registerEvents(new FactionListener(factionSystem), this);
         getServer().getPluginManager().registerEvents(new FactionCoreListener(factionSystem), this);
+        getServer().getPluginManager().registerEvents(new ShieldListener(factionSystem), this);
         getLogger().info("Faction plugin has been enabled!");
     }
 

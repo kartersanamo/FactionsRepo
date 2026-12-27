@@ -58,8 +58,8 @@ public class ShowSubCommand extends FactionSubCommand {
                 "land", faction.getLand(),
                 "power", faction.getPower(),
                 "maxpower", faction.getMaxPower(),
-                "shield_status", faction.isShielded() ? "&aOn" : "&cOff",
-                "shield_time", faction.isShielded() ? "Grace period" : "No time set.",
+                "shield_status", factionSystem.getShields().statusLabel(faction),
+                "shield_time", shieldTimeLabel(faction),
                 "founded", faction.getCreationDate() != null
                         ? FOUNDED_FORMAT.format(faction.getCreationDate())
                         : "Unknown",
@@ -76,6 +76,17 @@ public class ShowSubCommand extends FactionSubCommand {
                 "offline_list", formatMemberList(offline),
                 "alts", formatAltList(faction.getAlts())
         );
+    }
+
+    private String shieldTimeLabel(Faction faction) {
+        if (faction.isGrace()) {
+            return "Grace period";
+        }
+        String window = factionSystem.getShields().factionWindowLabel(faction);
+        if (factionSystem.getShields().waitingForFirstActivation(faction)) {
+            return window + " &8(&7starts in " + factionSystem.getShields().delayRemaining(faction) + "&8)";
+        }
+        return window;
     }
 
     private static String coloredList(String color, String names) {
