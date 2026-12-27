@@ -65,6 +65,10 @@ public class CoinFlipManager {
             clicker.sendMessage(CoinFlipPlugin.prefix("You do not have enough money to accept this wager!"));
             return;
         }
+        if (whoClicked.getUniqueId().equals(coinFlip.getCreator().getUniqueId())) {
+            clicker.sendMessage(CoinFlipPlugin.prefix("You cannot accept your own coin flip!"));
+            return;
+        }
         coinFlip.accept(clicker);
     }
 
