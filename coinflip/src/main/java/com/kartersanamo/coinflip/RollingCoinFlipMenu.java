@@ -141,7 +141,13 @@ public class RollingCoinFlipMenu extends Menu {
 
                 if (swapsLeft <= 0) {
                     showWinner();
-                    coinFlip.doPayout();
+                    // do payout later to allow winner to correct ^ if needed
+                    new BukkitRunnable() {
+                        @Override
+                        public void run() {
+                            coinFlip.doPayout();
+                        }
+                    }.runTaskLater(CoinFlipPlugin.getInstance(), 1L);
                     CoinFlipPlugin.getInstance().getCoinFlipManager().removeCoinFlip(coinFlip);
                     cancel();
                     return;
@@ -168,16 +174,11 @@ public class RollingCoinFlipMenu extends Menu {
     }
 
     private void showWinner() {
-        // We need to check if the head currently there is the right head. If not, change it one more time 1 tick later
+        // We need to check if the head currently there is the right head
         Player currentHead = this.currentHead;
         Player winner = this.coinFlip.getWinner();
         if (!(currentHead.getUniqueId().equals(winner.getUniqueId()))) {
-            new BukkitRunnable() {
-                @Override
-                public void run() {
-                    swapHead();
-                }
-            }.runTaskLater(CoinFlipPlugin.getInstance(), 1L);
+            swapHead();
         }
     }
 }
