@@ -26,6 +26,7 @@ public class NetworkPlugin extends Plugin {
 
     @Getter
     private static NetworkPlugin instance;
+    private NetworkDatabase database;
     private RebootManager rebootManager;
     private ServerManager serverManager;
 
@@ -35,6 +36,12 @@ public class NetworkPlugin extends Plugin {
 
         saveDefault("config.yml");
         reloadFiles();
+
+        database = new NetworkDatabase(this);
+        if (!database.connect()) {
+            getLogger().severe("Could not connect to MySQL. Disabling Network.");
+            return;
+        }
 
         File requestDir = new File(getDataFolder(), config.getString("request-dir", "restart-requests"));
         if (!requestDir.exists() && !requestDir.mkdirs()) {
@@ -64,6 +71,13 @@ public class NetworkPlugin extends Plugin {
         if (rebootManager != null) {
             rebootManager.shutdown();
         }
+        if (database != null) {
+            database.close();
+        }
+    }
+
+    public NetworkDatabase database() {
+        return database;
     }
 
     public void reloadFiles() {

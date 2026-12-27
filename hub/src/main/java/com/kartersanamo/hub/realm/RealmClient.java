@@ -88,24 +88,13 @@ public final class RealmClient implements PluginMessageListener {
     }
 
     private static void loadCache(HubPlugin plugin) {
-        status = new RealmStatus(
-                HubPlugin.config().getString("realm-cache.game", "Factions"),
-                HubPlugin.config().getString("realm-cache.theme", "Nature"),
-                HubPlugin.config().getString("realm-cache.version", "1.8.9"),
-                HubPlugin.config().getLong("realm-cache.started-at", 0L),
-                HubPlugin.config().getLong("realm-cache.grace-ends-at", 0L)
-        );
+        status = RealmCacheStore.load();
     }
 
     private static void saveCache(HubPlugin plugin) {
         if (plugin == null) {
             return;
         }
-        HubPlugin.config().raw().set("realm-cache.game", status.game());
-        HubPlugin.config().raw().set("realm-cache.theme", status.theme());
-        HubPlugin.config().raw().set("realm-cache.version", status.version());
-        HubPlugin.config().raw().set("realm-cache.started-at", status.startedAt());
-        HubPlugin.config().raw().set("realm-cache.grace-ends-at", status.graceEndsAt());
-        HubPlugin.config().save();
+        RealmCacheStore.save(status);
     }
 }

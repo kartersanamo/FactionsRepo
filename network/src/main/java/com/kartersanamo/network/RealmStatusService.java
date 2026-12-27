@@ -10,6 +10,8 @@ import net.md_5.bungee.config.YamlConfiguration;
 import net.md_5.bungee.event.EventHandler;
 
 import java.io.*;
+import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 
 public final class RealmStatusService implements Listener {
@@ -88,19 +90,30 @@ public final class RealmStatusService implements Listener {
         saveCache(payload);
     }
 
+    private static String asString(Object value, String fallback) {
+        return value == null || value.toString().isBlank() ? fallback : value.toString();
+    }
+
+    private static long asLong(Object value) {
+        return value instanceof Number number ? number.longValue() : 0L;
+    }
+
     private void loadCache() {
-        File file = cacheFile();
-        if (!file.exists()) {
+        migrateCacheYamlIfNeeded();
+        List<Map<String, Object>> rows = plugin.database().query(
+                "SELECT game, theme, version, started_at, grace_ends_at FROM realm_cache WHERE id = 1"
+        );
+        if (rows.isEmpty()) {
             return;
         }
+        Map<String, Object> row = rows.getFirst();
         try {
-            Configuration yaml = ConfigurationProvider.getProvider(YamlConfiguration.class).load(file);
             cached = statusPayload(
-                    yaml.getString("game", "Factions"),
-                    yaml.getString("theme", "Nature"),
-                    yaml.getString("version", "1.8.9"),
-                    yaml.getLong("started-at", 0L),
-                    yaml.getLong("grace-ends-at", 0L)
+                    asString(row.get("game"), "Factions"),
+                    asString(row.get("theme"), "Nature"),
+                    asString(row.get("version"), "1.8.9"),
+                    asLong(row.get("started_at")),
+                    asLong(row.get("grace_ends_at"))
             );
         } catch (IOException exception) {
             plugin.getLogger().log(Level.WARNING, "Failed to load realm cache", exception);
@@ -111,19 +124,55 @@ public final class RealmStatusService implements Listener {
         try {
             DataInputStream in = new DataInputStream(new ByteArrayInputStream(payload));
             in.readUTF();
-            Configuration yaml = new Configuration();
-            yaml.set("game", in.readUTF());
-            yaml.set("theme", in.readUTF());
-            yaml.set("version", in.readUTF());
-            yaml.set("started-at", in.readLong());
-            yaml.set("grace-ends-at", in.readLong());
-            ConfigurationProvider.getProvider(YamlConfiguration.class).save(yaml, cacheFile());
+            plugin.database().execute(
+                    """
+                            INSERT INTO realm_cache (id, game, theme, version, started_at, grace_ends_at)
+                            VALUES (1, ?, ?, ?, ?, ?)
+                            ON DUPLICATE KEY UPDATE
+                              game = VALUES(game),
+                              theme = VALUES(theme),
+                              version = VALUES(version),
+                              started_at = VALUES(started_at),
+                              grace_ends_at = VALUES(grace_ends_at)
+                            """,
+                    in.readUTF(),
+                    in.readUTF(),
+                    in.readUTF(),
+                    in.readLong(),
+                    in.readLong()
+            );
         } catch (IOException exception) {
             plugin.getLogger().log(Level.WARNING, "Failed to save realm cache", exception);
         }
     }
 
-    private File cacheFile() {
-        return new File(plugin.getDataFolder(), "realm-cache.yml");
+    private void migrateCacheYamlIfNeeded() {
+        File file = new File(plugin.getDataFolder(), "realm-cache.yml");
+        if (!file.exists()) {
+            return;
+        }
+        if (!plugin.database().query("SELECT id FROM realm_cache WHERE id = 1").isEmpty()) {
+            return;
+        }
+        try {
+            Configuration yaml = ConfigurationProvider.getProvider(YamlConfiguration.class).load(file);
+            plugin.database().execute(
+                    """
+                            INSERT INTO realm_cache (id, game, theme, version, started_at, grace_ends_at)
+                            VALUES (1, ?, ?, ?, ?, ?)
+                            """,
+                    yaml.getString("game", "Factions"),
+                    yaml.getString("theme", "Nature"),
+                    yaml.getString("version", "1.8.9"),
+                    yaml.getLong("started-at", 0L),
+                    yaml.getLong("grace-ends-at", 0L)
+            );
+            File migrated = new File(plugin.getDataFolder(), "realm-cache.yml.migrated");
+            if (!file.renameTo(migrated)) {
+                plugin.getLogger().warning("Imported realm-cache.yml into the database, but could not rename the YAML file.");
+            }
+        } catch (IOException exception) {
+            plugin.getLogger().log(Level.WARNING, "Failed to import realm cache YAML", exception);
+        }
     }
 }

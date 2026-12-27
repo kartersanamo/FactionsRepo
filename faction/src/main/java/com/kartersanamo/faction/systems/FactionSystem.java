@@ -76,6 +76,10 @@ public class FactionSystem {
 
     // Registry
 
+    public boolean setupStorage() {
+        return registry.setupStorage();
+    }
+
     public void load() {
         registry.load();
         cores.restoreCores();

@@ -6,7 +6,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.io.IOException;
 import java.util.*;
 import java.util.logging.Logger;
 
@@ -54,6 +53,10 @@ public class FactionRegistry {
         return altInvites;
     }
 
+    public boolean setupStorage() {
+        return storage.setup();
+    }
+
     public void load() {
         FactionStorage.LoadedData data = storage.load();
         this.factions = data.factions();
@@ -65,11 +68,7 @@ public class FactionRegistry {
     }
 
     public void save() {
-        try {
-            storage.save(factions, invites, altInvites);
-        } catch (IOException exception) {
-            logger.severe("Failed to save factions: " + exception.getMessage());
-        }
+        storage.save(factions, invites, altInvites);
     }
 
     public JavaPlugin getPlugin() {

@@ -30,8 +30,7 @@ HomePlugin.config().playEffect(player, "effects.set-home");
 | `YamlFile`       | Load/save any YAML in the plugin data folder, copy jar defaults, typed getters                          |
 | `PluginConfig`   | `config.yml` plus `playEffect(player, path)` for sound/particle groups                                  |
 
-Reload with `pluginConfig.reload()`. Player data files can use `new YamlFile(plugin, "homes/" + uuid + ".yml")` without
-a jar resource.
+Reload with `pluginConfig.reload()`. YAML is for config only. Player and plugin data belong in the Database plugin.
 
 `ChatUtil.send` makes the phrases "terms of service" and "privacy policy" open the branding URLs.
 

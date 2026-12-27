@@ -8,7 +8,14 @@ down-timeout-seconds: 90
 ready-poll-millis: 500
 ready-success-pings: 2
 request-dir: restart-requests
-queue-file: queues.yml
+
+mysql:
+  host: localhost
+  port: 3306
+  username: root
+  password: ""
+  database-prefix: ""
+  pool-size: 10
 
 # Bungee server name -> Docker Compose service name.
 # Only these backends may be rebooted.

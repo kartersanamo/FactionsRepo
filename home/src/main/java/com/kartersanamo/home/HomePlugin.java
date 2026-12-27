@@ -48,8 +48,19 @@ public class HomePlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         plugin = this;
+        if (!getServer().getPluginManager().isPluginEnabled("Database")) {
+            getLogger().severe("Database is not enabled. Disabling Home.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
         pluginConfig = new PluginConfig(this);
         homeManager = new HomeManager(this);
+        if (!homeManager.setup()) {
+            getLogger().severe("Could not create the home database. Disabling Home.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         chatInputManager = new ChatInputManager(this);
         teleportManager = new TeleportManager(this, pluginConfig);
 

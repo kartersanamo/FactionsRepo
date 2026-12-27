@@ -45,7 +45,8 @@ Do not rely on Docker `restart: unless-stopped` after a graceful Minecraft stop.
 ## Runtime
 
 - Config: `plugins/Network/config.yml`
-- Queue: `plugins/Network/queues.yml`
+- Queue and realm cache: `network` MySQL database. Existing `queues.yml` and `realm-cache.yml` are imported once, then
+  renamed.
 - Restart requests: `plugins/Network/restart-requests/`
 - Schedule requests: `plugins/Network/schedule-requests/<server>.request` (duration in the file; used by
   `scripts/sync-dev.sh`)
@@ -108,7 +109,8 @@ After the first boot, confirm Bungee `config.yml` still grants `network.reboot` 
 - [ ] `/reboot cancel` during countdown stops announcements and does not restart.
 - [ ] `/reboot cancel` after players have been moved to hub does not abort the restart.
 - [ ] Players see the initial schedule, a one-minute warning when the wait is longer than a minute, a 10-second countdown, and a restart message — not a chat line every second of a long wait.
-- [ ] At restart, players on that backend are sent to hub and their UUIDs are stored in `queues.yml` under the original server.
+- [ ] At restart, players on that backend are sent to hub and their UUIDs are stored in the database under the original
+  server.
 - [ ] A player who disconnects while waiting is still returned after they log back in, once that backend is ready.
 - [ ] When the backend answers Minecraft pings again, queued players are sent to the server they came from (`dev-1` queue vs `dev-2` queue).
 - [ ] If the watcher is stopped so the backend never returns, players stay on hub, get a failure message, and the plugin does not keep connecting forever.

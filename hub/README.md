@@ -8,13 +8,15 @@ Lobby plugin: join inventory and clickable hub items.
 mvn -pl hub -am package
 ```
 
-Install `core/target/Core.jar` and `hub/target/Hub.jar`. Hub depends on Core at runtime (`plugin.yml` `depend: [Core]`).
+Install `core/target/Core.jar`, `database/target/Database.jar`, and `hub/target/Hub.jar`. Hub depends on Core and
+Database at runtime (`plugin.yml` `depend: [Core, Database]`).
 
 Main class: `com.kartersanamo.hub.HubPlugin`.
 
 ## Runtime
 
 - Config: `plugins/Hub/config.yml`
+- Realm cache: `hub` MySQL database
 
 On join, Hub sends the hardcoded welcome lines with `%player%` and branding placeholders, clears the inventory, and
 gives
@@ -45,5 +47,5 @@ The selector menu sends players to Bungee servers `dev-1` and `dev-2` with `Bung
 the proxy config.
 
 Factions age and identity come from `FactionsRealm` on the backend named by `factions-server` (default `dev-1`). Hub
-forwards a query on channel `FactionsRealm` and caches the last reply in `config.yml` under `realm-cache`. A player must
+forwards a query on channel `FactionsRealm` and caches the last reply in the `hub` database. A player must
 be online on that backend for a live refresh. Install `FactionsRealm.jar` on factions/dev, not on Hub.

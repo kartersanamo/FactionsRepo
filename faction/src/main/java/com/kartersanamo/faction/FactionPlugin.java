@@ -130,7 +130,19 @@ public class FactionPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         plugin = this;
-        factionSystem = new FactionSystem(this);
+        if (!getServer().getPluginManager().isPluginEnabled("Database")) {
+            getLogger().severe("Database is not enabled. Disabling Faction.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
+        FactionSystem system = new FactionSystem(this);
+        if (!system.setupStorage()) {
+            getLogger().severe("Could not create the faction database. Disabling Faction.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        factionSystem = system;
         factionSystem.load();
 
         BukkitCommandManager manager = new BukkitCommandManager(this);

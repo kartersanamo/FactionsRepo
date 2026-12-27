@@ -8,14 +8,16 @@ Player homes plugin: set/teleport/delete homes, GUIs, and admin management.
 mvn -pl home -am package
 ```
 
-Install `core/target/Core.jar` and `home/target/Home.jar`. Home depends on Core at runtime (`plugin.yml` `depend: [Core]`).
+Install `core/target/Core.jar`, `database/target/Database.jar`, and `home/target/Home.jar`. Home depends on Core and
+Database at runtime (`plugin.yml` `depend: [Core, Database]`).
 
 Main class: `com.kartersanamo.home.HomePlugin`.
 
 ## Runtime
 
 - Config: `plugins/Home/config.yml`
-- Homes: `plugins/Home/homes/<uuid>.yml`
+- Homes: `home` MySQL database. An existing `plugins/Home/homes/` folder is imported once, then renamed to
+  `homes.migrated`.
 - `/homeplugin reload` reloads config (`home.reload`)
 
 Call sites use the core YAML API: `HomePlugin.config()`. Player text is hardcoded in `HomeMessages` and the command/menu

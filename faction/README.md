@@ -8,13 +8,16 @@ Core factions plugin: faction entities, players, claims, relations, and `/f` com
 mvn -pl faction -am package
 ```
 
-Install `faction/target/Faction.jar`. ACF is shaded from the parent POM (`com.kartersanamo.libs.aikar`).
+Install `core/target/Core.jar`, `database/target/Database.jar`, and `faction/target/Faction.jar`. ACF is shaded from the
+parent POM (`com.kartersanamo.libs.aikar`). Faction depends on Core and Database (`plugin.yml`
+`depend: [Core, Database]`).
 
 Main class: `com.kartersanamo.faction.FactionPlugin` (`plugin.yml`).
 
 ## Runtime
 
-- Persists to `plugins/Faction/factions.yml` (load on enable, save on disable and after changes).
+- Persists to the `faction` MySQL database (load on enable, save on disable and after changes). An existing
+  `factions.yml` is imported once, then renamed to `factions.yml.migrated`.
 - Config: `plugins/Faction/config.yml`. Award amounts and intervals live under `base-points`.
 - Player text is hardcoded in `Messages`. `/f reload` reloads faction data and config from disk.
 - Claim protection (bypass via `/f bypass`).

@@ -260,7 +260,7 @@ public class Messages {
         STRINGS.put("admin.bypass-off", "%prefix%&7You have &cdisabled &7admin bypass mode.");
         STRINGS.put("admin.chatspy-on", "%prefix%&7Chat spy &aenabled&7.");
         STRINGS.put("admin.chatspy-off", "%prefix%&7Chat spy &cdisabled&7.");
-        STRINGS.put("admin.config", "%prefix%&7Edit &eplugins/Faction/config.yml&7, then use &e/f reload&7. Faction data lives in &efactions.yml&7.");
+        STRINGS.put("admin.config", "%prefix%&7Edit &eplugins/Faction/config.yml&7, then use &e/f reload&7. Faction data lives in the database.");
         STRINGS.put("admin.debug-factions", "%prefix%&7Factions: &e%amount%");
         STRINGS.put("admin.debug-yours", "%prefix%&7Your faction: &e%faction%");
         STRINGS.put("admin.debug-bypass", "%prefix%&7Bypass: &e%state%");

@@ -1,52 +1,35 @@
 package com.kartersanamo.home.managers;
 
-import com.kartersanamo.core.config.YamlFile;
 import com.kartersanamo.core.util.LocationUtil;
 import com.kartersanamo.core.util.TimeUtil;
 import com.kartersanamo.home.HomeMessages;
 import com.kartersanamo.home.HomePlugin;
 import com.kartersanamo.home.models.Home;
 import org.bukkit.ChatColor;
-import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
-import java.io.File;
 import java.util.*;
 
 public class HomeManager {
 
     private final Map<UUID, Map<String, Home>> homes;
     private final Plugin plugin;
+    private final HomeStore store;
 
     public HomeManager(Plugin plugin) {
         this.plugin = plugin;
         this.homes = new HashMap<>();
+        this.store = new HomeStore(plugin);
     }
 
-    private YamlFile getPlayerFile(UUID uuid) {
-        return new YamlFile(plugin, "homes/" + uuid + ".yml");
+    public boolean setup() {
+        return store.setup();
     }
 
     public Set<UUID> getKnownHomeOwners() {
-        Set<UUID> ownerIds = new HashSet<>();
-        File homesDir = new File(plugin.getDataFolder(), "homes");
-        File[] files = homesDir.listFiles((dir, name) -> name.toLowerCase().endsWith(".yml"));
-        if (files == null) {
-            return ownerIds;
-        }
-
-        for (File file : files) {
-            String name = file.getName().substring(0, file.getName().length() - 4);
-            try {
-                ownerIds.add(UUID.fromString(name));
-            } catch (IllegalArgumentException ignored) {
-            }
-        }
-        return ownerIds;
+        return store.knownOwners();
     }
 
     public Set<String> getKnownHomeOwnerNames() {
@@ -82,48 +65,7 @@ public class HomeManager {
     }
 
     public void loadHomes(UUID uuid) {
-        YamlFile file = getPlayerFile(uuid);
-        ConfigurationSection section = file.raw().getConfigurationSection("homes");
-        if (section == null) {
-            homes.put(uuid, new HashMap<>());
-            return;
-        }
-
-        Map<String, Home> playerHomes = new HashMap<>();
-        for (String homeId : section.getKeys(false)) {
-            ConfigurationSection homeSection = section.getConfigurationSection(homeId);
-            if (homeSection == null) {
-                continue;
-            }
-
-            Location location = LocationUtil.fromConfig(homeSection, "location");
-            if (location == null) {
-                continue;
-            }
-
-            String displayName = homeSection.getString("display-name", homeId);
-            Material material;
-            try {
-                material = Material.valueOf(homeSection.getString("material", "CHEST").toUpperCase());
-            } catch (IllegalArgumentException e) {
-                material = Material.CHEST;
-            }
-
-            List<String> lore = homeSection.getStringList("lore");
-            OfflinePlayer owner = plugin.getServer().getOfflinePlayer(uuid);
-            Home home = new Home(
-                    homeId,
-                    owner,
-                    displayName,
-                    lore,
-                    material,
-                    location,
-                    homeSection.getLong("created-at"),
-                    homeSection.getLong("last-used-at")
-            );
-            playerHomes.put(homeId, home);
-        }
-        homes.put(uuid, playerHomes);
+        homes.put(uuid, store.load(uuid));
     }
 
     public void unloadHomes(UUID uuid) {
@@ -131,24 +73,7 @@ public class HomeManager {
     }
 
     private void saveHomes(UUID uuid) {
-        YamlFile file = getPlayerFile(uuid);
-        file.raw().set("homes", null);
-
-        Map<String, Home> playerHomes = homes.get(uuid);
-        if (playerHomes == null) {
-            return;
-        }
-
-        for (Home home : playerHomes.values()) {
-            String path = "homes." + home.getId();
-            file.raw().set(path + ".display-name", home.getDisplayName());
-            file.raw().set(path + ".material", home.getMaterial().name());
-            file.raw().set(path + ".lore", home.getLore());
-            file.raw().set(path + ".location", home.getLocation());
-            file.raw().set(path + ".created-at", home.getCreatedAt());
-            file.raw().set(path + ".last-used-at", home.getLastUsedAt());
-        }
-        file.save();
+        store.save(uuid, homes.get(uuid));
     }
 
     public void addHome(UUID uuid, Home home) {

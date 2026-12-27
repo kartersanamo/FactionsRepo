@@ -1,6 +1,7 @@
 package com.kartersanamo.network.managers;
 
 import com.kartersanamo.network.MinecraftStatus;
+import com.kartersanamo.network.NetworkDatabase;
 import com.kartersanamo.network.NetworkPlugin;
 import lombok.Getter;
 import net.md_5.bungee.api.CommandSender;
@@ -432,41 +433,26 @@ public class RebootManager {
     }
 
     private void loadQueues() {
-        File file = queueFile();
-        if (!file.exists()) {
-            return;
+        migrateQueueYamlIfNeeded();
+        for (Map<String, Object> row : plugin.database().query("SELECT server_name, uuid FROM reboot_queue")) {
+            String serverName = row.get("server_name") == null ? "" : row.get("server_name").toString();
+            String raw = row.get("uuid") == null ? "" : row.get("uuid").toString();
+            if (serverName.isBlank() || raw.isBlank()) {
+                continue;
+            }
+            try {
+                queues.computeIfAbsent(serverName, key -> new LinkedHashSet<>()).add(UUID.fromString(raw));
+            } catch (IllegalArgumentException ignored) {
+                plugin.getLogger().warning("Ignoring invalid queued UUID " + raw);
+            }
         }
-        try {
-            Configuration yaml = ConfigurationProvider.getProvider(YamlConfiguration.class).load(file);
-            Configuration section = yaml.getSection("queues");
-            if (section == null) {
-                return;
-            }
-            for (String serverName : section.getKeys()) {
-                LinkedHashSet<UUID> ids = new LinkedHashSet<>();
-                for (String raw : section.getStringList(serverName)) {
-                    try {
-                        ids.add(UUID.fromString(raw));
-                    } catch (IllegalArgumentException ignored) {
-                        plugin.getLogger().warning("Ignoring invalid queued UUID " + raw);
-                    }
-                }
-                if (!ids.isEmpty()) {
-                    queues.put(serverName, ids);
-                }
-            }
+        if (!queues.isEmpty()) {
             plugin.getLogger().info("Loaded reboot queues for " + queues.keySet());
-        } catch (IOException exception) {
-            plugin.getLogger().log(Level.SEVERE, "Could not load reboot queues", exception);
         }
     }
 
     public boolean isHub(String serverName) {
         return plugin.config().getString("hub-server", "hub").equalsIgnoreCase(serverName);
-    }
-
-    private File queueFile() {
-        return new File(plugin.getDataFolder(), plugin.config().getString("queue-file", "queues.yml"));
     }
 
     private static void cancelTasks(List<ScheduledTask> tasks) {
@@ -479,18 +465,58 @@ public class RebootManager {
     }
 
     public void saveQueues() {
-        Configuration yaml = new Configuration();
-        for (Map.Entry<String, LinkedHashSet<UUID>> entry : queues.entrySet()) {
-            List<String> ids = new ArrayList<>();
-            for (UUID uuid : entry.getValue()) {
-                ids.add(uuid.toString());
+        boolean saved = plugin.database().transaction(connection -> {
+            NetworkDatabase.execute(connection, "DELETE FROM reboot_queue");
+            for (Map.Entry<String, LinkedHashSet<UUID>> entry : queues.entrySet()) {
+                for (UUID uuid : entry.getValue()) {
+                    NetworkDatabase.execute(
+                            connection,
+                            "INSERT INTO reboot_queue (server_name, uuid) VALUES (?, ?)",
+                            entry.getKey(),
+                            uuid.toString()
+                    );
+                }
             }
-            yaml.set("queues." + entry.getKey(), ids);
+        });
+        if (!saved) {
+            plugin.getLogger().severe("Could not save reboot queues");
+        }
+    }
+
+    private void migrateQueueYamlIfNeeded() {
+        File file = new File(plugin.getDataFolder(), plugin.config().getString("queue-file", "queues.yml"));
+        if (!file.exists()) {
+            return;
+        }
+        if (!plugin.database().query("SELECT uuid FROM reboot_queue LIMIT 1").isEmpty()) {
+            return;
         }
         try {
-            ConfigurationProvider.getProvider(YamlConfiguration.class).save(yaml, queueFile());
+            Configuration yaml = ConfigurationProvider.getProvider(YamlConfiguration.class).load(file);
+            Configuration section = yaml.getSection("queues");
+            if (section != null) {
+                for (String serverName : section.getKeys()) {
+                    LinkedHashSet<UUID> ids = new LinkedHashSet<>();
+                    for (String raw : section.getStringList(serverName)) {
+                        try {
+                            ids.add(UUID.fromString(raw));
+                        } catch (IllegalArgumentException ignored) {
+                            plugin.getLogger().warning("Ignoring invalid queued UUID " + raw);
+                        }
+                    }
+                    if (!ids.isEmpty()) {
+                        queues.put(serverName, ids);
+                    }
+                }
+            }
+            saveQueues();
+            queues.clear();
+            File migrated = new File(plugin.getDataFolder(), "queues.yml.migrated");
+            if (!file.renameTo(migrated)) {
+                plugin.getLogger().warning("Imported queues.yml into the database, but could not rename the YAML file.");
+            }
         } catch (IOException exception) {
-            plugin.getLogger().log(Level.SEVERE, "Could not save reboot queues", exception);
+            plugin.getLogger().log(Level.SEVERE, "Could not import reboot queues from YAML", exception);
         }
     }
 
