@@ -117,6 +117,8 @@ public class Messages {
         STRINGS.put("claim.unclaim-failed", "%prefix%&cCould not unclaim this land.");
         STRINGS.put("claim.unclaim-all", "%prefix%&7Unclaimed all faction land.");
         STRINGS.put("claim.unclaim-all-failed", "%prefix%&cCould not unclaim all land.");
+        STRINGS.put("claim.unclaim-core", "%prefix%&cYou cannot unclaim a chunk with a Faction Core in it.");
+        STRINGS.put("claim.unclaim-all-core", "%prefix%&cYou cannot unclaim all land while a Faction Core is placed. Pick it up first.");
         STRINGS.put("claim.autoclaim-on", "%prefix%&7Autoclaim &aenabled&7.");
         STRINGS.put("claim.autoclaim-off", "%prefix%&7Autoclaim &cdisabled&7.");
         STRINGS.put("claim.show-header", "%prefix%&6Claims for &e%faction% &7(%amount%):");

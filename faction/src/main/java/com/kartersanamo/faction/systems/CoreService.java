@@ -180,18 +180,12 @@ public class CoreService {
         }
     }
 
-    public void removeCoreIfClaimLost(Faction faction, ChunkClaim claim) {
+    public boolean coreIsInClaim(Faction faction, ChunkClaim claim) {
         if (faction == null || claim == null || !faction.hasCorePlaced()) {
-            return;
+            return false;
         }
         Location location = toBlockLocation(faction.getCoreLocation());
-        if (location == null) {
-            removePlacedCore(faction, true);
-            return;
-        }
-        if (ChunkClaim.from(location).equals(claim)) {
-            removePlacedCore(faction, true);
-        }
+        return location != null && ChunkClaim.from(location).equals(claim);
     }
 
     public void removeCoreIfBaseChanged(Faction faction) {

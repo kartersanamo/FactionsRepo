@@ -60,13 +60,15 @@ public class ClaimService {
         if (ownership != FactionResult.SUCCESS) {
             return ownership;
         }
+        if (cores.coreIsInClaim(faction, claim)) {
+            return FactionResult.CORE_PLACED;
+        }
 
         registry.claims().remove(claim.toKey());
         faction.getClaims().remove(claim.toKey());
         if (claim.toKey().equals(faction.getBaseClaimKey())) {
             faction.setBaseClaimKey(null);
         }
-        cores.removeCoreIfClaimLost(faction, claim);
         Bukkit.getPluginManager().callEvent(new LandUnclaimEvent(faction, claim));
         registry.save();
         return FactionResult.SUCCESS;
@@ -88,6 +90,9 @@ public class ClaimService {
         if (faction == null) {
             return FactionResult.FACTION_NOT_FOUND;
         }
+        if (faction.hasCorePlaced()) {
+            return FactionResult.CORE_PLACED;
+        }
         for (String claimKey : new HashSet<>(faction.getClaims())) {
             registry.claims().remove(claimKey);
             faction.getClaims().remove(claimKey);
@@ -95,7 +100,6 @@ public class ClaimService {
         if (faction.getBaseClaimKey() != null) {
             faction.setBaseClaimKey(null);
         }
-        cores.removePlacedCore(faction, true);
         registry.save();
         return FactionResult.SUCCESS;
     }

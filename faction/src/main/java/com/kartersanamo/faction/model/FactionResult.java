@@ -40,6 +40,7 @@ public enum FactionResult {
     CORE_PEACEFUL,
     CORE_FRIENDLY,
     CORE_NEED_OWN,
+    CORE_PLACED,
     FAILED;
 
     public boolean ok() {

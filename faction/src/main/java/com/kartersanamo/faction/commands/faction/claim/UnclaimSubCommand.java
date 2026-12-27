@@ -5,8 +5,8 @@ import com.kartersanamo.faction.commands.FactionSubCommand;
 import com.kartersanamo.faction.model.ChunkClaim;
 import com.kartersanamo.faction.model.Faction;
 import com.kartersanamo.faction.model.FactionResult;
-import org.bukkit.entity.Player;
 import com.kartersanamo.faction.systems.FactionSystem;
+import org.bukkit.entity.Player;
 
 public class UnclaimSubCommand extends FactionSubCommand {
 
@@ -34,6 +34,9 @@ public class UnclaimSubCommand extends FactionSubCommand {
             case OTHER_CLAIM:
                 Faction owner = factionSystem.getFactionAt(claim);
                 msg(player, "claim.unclaim-other", "faction", owner != null ? owner.getName() : "?");
+                break;
+            case CORE_PLACED:
+                msg(player, "claim.unclaim-core");
                 break;
             default:
                 msg(player, "claim.unclaim-failed");
