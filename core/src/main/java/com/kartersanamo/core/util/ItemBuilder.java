@@ -113,6 +113,11 @@ public class ItemBuilder {
         return this;
     }
 
+    public ItemBuilder data(short data) {
+        item.setDurability(data);
+        return this;
+    }
+
     public ItemStack build() {
         if (meta != null) {
             item.setItemMeta(meta);

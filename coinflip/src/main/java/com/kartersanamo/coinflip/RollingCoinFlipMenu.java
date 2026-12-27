@@ -1,0 +1,155 @@
+package com.kartersanamo.coinflip;
+
+import com.kartersanamo.core.menu.Menu;
+import com.kartersanamo.core.util.Brand;
+import com.kartersanamo.core.util.ItemBuilder;
+import com.kartersanamo.core.util.RandomUtil;
+import com.kartersanamo.core.util.StringUtil;
+import com.kartersanamo.economy.Economy;
+import org.bukkit.DyeColor;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.scheduler.BukkitRunnable;
+
+public class RollingCoinFlipMenu extends Menu {
+    private final CoinFlip coinFlip;
+    private Player currentHead;
+    private ItemStack creatorHead;
+    private ItemStack opponentHead;
+
+    public RollingCoinFlipMenu(CoinFlip coinFlip) {
+        super(
+                "rolling_coinflip",
+                "Wager for " + Economy.format(coinFlip.getWager()),
+                9
+        );
+        this.coinFlip = coinFlip;
+        build();
+    }
+
+    private void build() {
+        createHeads();
+        CoinFlipSide side = coinFlip.getCoinFlipSide();
+        CoinFlipSide opponentSide = side == CoinFlipSide.HEADS ? CoinFlipSide.TAILS : CoinFlipSide.HEADS;
+        Player creator = coinFlip.getCreator();
+        Player opponent = coinFlip.getOpponent();
+
+        ItemStack creatorItem = new ItemBuilder(Material.SKULL_ITEM)
+                .texture(creator.getSkin())
+                .name("&f" + creator.getDisguisedName())
+                .lore("&f",
+                        "&e&lWager Position",
+                        " &7" + StringUtil.title(side.name()))
+                .build();
+
+        ItemStack opponentItem = new ItemBuilder(Material.SKULL_ITEM)
+                .texture(opponent.getSkin())
+                .name("&f" + opponent.getDisguisedName())
+                .lore("&f",
+                        "&e&lWager Position",
+                        " &7" + StringUtil.title(opponentSide.name()))
+                .build();
+
+        ItemStack headsItem = new ItemBuilder(Material.DIAMOND)
+                .name(Brand.getPrimaryColor() + "Heads")
+                .glow()
+                .build();
+
+        ItemStack tailsItem = new ItemBuilder(Material.EMERALD)
+                .name(Brand.getPrimaryColor() + "Tails")
+                .glow()
+                .build();
+
+        setItem(0, creatorItem);
+        setItem(1, side == CoinFlipSide.HEADS ? headsItem : tailsItem);
+        setItem(8, opponentItem);
+        setItem(7, opponentSide == CoinFlipSide.HEADS ? headsItem : tailsItem);
+
+        startCountdown();
+    }
+
+    private void createHeads() {
+        if (this.creatorHead == null) {
+            this.creatorHead = new ItemBuilder(Material.SKULL_ITEM)
+                    .texture(this.coinFlip.getCreator().getSkin())
+                    .name("&f" + this.coinFlip.getCreator().getDisguisedName())
+                    .build();
+        }
+        if (this.opponentHead == null) {
+            this.opponentHead = new ItemBuilder(Material.SKULL_ITEM)
+                    .texture(this.coinFlip.getOpponent().getSkin())
+                    .name("&f" + this.coinFlip.getOpponent().getDisguisedName())
+                    .build();
+        }
+    }
+
+    private void startCountdown() {
+        new BukkitRunnable() {
+            int timeLeft = 5;
+
+            @Override
+            public void run() {
+                if (timeLeft < 1) {
+                    startRoll();
+                    cancel();
+                    return;
+                }
+
+                ItemStack countItem = new ItemBuilder(Material.STAINED_GLASS_PANE)
+                        .data(DyeColor.LIME.getData())
+                        .name("&a" + timeLeft)
+                        .build();
+
+                setItem(4, countItem);
+
+                timeLeft -= 1;
+            }
+        }.runTaskTimer(CoinFlipPlugin.getInstance(), 0L, 20L);
+    }
+
+    private void startRoll() {
+        this.currentHead = (Player) RandomUtil.chooseRandom(this.coinFlip.getCreator(), this.coinFlip.getOpponent());
+        new BukkitRunnable() {
+            int ticksLeftToRoll = RandomUtil.getRandInt(100, 120);
+
+            @Override
+            public void run() {
+                swapHead();
+                if (ticksLeftToRoll < 1) {
+                    finalCheck();
+                    coinFlip.doPayout();
+                    cancel();
+                    return;
+                }
+                ticksLeftToRoll -= 1;
+            }
+        }.runTaskTimer(CoinFlipPlugin.getInstance(), 0L, 1L);
+    }
+
+    private void swapHead() {
+        // Current head is creator, swap to opponent
+        if (this.currentHead.getUniqueId().equals(this.coinFlip.getCreator())) {
+            this.currentHead = this.coinFlip.getOpponent();
+            setItem(4, this.opponentHead);
+            // Current head is opponent, swap to creator
+        } else {
+            this.currentHead = this.coinFlip.getCreator();
+            setItem(4, this.creatorHead);
+        }
+    }
+
+    private void finalCheck() {
+        // We need to check if the head currently there is the right head. If not, change it one more time 1 tick later
+        Player currentHead = this.currentHead;
+        Player winner = this.coinFlip.getWinner();
+        if (currentHead.getUniqueId() != winner.getUniqueId()) {
+            new BukkitRunnable() {
+                @Override
+                public void run() {
+                    swapHead();
+                }
+            }.runTaskLater(CoinFlipPlugin.getInstance(), 1L);
+        }
+    }
+}

@@ -1,5 +1,6 @@
 package com.kartersanamo.coinflip;
 
+import com.kartersanamo.core.util.RandomUtil;
 import com.kartersanamo.economy.Economy;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,6 +14,7 @@ public class CoinFlip {
     private final CoinFlipSide coinFlipSide;
     private Player opponent;
     private CoinFlipStatus coinFlipStatus;
+    private Player winner;
 
     public CoinFlip(Player creator, int wager, CoinFlipSide coinFlipSide) {
         this.creator = creator;
@@ -22,16 +24,29 @@ public class CoinFlip {
         Economy.remove(creator, wager);
     }
 
-    public boolean hasAccepted() {
-        return opponent != null;
-    }
-
+    // once we get here, the opponent has passed all checks (handled by manager)
     public void accept(Player opponent) {
         this.opponent = opponent;
+        Economy.remove(opponent, this.wager);
         creator.sendMessage(CoinFlipPlugin.prefix("&f%s &7has accepted your coinflip of &a%s&7.", opponent.getDisguisedName(), Economy.format(this.wager)));
-        // start rolling
-        // choose winner
-        // give money
-        // announce
+        RollingCoinFlipMenu menu = new RollingCoinFlipMenu(this);
+        menu.open(creator);
+        menu.open(opponent);
+        chooseWinner(); // this just chooses the winner beforehand, does nothing
+    }
+
+    private void chooseWinner() {
+        this.winner = (Player) RandomUtil.chooseRandom(this.creator, this.opponent);
+    }
+
+    public void doPayout() {
+        int winnings = this.wager * 2;
+        Economy.add(this.winner, winnings);
+        this.winner.sendMessage(CoinFlipPlugin.prefix("Congratulations you have won a coin flip for a total of &a%s&7!", winnings));
+        if (this.winner.getUniqueId().equals(this.creator.getUniqueId())) {
+            this.opponent.sendMessage(CoinFlipPlugin.prefix("Sorry you have lost the coin flip against &f%s&7.", this.creator.getDisguisedName()));
+        } else {
+            this.creator.sendMessage(CoinFlipPlugin.prefix("Sorry you have lost the coin flip against &f%s&7.", this.opponent.getDisguisedName()));
+        }
     }
 }

@@ -33,7 +33,7 @@ public class CoinFlipManager {
         }
         CoinFlip coinFlip = get(uuid);
         int wager = coinFlip.getWager();
-        Economy.add(wager);
+        Economy.add(player, wager);
         coinFlipMap.remove(uuid);
 
         return wager;

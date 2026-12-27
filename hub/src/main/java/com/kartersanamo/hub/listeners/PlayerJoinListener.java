@@ -33,7 +33,7 @@ public class PlayerJoinListener implements Listener {
     private static void sendWelcome(Player player) {
         for (String line : WELCOME_MESSAGES) {
             String formatted = PlaceholderUtil.replace(
-                    line.replace("%player%", player.getName()),
+                    line.replace("%player%", player.getDisguisedName()),
                     Brand.placeholders()
             );
             ChatUtil.send(player, ColorUtil.translate(formatted));

@@ -10,11 +10,11 @@ public class Economy {
         return true;
     }
 
-    public static void remove(Player creator, int wager) {
+    public static void remove(Player player, int wager) {
 
     }
 
-    public static void add(int wager) {
+    public static void add(Player player, int wager) {
     }
 
     public static String format(int amount) {

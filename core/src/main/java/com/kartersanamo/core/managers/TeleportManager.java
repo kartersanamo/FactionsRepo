@@ -95,7 +95,7 @@ public class TeleportManager {
             ));
         } else {
             player.sendMessage(ColorUtil.translate(
-                    PREFIX + "&7You have been teleported to " + target.getName()
+                    PREFIX + "&7You have been teleported to " + target.getDisguisedName()
             ));
         }
         removeTeleport(player.getUniqueId());

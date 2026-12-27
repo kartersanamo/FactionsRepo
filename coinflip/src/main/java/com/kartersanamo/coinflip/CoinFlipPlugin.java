@@ -6,10 +6,15 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public class CoinFlipPlugin extends JavaPlugin {
     private final static String PREFIX = ColorUtil.translate("&a&lCoinflip &8» &7");
+    private static CoinFlipPlugin plugin;
     private final CoinFlipManager coinFlipManager;
 
     public CoinFlipPlugin() {
         this.coinFlipManager = new CoinFlipManager();
+    }
+
+    public static CoinFlipPlugin getInstance() {
+        return plugin;
     }
 
     public static String prefix(String message, Object... args) {
@@ -18,6 +23,7 @@ public class CoinFlipPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        plugin = this;
         BukkitCommandManager commandManager = new BukkitCommandManager(this);
         commandManager.registerCommand(new CoinFlipCommand(this.coinFlipManager));
     }
