@@ -3,6 +3,7 @@ package com.kartersanamo.coinflip;
 import com.kartersanamo.core.menu.Menu;
 import com.kartersanamo.core.util.Brand;
 import com.kartersanamo.core.util.ItemBuilder;
+import com.kartersanamo.economy.Economy;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -39,7 +40,15 @@ public class ChooseSideMenu extends Menu {
                 .build();
         setItem(3, heads);
         setItem(5, tails);
-        setClickHandler(3, _ -> coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.HEADS));
-        setClickHandler(5, _ -> coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.TAILS));
+        setClickHandler(3, _ -> {
+            coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.HEADS);
+            creator.closeInventory();
+            creator.sendMessage(CoinFlipPlugin.prefix("You have successfully created a coinflip of &a%s&7 with the side of &aHeads&7.", Economy.format(wager)));
+        });
+        setClickHandler(5, _ -> {
+            coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.TAILS);
+            creator.closeInventory();
+            creator.sendMessage(CoinFlipPlugin.prefix("You have successfully created a coinflip of &a%s&7 with the side of &aTails&7.", Economy.format(wager)));
+        });
     }
 }
