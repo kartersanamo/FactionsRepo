@@ -15,17 +15,22 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Iterator;
+import java.util.List;
 
 public class FactionCoreListener implements Listener {
     private final FactionSystem factionSystem;
@@ -51,15 +56,20 @@ public class FactionCoreListener implements Listener {
         factionSystem.removeCoreItems(event.getPlayer());
     }
 
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onDeath(PlayerDeathEvent event) {
+        event.getDrops().removeIf(factionSystem::isCoreItem);
+        factionSystem.removeCoreItems(event.getEntity());
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onExplode(EntityExplodeEvent event) {
-        Iterator<Block> iterator = event.blockList().iterator();
-        while (iterator.hasNext()) {
-            Block block = iterator.next();
-            if (factionSystem.isFactionCoreBlock(block.getLocation())) {
-                iterator.remove();
-            }
-        }
+        protectCoreBlocks(event.blockList());
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBlockExplode(BlockExplodeEvent event) {
+        protectCoreBlocks(event.blockList());
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -136,7 +146,38 @@ public class FactionCoreListener implements Listener {
     }
 
     @EventHandler
+    public void onInventoryDrag(InventoryDragEvent event) {
+        if (!(event.getWhoClicked() instanceof Player)) {
+            return;
+        }
+        Inventory top = event.getView().getTopInventory();
+        if (top.getType() == InventoryType.PLAYER || top.getType() == InventoryType.CRAFTING) {
+            return;
+        }
+        if (factionSystem.isCoreItem(event.getOldCursor()) || factionSystem.isCoreItem(event.getCursor())) {
+            event.setCancelled(true);
+            return;
+        }
+        for (ItemStack item : event.getNewItems().values()) {
+            if (factionSystem.isCoreItem(item)) {
+                event.setCancelled(true);
+                return;
+            }
+        }
+    }
+
+    @EventHandler
     public void onDisband(FactionDisbandEvent event) {
         factionSystem.removePlacedCore(event.getFaction(), false);
+    }
+
+    private void protectCoreBlocks(List<Block> blocks) {
+        Iterator<Block> iterator = blocks.iterator();
+        while (iterator.hasNext()) {
+            Block block = iterator.next();
+            if (factionSystem.isFactionCoreBlock(block.getLocation())) {
+                iterator.remove();
+            }
+        }
     }
 }
