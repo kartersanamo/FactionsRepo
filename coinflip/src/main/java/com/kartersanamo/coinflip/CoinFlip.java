@@ -46,12 +46,12 @@ public class CoinFlip {
         Economy.add(this.winner, winnings);
         if (this.winner.getUniqueId().equals(this.creator.getUniqueId())) {
             this.creator.sendMessage(CoinFlipPlugin.prefix("Congratulations you beat &f%s&7 in a coin flip for a total of &a%s&7!", this.opponent.getDisguisedName(), Economy.format(winnings)));
-            SoundUtil.play(this.creator, Sound.VILLAGER_YES);
+            SoundUtil.play(this.creator, Sound.LEVEL_UP);
             this.opponent.sendMessage(CoinFlipPlugin.prefix("Sorry you have lost the coin flip against &f%s&7 for a total of &c%s&7.", this.creator.getDisguisedName(), Economy.format(winnings)));
             SoundUtil.play(this.opponent, Sound.VILLAGER_NO);
         } else {
             this.opponent.sendMessage(CoinFlipPlugin.prefix("Congratulations you beat &f%s&7 in a coin flip for a total of &a%s&7!", this.creator.getDisguisedName(), Economy.format(winnings)));
-            SoundUtil.play(this.opponent, Sound.VILLAGER_YES);
+            SoundUtil.play(this.opponent, Sound.LEVEL_UP);
             this.creator.sendMessage(CoinFlipPlugin.prefix("Sorry you have lost the coin flip against &f%s&7. for a total of &c%s&7.", this.opponent.getDisguisedName(), Economy.format(winnings)));
             SoundUtil.play(this.creator, Sound.VILLAGER_NO);
         }
