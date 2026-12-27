@@ -1,6 +1,6 @@
 package com.kartersanamo.faction.systems;
 
-import com.kartersanamo.core.util.ColorUtil;
+import com.kartersanamo.core.item.NBTUtils;
 import com.kartersanamo.core.util.ItemBuilder;
 import com.kartersanamo.faction.model.*;
 import org.bukkit.Location;
@@ -8,7 +8,6 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.concurrent.TimeUnit;
 
@@ -18,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 public class CoreService {
     public static final double RAID_STEAL_RATIO = 0.33D;
     public static final long RAID_COOLDOWN_MILLIS = TimeUnit.HOURS.toMillis(24);
-    private static final String CORE_ITEM_NAME = ColorUtil.translate("&b&lFaction Core");
+    private static final String CORE_ITEM_ID = "faction_core";
 
     private final FactionRegistry registry;
 
@@ -27,7 +26,7 @@ public class CoreService {
     }
 
     public ItemStack createCoreItem() {
-        return new ItemBuilder(Material.BEACON)
+        return NBTUtils.tag(new ItemBuilder(Material.BEACON)
                 .name("&b&lFaction Core")
                 .lore(
                         "&7This &bFaction Core &7must be placed down",
@@ -39,15 +38,11 @@ public class CoreService {
                         "&7Picking this up will reset your &bpoints &7to 0.",
                         "&fRight click &7in the air to cancel placement."
                 )
-                .build();
+                .build(), CORE_ITEM_ID);
     }
 
     public boolean isCoreItem(ItemStack item) {
-        if (item == null || item.getType() != Material.BEACON || !item.hasItemMeta()) {
-            return false;
-        }
-        ItemMeta meta = item.getItemMeta();
-        return meta.hasDisplayName() && CORE_ITEM_NAME.equals(meta.getDisplayName());
+        return item != null && item.getType() == Material.BEACON && NBTUtils.is(item, CORE_ITEM_ID);
     }
 
     public FactionResult giveCoreItem(Player player) {
