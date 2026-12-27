@@ -2,6 +2,8 @@ package com.kartersanamo.coinflip;
 
 import com.kartersanamo.core.menu.Menu;
 import com.kartersanamo.core.util.ItemBuilder;
+import com.kartersanamo.core.util.StringUtil;
+import com.kartersanamo.economy.Economy;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -27,15 +29,15 @@ public class QueueMenu extends Menu {
                     .name("&f" + creator.getName())
                     .lore("&f",
                             "&e&lWager Amount",
-                            " &7$" + coinFlip.getWager(),
+                            " &7" + Economy.format(coinFlip.getWager()),
                             "&7",
                             "&e&lChosen Coin Flip Side",
-                            " &7" + coinFlip.getCoinFlipSide().name(),
+                            " &7" + StringUtil.title(coinFlip.getCoinFlipSide().name()),
                             "&8",
                             "&e&lWin/Loss Ratio", // TODO: Implement W/L Ratio
                             " &70.00 (&a0&7:&c0&f)",
                             "&9",
-                            "&a&lWin/Loss Amount",
+                            "&e&lWin/Loss Amount",
                             " &a0&7/&c0",
                             "&7",
                             "&7Click me to accept this coin flip wager.")
