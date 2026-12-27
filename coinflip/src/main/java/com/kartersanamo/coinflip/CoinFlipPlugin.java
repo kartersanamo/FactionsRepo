@@ -2,11 +2,13 @@ package com.kartersanamo.coinflip;
 
 import co.aikar.commands.BukkitCommandManager;
 import com.kartersanamo.core.util.ColorUtil;
+import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class CoinFlipPlugin extends JavaPlugin {
     private final static String PREFIX = ColorUtil.translate("&a&lCoinflip &8» &7");
     private static CoinFlipPlugin plugin;
+    @Getter
     private final CoinFlipManager coinFlipManager;
 
     public CoinFlipPlugin() {

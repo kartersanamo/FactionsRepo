@@ -99,6 +99,7 @@ public class RollingCoinFlipMenu extends Menu {
                 ItemStack countItem = new ItemBuilder(Material.STAINED_GLASS_PANE)
                         .data(DyeColor.LIME.getData())
                         .name("&a" + timeLeft)
+                        .amount(timeLeft)
                         .build();
 
                 setItem(4, countItem);
@@ -109,27 +110,43 @@ public class RollingCoinFlipMenu extends Menu {
     }
 
     private void startRoll() {
-        this.currentHead = (Player) RandomUtil.chooseRandom(this.coinFlip.getCreator(), this.coinFlip.getOpponent());
+        this.currentHead = this.coinFlip.getCreator();
+        setItem(4, this.creatorHead);
+
         new BukkitRunnable() {
-            int ticksLeftToRoll = RandomUtil.getRandInt(100, 120);
+            int swapsLeft = RandomUtil.getRandInt(28, 36);
+            int delayTicks = 2;
+            int wait = 0;
 
             @Override
             public void run() {
+                if (wait > 0) {
+                    wait--;
+                    return;
+                }
+
                 swapHead();
-                if (ticksLeftToRoll < 1) {
-                    finalCheck();
+                swapsLeft--;
+
+                if (swapsLeft <= 0) {
+                    showWinner();
                     coinFlip.doPayout();
+                    CoinFlipPlugin.getInstance().getCoinFlipManager().removeCoinFlip(coinFlip);
                     cancel();
                     return;
                 }
-                ticksLeftToRoll -= 1;
+
+                if (swapsLeft <= 8) {
+                    delayTicks += 2;
+                }
+                wait = delayTicks;
             }
-        }.runTaskTimer(CoinFlipPlugin.getInstance(), 0L, 1L);
+        }.runTaskTimer(CoinFlipPlugin.getInstance(), 1L, 1L);
     }
 
     private void swapHead() {
         // Current head is creator, swap to opponent
-        if (this.currentHead.getUniqueId().equals(this.coinFlip.getCreator())) {
+        if (this.currentHead.getUniqueId().equals(this.coinFlip.getCreator().getUniqueId())) {
             this.currentHead = this.coinFlip.getOpponent();
             setItem(4, this.opponentHead);
             // Current head is opponent, swap to creator
@@ -139,11 +156,11 @@ public class RollingCoinFlipMenu extends Menu {
         }
     }
 
-    private void finalCheck() {
+    private void showWinner() {
         // We need to check if the head currently there is the right head. If not, change it one more time 1 tick later
         Player currentHead = this.currentHead;
         Player winner = this.coinFlip.getWinner();
-        if (currentHead.getUniqueId() != winner.getUniqueId()) {
+        if (!(currentHead.getUniqueId().equals(winner.getUniqueId()))) {
             new BukkitRunnable() {
                 @Override
                 public void run() {

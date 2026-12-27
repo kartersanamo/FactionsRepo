@@ -105,4 +105,8 @@ public class CoinFlipManager {
             return -1;
         }
     }
+
+    public void removeCoinFlip(CoinFlip coinFlip) {
+        this.coinFlipMap.remove(coinFlip.getCreator().getUniqueId());
+    }
 }
