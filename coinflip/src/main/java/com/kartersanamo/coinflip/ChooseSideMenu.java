@@ -15,7 +15,7 @@ public class ChooseSideMenu extends Menu {
     public ChooseSideMenu(CoinFlipManager coinFlipManager, Player creator, int wager) {
         super(
                 "coinflip_choose_side",
-                "Choose a CoinFlipSide",
+                "Choose a Coin Flip Side",
                 9
         );
         this.coinFlipManager = coinFlipManager;
