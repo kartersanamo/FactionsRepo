@@ -2,11 +2,19 @@ package com.kartersanamo.economy;
 
 import co.aikar.commands.BaseCommand;
 import co.aikar.commands.annotation.*;
+import com.kartersanamo.core.menu.LogMenu;
 import com.kartersanamo.core.util.ColorUtil;
+import com.kartersanamo.core.util.StringUtil;
+import com.kartersanamo.core.util.TimeUtil;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
+import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
 @CommandAlias("eco|economy")
@@ -113,6 +121,78 @@ public class EcoCommand extends BaseCommand {
         sender.sendMessage(prefix("Removed &a" + Economy.format(amount) + " &7from &f" + target.name
                 + "&7. New balance: &a" + Economy.format(Economy.getBalance(target.uuid)) + "&7."));
         notifyTarget(target.uuid, "&a" + Economy.format(amount) + " &7was removed from your balance.");
+    }
+
+    private static void addLog(LogMenu menu, EconomyLog log) {
+        String type = log.type() == null ? "" : log.type().toUpperCase();
+        menu.add(
+                materialFor(type),
+                "&f" + log.name(),
+                "&eType: &7" + StringUtil.title(type),
+                "&eAmount: " + amountColor(type) + Economy.format(log.amount()),
+                "&eBalance After: &a" + Economy.format(log.balanceAfter()),
+                "&eReason: &7" + log.reason(),
+                "&eTime: &7" + formatTime(log.createdAt())
+        );
+    }
+
+    private static Material materialFor(String type) {
+        return switch (type) {
+            case "ADD" -> Material.EMERALD;
+            case "REMOVE" -> Material.REDSTONE;
+            case "SET" -> Material.GOLD_INGOT;
+            default -> Material.PAPER;
+        };
+    }
+
+    private static String amountColor(String type) {
+        return switch (type) {
+            case "ADD" -> "&a";
+            case "REMOVE" -> "&c";
+            case "SET" -> "&6";
+            default -> "&7";
+        };
+    }
+
+    private static String formatTime(Object value) {
+        if (value instanceof Timestamp timestamp) {
+            return TimeUtil.formatUnix(timestamp.getTime());
+        }
+        if (value instanceof Date date) {
+            return TimeUtil.formatUnix(date.getTime());
+        }
+        if (value instanceof LocalDateTime localDateTime) {
+            return TimeUtil.formatUnix(localDateTime.atZone(TimeUtil.timezone()).toInstant().toEpochMilli());
+        }
+        return value == null ? "Unknown" : value.toString();
+    }
+
+    @Subcommand("logs")
+    @Syntax("[ign]")
+    @CommandCompletion("@players")
+    public void onLogs(Player player, @Optional String ign) {
+        UUID uuid = null;
+        String displayName = null;
+        if (ign != null && !ign.isBlank()) {
+            Target target = resolve(player, ign);
+            if (target == null) {
+                return;
+            }
+            uuid = target.uuid;
+            displayName = target.name;
+        }
+
+        List<EconomyLog> logs = uuid == null ? Economy.logs() : Economy.logs(uuid);
+        String title = displayName == null ? "Economy Logs" : displayName + "'s Eco Logs";
+        if (title.length() > 32) {
+            title = title.substring(0, 32);
+        }
+
+        LogMenu menu = new LogMenu(title);
+        for (EconomyLog log : logs) {
+            addLog(menu, log);
+        }
+        menu.open(player);
     }
 
     private record Target(UUID uuid, String name) {
