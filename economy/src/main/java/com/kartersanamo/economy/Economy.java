@@ -75,6 +75,11 @@ public final class Economy {
                 && store.pay(from.getUniqueId(), from.getName(), toUuid, toName, amount);
     }
 
+    public static List<EconomyAccount> top(int limit) {
+        EconomyStore store = store();
+        return store == null ? Collections.emptyList() : store.top(limit);
+    }
+
     public static List<EconomyLog> logs() {
         EconomyStore store = store();
         return store == null ? Collections.emptyList() : store.logs(null);

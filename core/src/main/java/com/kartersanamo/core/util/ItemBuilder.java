@@ -87,6 +87,14 @@ public class ItemBuilder {
         return this;
     }
 
+    public ItemBuilder owner(String name) {
+        if (meta instanceof SkullMeta skull && name != null && !name.isBlank()) {
+            item.setDurability((short) 3);
+            skull.setOwner(name);
+        }
+        return this;
+    }
+
     public ItemBuilder texture(String texture) {
         return texture(texture, null);
     }

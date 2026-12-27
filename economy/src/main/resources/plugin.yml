@@ -9,5 +9,7 @@ permissions:
     default: true
   economy.commands.pay:
     default: true
+  economy.commands.baltop:
+    default: true
   economy.admin:
     default: op

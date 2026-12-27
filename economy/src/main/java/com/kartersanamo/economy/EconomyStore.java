@@ -176,6 +176,39 @@ final class EconomyStore {
         return uuid.toString();
     }
 
+    List<EconomyAccount> top(int limit) {
+        int size = Math.max(1, limit);
+        List<Map<String, Object>> rows = Database.query(
+                DATABASE,
+                """
+                        SELECT uuid, name, balance
+                        FROM accounts
+                        WHERE balance > 0
+                        ORDER BY balance DESC, name ASC
+                        LIMIT ?
+                        """,
+                size
+        );
+
+        List<EconomyAccount> accounts = new ArrayList<>(rows.size());
+        for (Map<String, Object> row : rows) {
+            String rawUuid = asString(row.get("uuid"));
+            if (rawUuid.isBlank()) {
+                continue;
+            }
+            try {
+                UUID uuid = UUID.fromString(rawUuid);
+                String name = asString(row.get("name"));
+                if (name.isBlank()) {
+                    name = resolveName(uuid);
+                }
+                accounts.add(new EconomyAccount(uuid, name, asLong(row.get("balance"))));
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        return accounts;
+    }
+
     long getBalance(UUID uuid) {
         if (uuid == null) {
             return 0L;
