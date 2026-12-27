@@ -12,34 +12,6 @@ import java.util.UUID;
 @CommandPermission("economy.commands.pay")
 public class PayCommand extends BaseCommand {
 
-    private static long parseAmount(String amountStr) {
-        if (amountStr == null || amountStr.isBlank()) {
-            return -1L;
-        }
-
-        String input = amountStr.trim().toLowerCase().replace(",", "");
-        double multiplier = 1D;
-        if (input.endsWith("k")) {
-            multiplier = 1_000D;
-            input = input.substring(0, input.length() - 1);
-        } else if (input.endsWith("m")) {
-            multiplier = 1_000_000D;
-            input = input.substring(0, input.length() - 1);
-        }
-
-        if (!input.matches("\\d+(\\.\\d+)?")) {
-            return -1L;
-        }
-
-        try {
-            double parsed = Double.parseDouble(input) * multiplier;
-            long amount = Math.round(parsed);
-            return amount > 0L ? amount : -1L;
-        } catch (NumberFormatException exception) {
-            return -1L;
-        }
-    }
-
     private static String prefix(String message) {
         return ColorUtil.translate("&a&lEconomy &8» &7" + message);
     }
@@ -48,7 +20,7 @@ public class PayCommand extends BaseCommand {
     @Syntax("<ign> <amount>")
     @CommandCompletion("@players")
     public void onPay(Player player, String ign, String amountStr) {
-        long amount = parseAmount(amountStr);
+        long amount = AmountParser.parse(amountStr);
         if (amount <= 0L) {
             player.sendMessage(prefix("Invalid amount '&c" + amountStr + "&7'."));
             return;

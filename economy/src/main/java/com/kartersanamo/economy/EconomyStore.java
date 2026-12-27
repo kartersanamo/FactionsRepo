@@ -204,6 +204,38 @@ final class EconomyStore {
         return change(uuid, name, amount, "REMOVE", reason, true);
     }
 
+    boolean set(UUID uuid, String name, long amount, String reason) {
+        if (uuid == null || amount < 0L) {
+            return false;
+        }
+        ensureAccount(uuid, name);
+
+        String playerName = name == null || name.isBlank()
+                ? names.getOrDefault(uuid, uuid.toString())
+                : name;
+        names.put(uuid, playerName);
+
+        boolean success = Database.transaction(DATABASE, session -> {
+            session.execute(
+                    "UPDATE accounts SET balance = ?, name = ? WHERE uuid = ?",
+                    amount,
+                    playerName,
+                    uuid.toString()
+            );
+            long balanceAfter = readBalance(session, uuid);
+            if (balanceAfter != amount) {
+                throw new IllegalStateException("Balance set failed");
+            }
+            insertLog(session, uuid, playerName, "SET", amount, balanceAfter, reason);
+            balances.put(uuid, balanceAfter);
+        });
+
+        if (!success) {
+            balances.remove(uuid);
+        }
+        return success;
+    }
+
     private static long readBalance(DatabaseSession session, UUID uuid) throws Exception {
         List<Map<String, Object>> rows = session.query(
                 "SELECT balance FROM accounts WHERE uuid = ?",

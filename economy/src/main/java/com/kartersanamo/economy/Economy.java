@@ -55,6 +55,19 @@ public final class Economy {
         return store != null && store.remove(uuid, name, amount, reason);
     }
 
+    public static boolean set(Player player, long amount) {
+        return set(player, amount, "unspecified");
+    }
+
+    public static boolean set(Player player, long amount, String reason) {
+        return player != null && set(player.getUniqueId(), player.getName(), amount, reason);
+    }
+
+    public static boolean set(UUID uuid, String name, long amount, String reason) {
+        EconomyStore store = store();
+        return store != null && store.set(uuid, name, amount, reason);
+    }
+
     public static boolean pay(Player from, UUID toUuid, String toName, long amount) {
         EconomyStore store = store();
         return from != null
