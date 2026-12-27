@@ -38,8 +38,8 @@ public class ChooseSideMenu extends Menu {
                 .glow()
                 .build();
         setItem(3, heads);
-        setItem(4, tails);
+        setItem(5, tails);
         setClickHandler(3, _ -> coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.HEADS));
-        setClickHandler(4, _ -> coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.TAILS));
+        setClickHandler(5, _ -> coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.TAILS));
     }
 }
