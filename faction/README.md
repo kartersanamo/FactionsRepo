@@ -15,7 +15,8 @@ Main class: `com.kartersanamo.faction.FactionPlugin` (`plugin.yml`).
 ## Runtime
 
 - Persists to `plugins/Faction/factions.yml` (load on enable, save on disable and after changes).
-- Player text is hardcoded in `Messages`. `/f reload` reloads faction data from disk.
+- Config: `plugins/Faction/config.yml`. Award amounts and intervals live under `base-points`.
+- Player text is hardcoded in `Messages`. `/f reload` reloads faction data and config from disk.
 - Claim protection (bypass via `/f bypass`).
 - Autoclaim, faction/ally chat, and fly-in-claims via `FactionListener`.
 
@@ -95,4 +96,4 @@ Misc: `bundle`
 | `HomeWarpService`   | Home, warps, wild/stuck/corner teleport locations                                          |
 | `EconomyService`    | Money, TNT, points, power boost, strikes, max vaults                                       |
 | `CoreService`       | Faction Core placement, pickup, and raids                                                  |
-| `PointAwardService` | Activity point awards; requires a placed core                                              |
+| `PointAwardService` | Activity point awards from `config.yml`; requires a placed core                            |

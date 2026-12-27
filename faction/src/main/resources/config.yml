@@ -1,0 +1,73 @@
+base-points:
+  value-top:
+    interval-minutes: 15
+    rank-1: 4
+    rank-2: 3
+    rank-3: 2
+    rank-4: 1
+    rank-5: 1
+    rank-6: 1
+    rank-7: 1
+    rank-8: 1
+    rank-9: 1
+    rank-10: 1
+
+  raid-riot:
+    points: 100
+
+  big-raid-event:
+    points: 300
+
+  small-raid-event:
+    points: 30
+
+  raid-outpost:
+    points: 7
+    interval-minutes: 30
+
+  havoc-outpost:
+    points: 5
+    interval-minutes: 30
+
+  havoc-breach:
+    points: 2
+
+  raid-bash-side:
+    points: 75
+
+  raid-bash-main:
+    points: 500
+
+  sunken-outpost:
+    points: 5
+    interval-minutes: 60
+
+  strongholds:
+    points: 4
+    interval-minutes: 60
+
+  outposts:
+    points: 3
+    interval-minutes: 60
+
+  chat-games:
+    points: 1
+
+  challenges:
+    points: 1
+
+  quests:
+    points: 1
+
+  lms:
+    points: 1
+    interval-minutes: 45
+
+  dead-mans-chest:
+    points: 10
+
+  bosses:
+    points: 0.2
+
+  mini-games:
+    points: 2

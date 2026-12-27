@@ -1,17 +1,22 @@
 package com.kartersanamo.faction.systems;
 
+import com.kartersanamo.core.config.PluginConfig;
 import com.kartersanamo.faction.model.Faction;
 import org.bukkit.Bukkit;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Awards faction points for server activities. A placed Faction Core is required to earn points.
+ * Award amounts and intervals are loaded from {@code config.yml}.
  */
 public class PointAwardService {
     public static final String VALUE_TOP = "value-top";
@@ -35,47 +40,27 @@ public class PointAwardService {
     public static final String DEAD_MANS_CHEST = "dead-mans-chest";
     public static final String CORE_RAID = "core-raid";
 
-    private static final double[] VALUE_TOP_POINTS = {4D, 3D, 2D, 1D, 1D, 1D, 1D, 1D, 1D, 1D};
-    private static final long VALUE_TOP_INTERVAL_TICKS = 20L * 60L * 15L;
-
     private final FactionRegistry registry;
+    private final PluginConfig config;
     private final Map<String, Double> awards = new LinkedHashMap<>();
     private final Map<String, Integer> intervals = new LinkedHashMap<>();
+    private final List<Double> valueTopRankPoints = new ArrayList<>();
+    private int valueTopIntervalMinutes = 15;
     private BukkitTask valueTopTask;
 
     public PointAwardService(FactionRegistry registry) {
         this.registry = registry;
-        awards.put(RAID_RIOT, 100D);
-        awards.put(BIG_RAID_EVENT, 300D);
-        awards.put(SMALL_RAID_EVENT, 30D);
-        awards.put(RAID_OUTPOST, 7D);
-        awards.put(HAVOC_OUTPOST, 5D);
-        awards.put(HAVOC_BREACH, 2D);
-        awards.put(RAID_BASH_SIDE, 75D);
-        awards.put(RAID_BASH_MAIN, 500D);
-        awards.put(SUNKEN_OUTPOST, 5D);
-        awards.put(STRONGHOLDS, 4D);
-        awards.put(OUTPOSTS, 3D);
-        awards.put(CHAT_GAMES, 1D);
-        awards.put(CHALLENGES, 1D);
-        awards.put(QUESTS, 1D);
-        awards.put(LMS, 1D);
-        awards.put(DEAD_MANS_CHEST, 10D);
-        awards.put(BOSSES, 0.2D);
-        awards.put(MINI_GAMES, 2D);
-
-        intervals.put(RAID_OUTPOST, 30);
-        intervals.put(HAVOC_OUTPOST, 30);
-        intervals.put(SUNKEN_OUTPOST, 60);
-        intervals.put(STRONGHOLDS, 60);
-        intervals.put(OUTPOSTS, 60);
-        intervals.put(LMS, 45);
+        this.config = new PluginConfig(registry.getPlugin());
+        loadValues();
     }
 
     public void start() {
         stop();
+        config.reload();
+        loadValues();
         JavaPlugin plugin = registry.getPlugin();
-        valueTopTask = Bukkit.getScheduler().runTaskTimer(plugin, this::awardValueTop, VALUE_TOP_INTERVAL_TICKS, VALUE_TOP_INTERVAL_TICKS);
+        long intervalTicks = 20L * 60L * Math.max(1, valueTopIntervalMinutes);
+        valueTopTask = Bukkit.getScheduler().runTaskTimer(plugin, this::awardValueTop, intervalTicks, intervalTicks);
     }
 
     public void stop() {
@@ -93,15 +78,24 @@ public class PointAwardService {
         return intervals.getOrDefault(sourceId, 0);
     }
 
+    public long intervalMillis(String sourceId) {
+        int minutes = intervalMinutes(sourceId);
+        return minutes <= 0 ? 0L : TimeUnit.MINUTES.toMillis(minutes);
+    }
+
     public int valueTopIntervalMinutes() {
-        return 15;
+        return valueTopIntervalMinutes;
     }
 
     public double valueTopPointsForRank(int rank) {
-        if (rank < 1 || rank > VALUE_TOP_POINTS.length) {
+        if (rank < 1 || rank > valueTopRankPoints.size()) {
             return 0D;
         }
-        return VALUE_TOP_POINTS[rank - 1];
+        return valueTopRankPoints.get(rank - 1);
+    }
+
+    public int valueTopRankCount() {
+        return valueTopRankPoints.size();
     }
 
     public boolean awardConfigured(Player player, String sourceId) {
@@ -138,13 +132,110 @@ public class PointAwardService {
         return true;
     }
 
+    private void loadValues() {
+        awards.clear();
+        intervals.clear();
+        valueTopRankPoints.clear();
+
+        ConfigurationSection root = config.raw().getConfigurationSection("base-points");
+        if (root == null) {
+            applyDefaults();
+            return;
+        }
+
+        loadValueTop(root.getConfigurationSection(VALUE_TOP));
+
+        for (String key : root.getKeys(false)) {
+            if (VALUE_TOP.equals(key)) {
+                continue;
+            }
+            if (root.isConfigurationSection(key)) {
+                ConfigurationSection section = root.getConfigurationSection(key);
+                awards.put(key, section.getDouble("points", 0D));
+                int interval = section.getInt("interval-minutes", 0);
+                if (interval > 0) {
+                    intervals.put(key, interval);
+                }
+            } else if (root.isDouble(key) || root.isInt(key)) {
+                awards.put(key, root.getDouble(key));
+            }
+        }
+
+        if (awards.isEmpty()) {
+            applyDefaultAwards();
+        }
+        if (valueTopRankPoints.isEmpty()) {
+            applyDefaultValueTop();
+        }
+    }
+
+    private void loadValueTop(ConfigurationSection section) {
+        if (section == null) {
+            applyDefaultValueTop();
+            return;
+        }
+
+        valueTopIntervalMinutes = section.getInt("interval-minutes", 15);
+
+        for (int rank = 1; rank <= 10; rank++) {
+            if (!section.contains("rank-" + rank)) {
+                break;
+            }
+            valueTopRankPoints.add(section.getDouble("rank-" + rank));
+        }
+    }
+
+    private void applyDefaults() {
+        applyDefaultValueTop();
+        applyDefaultAwards();
+    }
+
+    private void applyDefaultAwards() {
+        awards.put(RAID_RIOT, 100D);
+        awards.put(BIG_RAID_EVENT, 300D);
+        awards.put(SMALL_RAID_EVENT, 30D);
+        awards.put(RAID_OUTPOST, 7D);
+        awards.put(HAVOC_OUTPOST, 5D);
+        awards.put(HAVOC_BREACH, 2D);
+        awards.put(RAID_BASH_SIDE, 75D);
+        awards.put(RAID_BASH_MAIN, 500D);
+        awards.put(SUNKEN_OUTPOST, 5D);
+        awards.put(STRONGHOLDS, 4D);
+        awards.put(OUTPOSTS, 3D);
+        awards.put(CHAT_GAMES, 1D);
+        awards.put(CHALLENGES, 1D);
+        awards.put(QUESTS, 1D);
+        awards.put(LMS, 1D);
+        awards.put(DEAD_MANS_CHEST, 10D);
+        awards.put(BOSSES, 0.2D);
+        awards.put(MINI_GAMES, 2D);
+
+        intervals.put(RAID_OUTPOST, 30);
+        intervals.put(HAVOC_OUTPOST, 30);
+        intervals.put(SUNKEN_OUTPOST, 60);
+        intervals.put(STRONGHOLDS, 60);
+        intervals.put(OUTPOSTS, 60);
+        intervals.put(LMS, 45);
+    }
+
+    private void applyDefaultValueTop() {
+        valueTopIntervalMinutes = 15;
+        valueTopRankPoints.clear();
+        valueTopRankPoints.add(4D);
+        valueTopRankPoints.add(3D);
+        valueTopRankPoints.add(2D);
+        for (int i = 0; i < 7; i++) {
+            valueTopRankPoints.add(1D);
+        }
+    }
+
     private void awardValueTop() {
         List<Faction> ranked = registry.listFactionsSortedByValue();
-        int limit = Math.min(VALUE_TOP_POINTS.length, ranked.size());
+        int limit = Math.min(valueTopRankPoints.size(), ranked.size());
         for (int i = 0; i < limit; i++) {
             Faction faction = ranked.get(i);
             if (faction.hasCorePlaced()) {
-                award(faction, VALUE_TOP, VALUE_TOP_POINTS[i], null);
+                award(faction, VALUE_TOP, valueTopPointsForRank(i + 1), null);
             }
         }
     }
