@@ -3,6 +3,8 @@ package com.kartersanamo.faction.model;
 import java.util.*;
 
 public class Faction {
+    private static int powerPerMember = 20;
+
     private final UUID id;
     private String name;
     private String description;
@@ -52,11 +54,10 @@ public class Faction {
         this.warps = new HashMap<>();
         this.defaultRank = FactionRole.MEMBER;
         this.maxVaults = 1;
-        this.maxPower = 10;
-        this.power = 10;
         owner.setRole(FactionRole.LEADER);
         this.members.add(owner);
         this.leader = owner;
+        recalculatePower();
     }
 
     public UUID getId() {
@@ -379,12 +380,20 @@ public class Faction {
         return count;
     }
 
+    public static int getPowerPerMember() {
+        return powerPerMember;
+    }
+
+    public static void setPowerPerMember(int powerPerMember) {
+        Faction.powerPerMember = Math.max(0, powerPerMember);
+    }
+
     public void recalculatePower() {
-        int mainMembers = getMainMemberCount();
-        this.maxPower = mainMembers * 10 + powerBoost;
+        int memberPower = getMainMemberCount() * powerPerMember;
+        this.maxPower = memberPower + powerBoost;
         this.power = Math.min(power, maxPower);
-        if (power < mainMembers * 10) {
-            this.power = Math.min(mainMembers * 10 + powerBoost, maxPower);
+        if (power < memberPower) {
+            this.power = Math.min(memberPower + powerBoost, maxPower);
         }
     }
 

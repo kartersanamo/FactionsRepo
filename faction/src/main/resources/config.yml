@@ -1,3 +1,5 @@
+power-per-member: 20
+
 base-points:
   value-top:
     interval-minutes: 15

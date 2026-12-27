@@ -1,5 +1,6 @@
 package com.kartersanamo.faction.systems;
 
+import com.kartersanamo.core.config.PluginConfig;
 import com.kartersanamo.faction.messages.Messages;
 import com.kartersanamo.faction.model.*;
 import org.bukkit.Bukkit;
@@ -17,6 +18,7 @@ public class FactionRegistry {
     private final Logger logger;
     private final JavaPlugin plugin;
     private final Messages messages;
+    private final PluginConfig config;
     private final FactionPlayerFlags flags = new FactionPlayerFlags();
     private final Set<String> reservedNames = new HashSet<>();
 
@@ -31,6 +33,8 @@ public class FactionRegistry {
         this.storage = new FactionStorage(plugin.getDataFolder(), plugin.getLogger());
         this.logger = plugin.getLogger();
         this.messages = new Messages();
+        this.config = new PluginConfig(plugin);
+        loadPowerConfig();
     }
 
     Map<UUID, Faction> factions() {
@@ -58,6 +62,8 @@ public class FactionRegistry {
     }
 
     public void load() {
+        config.reload();
+        loadPowerConfig();
         FactionStorage.LoadedData data = storage.load();
         this.factions = data.factions();
         this.playerToFaction = data.playerToFaction();
@@ -73,6 +79,10 @@ public class FactionRegistry {
 
     public JavaPlugin getPlugin() {
         return plugin;
+    }
+
+    private void loadPowerConfig() {
+        Faction.setPowerPerMember(config.getInt("power-per-member", 20));
     }
 
     public Messages getMessages() {
