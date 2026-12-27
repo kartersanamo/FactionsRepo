@@ -3,8 +3,10 @@ package com.kartersanamo.coinflip;
 import com.kartersanamo.core.menu.Menu;
 import com.kartersanamo.core.util.Brand;
 import com.kartersanamo.core.util.ItemBuilder;
+import com.kartersanamo.core.util.SoundUtil;
 import com.kartersanamo.economy.Economy;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -44,11 +46,13 @@ public class ChooseSideMenu extends Menu {
             coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.HEADS);
             creator.closeInventory();
             creator.sendMessage(CoinFlipPlugin.prefix("You have successfully created a coinflip of &a%s&7 with the side of &aHeads&7.", Economy.format(wager)));
+            SoundUtil.play(creator, Sound.NOTE_PLING);
         });
         setClickHandler(5, _ -> {
             coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.TAILS);
             creator.closeInventory();
             creator.sendMessage(CoinFlipPlugin.prefix("You have successfully created a coinflip of &a%s&7 with the side of &aTails&7.", Economy.format(wager)));
+            SoundUtil.play(creator, Sound.NOTE_PLING);
         });
     }
 }
