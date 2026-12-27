@@ -102,6 +102,12 @@ public class RollingCoinFlipMenu extends Menu {
 
                 setItem(4, countItem);
 
+                // This is needed to show updates to bypass Spigot's fastSync
+                coinFlip.getCreator().updateInventory();
+                coinFlip.getOpponent().updateInventory();
+
+                SoundUtil.play(coinFlip.getCreator(), Sound.NOTE_PLING);
+                SoundUtil.play(coinFlip.getOpponent(), Sound.NOTE_PLING);
                 timeLeft -= 1;
             }
         }.runTaskTimer(CoinFlipPlugin.getInstance(), 0L, 20L);
@@ -124,6 +130,13 @@ public class RollingCoinFlipMenu extends Menu {
                 }
 
                 swapHead();
+
+                // This is needed to show updates to bypass Spigot's fastSync
+                coinFlip.getCreator().updateInventory();
+                coinFlip.getOpponent().updateInventory();
+
+                SoundUtil.play(coinFlip.getCreator(), Sound.NOTE_PLING);
+                SoundUtil.play(coinFlip.getOpponent(), Sound.NOTE_PLING);
                 swapsLeft--;
 
                 if (swapsLeft <= 0) {
@@ -152,8 +165,6 @@ public class RollingCoinFlipMenu extends Menu {
             this.currentHead = this.coinFlip.getCreator();
             setItem(4, this.creatorHead);
         }
-        SoundUtil.play(this.coinFlip.getCreator(), Sound.ORB_PICKUP);
-        SoundUtil.play(this.coinFlip.getOpponent(), Sound.ORB_PICKUP);
     }
 
     private void showWinner() {
