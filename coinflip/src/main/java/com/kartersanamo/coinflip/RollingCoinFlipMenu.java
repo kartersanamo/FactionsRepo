@@ -106,8 +106,8 @@ public class RollingCoinFlipMenu extends Menu {
                 coinFlip.getCreator().updateInventory();
                 coinFlip.getOpponent().updateInventory();
 
-                SoundUtil.play(coinFlip.getCreator(), Sound.NOTE_PLING);
-                SoundUtil.play(coinFlip.getOpponent(), Sound.NOTE_PLING);
+                SoundUtil.play(coinFlip.getCreator(), Sound.LEVEL_UP);
+                SoundUtil.play(coinFlip.getOpponent(), Sound.LEVEL_UP);
                 timeLeft -= 1;
             }
         }.runTaskTimer(CoinFlipPlugin.getInstance(), 0L, 20L);
@@ -135,8 +135,8 @@ public class RollingCoinFlipMenu extends Menu {
                 coinFlip.getCreator().updateInventory();
                 coinFlip.getOpponent().updateInventory();
 
-                SoundUtil.play(coinFlip.getCreator(), Sound.NOTE_PLING);
-                SoundUtil.play(coinFlip.getOpponent(), Sound.NOTE_PLING);
+                SoundUtil.play(coinFlip.getCreator(), Sound.LEVEL_UP);
+                SoundUtil.play(coinFlip.getOpponent(), Sound.LEVEL_UP);
                 swapsLeft--;
 
                 if (swapsLeft <= 0) {

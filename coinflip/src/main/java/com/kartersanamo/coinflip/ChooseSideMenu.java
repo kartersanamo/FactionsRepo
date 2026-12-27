@@ -46,13 +46,13 @@ public class ChooseSideMenu extends Menu {
             coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.HEADS);
             creator.closeInventory();
             creator.sendMessage(CoinFlipPlugin.prefix("You have successfully created a coinflip of &a%s&7 with the side of &aHeads&7.", Economy.format(wager)));
-            SoundUtil.play(creator, Sound.NOTE_PLING);
+            SoundUtil.play(creator, Sound.LEVEL_UP);
         });
         setClickHandler(5, _ -> {
             coinFlipManager.createNewCoinFlip(creator, wager, CoinFlipSide.TAILS);
             creator.closeInventory();
             creator.sendMessage(CoinFlipPlugin.prefix("You have successfully created a coinflip of &a%s&7 with the side of &aTails&7.", Economy.format(wager)));
-            SoundUtil.play(creator, Sound.NOTE_PLING);
+            SoundUtil.play(creator, Sound.LEVEL_UP);
         });
     }
 }
