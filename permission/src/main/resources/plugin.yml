@@ -1,0 +1,9 @@
+name: Permission
+version: 1.0.0
+main: com.kartersanamo.permission.PermissionPlugin
+author: Karter Sanamo
+description: Rank permission manager for the ranks defined in Rank.
+depend: [ Core, Database, Rank ]
+permissions:
+  permission.admin:
+    default: op

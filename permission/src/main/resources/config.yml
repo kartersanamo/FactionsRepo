@@ -1,0 +1,5 @@
+# First-run grants written only when the permission table is empty.
+# Use * to grant every permission. Child ranks inherit parent nodes through Rank.
+seed:
+  owner:
+    - "*"

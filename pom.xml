@@ -50,6 +50,7 @@
         <module>crate</module>
         <module>vote</module>
         <module>rank</module>
+        <module>permission</module>
         <module>bonus</module>
         <module>hypebox</module>
         <module>itemflip</module>

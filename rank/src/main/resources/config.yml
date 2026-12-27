@@ -1,0 +1,64 @@
+# Players with no stored rank receive this rank.
+default-rank: member
+
+# Rank ids are lowercase. inherit is optional and must name another rank in this list.
+# Permission nodes live in the Permission plugin and follow this inherit chain.
+ranks:
+  member:
+    display-name: Member
+    weight: 0
+    prefix: "&7"
+    color: "&7"
+  vip:
+    display-name: VIP
+    weight: 10
+    inherit: member
+    prefix: "&a[VIP] "
+    color: "&a"
+  mvp:
+    display-name: MVP
+    weight: 20
+    inherit: vip
+    prefix: "&b[MVP] "
+    color: "&b"
+  elite:
+    display-name: Elite
+    weight: 30
+    inherit: mvp
+    prefix: "&d[Elite] "
+    color: "&d"
+  helper:
+    display-name: Helper
+    weight: 80
+    inherit: elite
+    staff: true
+    prefix: "&9[Helper] "
+    color: "&9"
+  mod:
+    display-name: Mod
+    weight: 90
+    inherit: helper
+    staff: true
+    prefix: "&2[Mod] "
+    color: "&2"
+  admin:
+    display-name: Admin
+    weight: 100
+    inherit: mod
+    staff: true
+    prefix: "&c[Admin] "
+    color: "&c"
+  developer:
+    display-name: Developer
+    weight: 110
+    inherit: admin
+    staff: true
+    prefix: "&3[Developer] "
+    color: "&3"
+  owner:
+    display-name: Owner
+    weight: 120
+    inherit: developer
+    staff: true
+    prefix: "&4[Owner] "
+    color: "&4"

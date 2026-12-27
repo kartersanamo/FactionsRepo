@@ -1,0 +1,11 @@
+name: Rank
+version: 1.0.0
+main: com.kartersanamo.rank.RankPlugin
+author: Karter Sanamo
+description: Server ranks used by chat, display, and the permission manager.
+depend: [ Core, Database ]
+permissions:
+  rank.commands.rank:
+    default: true
+  rank.admin:
+    default: op
