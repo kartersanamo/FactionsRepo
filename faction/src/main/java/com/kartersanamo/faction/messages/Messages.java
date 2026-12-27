@@ -324,6 +324,10 @@ public class Messages {
         return apply(raw(path), placeholders);
     }
 
+    public String formatTemplate(String template, Object... placeholders) {
+        return apply(template, placeholders);
+    }
+
     public List<String> formatList(String path, Object... placeholders) {
         List<String> formatted = new ArrayList<>();
         for (String line : rawList(path)) {

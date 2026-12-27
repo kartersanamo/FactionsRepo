@@ -69,7 +69,8 @@ Teleport: `sethome`, `Home`, `delhome`, `setwarp`, `warp`, `stuck`, `wild`, `fly
 Economy: `money`, `power`, `powerboost`, `points`, `tnt`, `tntfill`, `vault`, `chest`, `viewchest`, `boosters`, `givebooster`, `upgrades`, `setmaxvaults`
 
 Info: `show`/`who`, `help`, `list`, `top [base|pvp|expedition|land|power]`, `desc`, `tag`, `rules`, `announce`, `chat`,
-`scoreboard`, `logins`, `logs`, `status`, `version`
+`scoreboard`, `logins`, `logs`, `status`, `version`. Hover a member name on `/f who` to see username, rank, balance,
+last seen, and power.
 
 Admin: `saveall`, `reload`, `bypass`, `chatspy`, `config`, `debug`, `grace`, `permanent`, `strikes`,
 `/factioncore view|regen`

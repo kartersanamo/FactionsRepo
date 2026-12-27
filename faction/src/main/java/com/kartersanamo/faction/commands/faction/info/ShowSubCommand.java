@@ -8,10 +8,10 @@ import com.kartersanamo.faction.commands.FactionSubCommand;
 import com.kartersanamo.faction.model.Faction;
 import com.kartersanamo.faction.model.FactionPlayer;
 import com.kartersanamo.faction.systems.FactionSystem;
+import com.kartersanamo.faction.systems.MemberHover;
 import org.bukkit.entity.Player;
 
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.List;
 
 public class ShowSubCommand extends FactionSubCommand {
@@ -51,7 +51,7 @@ public class ShowSubCommand extends FactionSubCommand {
             description = "No description set.";
         }
 
-        msg(player, "show",
+        Object[] placeholders = {
                 "faction", faction.getName(),
                 "description", description,
                 "owner", faction.getLeader() != null ? faction.getLeader().getName() : "Unknown",
@@ -72,10 +72,33 @@ public class ShowSubCommand extends FactionSubCommand {
                 "online", online.size(),
                 "offline", offline.size(),
                 "total", total,
-                "online_list", formatMemberList(online),
-                "offline_list", formatMemberList(offline),
-                "alts", formatAltList(faction.getAlts())
-        );
+                "online_list", "",
+                "offline_list", "",
+                "alts", ""
+        };
+
+        for (String template : messages.rawList("show")) {
+            if (template.contains("%online_list%")) {
+                sendMemberLine(player, template, placeholders, online, false);
+            } else if (template.contains("%offline_list%")) {
+                sendMemberLine(player, template, placeholders, offline, false);
+            } else if (template.contains("%alts%")) {
+                sendMemberLine(player, template, placeholders, faction.getAlts(), true);
+            } else {
+                player.sendMessage(messages.formatTemplate(template, placeholders));
+            }
+        }
+    }
+
+    private void sendMemberLine(
+            Player player,
+            String template,
+            Object[] placeholders,
+            List<FactionPlayer> members,
+            boolean altColors
+    ) {
+        String formatted = messages.formatTemplate(template, placeholders);
+        player.spigot().sendMessage(MemberHover.line(formatted, members, altColors));
     }
 
     private String shieldTimeLabel(Faction faction) {
@@ -94,28 +117,5 @@ public class ShowSubCommand extends FactionSubCommand {
             return "&7None";
         }
         return color + names;
-    }
-
-    private static String formatMemberList(List<FactionPlayer> members) {
-        if (members.isEmpty()) {
-            return "&7None";
-        }
-        List<String> parts = new ArrayList<>();
-        for (FactionPlayer member : members) {
-            parts.add("&f" + member.getRole().prefix() + member.getName());
-        }
-        return String.join("&7, ", parts);
-    }
-
-    private static String formatAltList(List<FactionPlayer> alts) {
-        if (alts.isEmpty()) {
-            return "&7None";
-        }
-        List<String> parts = new ArrayList<>();
-        for (FactionPlayer alt : alts) {
-            String color = alt.isOnline() ? "&a" : "&7";
-            parts.add(color + alt.getName());
-        }
-        return String.join("&7, ", parts);
     }
 }

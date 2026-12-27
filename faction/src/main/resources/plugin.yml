@@ -3,3 +3,4 @@ version: 1.0-SNAPSHOT
 main: com.kartersanamo.faction.FactionPlugin
 author: Karter Sanamo
 depend: [ Core, Database ]
+softdepend: [ Economy, Rank ]
