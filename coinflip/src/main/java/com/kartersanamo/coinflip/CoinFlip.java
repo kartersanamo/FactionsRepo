@@ -23,13 +23,13 @@ public class CoinFlip {
         this.wager = wager;
         this.coinFlipSide = coinFlipSide;
 
-        Economy.remove(creator, wager);
+        Economy.remove(creator, wager, "coinflip wager");
     }
 
     // once we get here, the opponent has passed all checks (handled by manager)
     public void accept(Player opponent) {
         this.opponent = opponent;
-        Economy.remove(opponent, this.wager);
+        Economy.remove(opponent, this.wager, "coinflip wager");
         creator.sendMessage(CoinFlipPlugin.prefix("&f%s &7has accepted your coinflip of &a%s&7.", opponent.getDisguisedName(), Economy.format(this.wager)));
         RollingCoinFlipMenu menu = new RollingCoinFlipMenu(this);
         menu.open(creator);
@@ -43,7 +43,7 @@ public class CoinFlip {
 
     public void doPayout() {
         int winnings = this.wager * 2;
-        Economy.add(this.winner, winnings);
+        Economy.add(this.winner, winnings, "coinflip win");
         if (this.winner.getUniqueId().equals(this.creator.getUniqueId())) {
             this.creator.sendMessage(CoinFlipPlugin.prefix("Congratulations you beat &f%s&7 in a coin flip for a total of &a%s&7!", this.opponent.getDisguisedName(), Economy.format(winnings)));
             SoundUtil.play(this.creator, Sound.LEVEL_UP);

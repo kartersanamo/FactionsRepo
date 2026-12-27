@@ -30,7 +30,7 @@ final class DatabaseManager {
         this.plugin = plugin;
     }
 
-    private static void bind(PreparedStatement statement, Object... params) throws SQLException {
+    static void bind(PreparedStatement statement, Object... params) throws SQLException {
         if (params == null) {
             return;
         }
@@ -39,7 +39,7 @@ final class DatabaseManager {
         }
     }
 
-    private static List<Map<String, Object>> readRows(ResultSet resultSet) throws SQLException {
+    static List<Map<String, Object>> readRows(ResultSet resultSet) throws SQLException {
         ResultSetMetaData meta = resultSet.getMetaData();
         int columns = meta.getColumnCount();
         List<Map<String, Object>> rows = new ArrayList<>();
@@ -192,6 +192,32 @@ final class DatabaseManager {
         } catch (SQLException exception) {
             plugin.getLogger().log(Level.SEVERE, "Query failed on " + database + ": " + sql, exception);
             return Collections.emptyList();
+        }
+    }
+
+    boolean transaction(String database, DatabaseTransaction work) {
+        HikariDataSource pool = pool(database);
+        if (pool == null || work == null) {
+            return false;
+        }
+
+        try (Connection connection = pool.getConnection()) {
+            boolean previous = connection.getAutoCommit();
+            connection.setAutoCommit(false);
+            try {
+                work.run(new DatabaseSession(connection));
+                connection.commit();
+                return true;
+            } catch (Exception exception) {
+                connection.rollback();
+                plugin.getLogger().log(Level.SEVERE, "Transaction failed on " + database, exception);
+                return false;
+            } finally {
+                connection.setAutoCommit(previous);
+            }
+        } catch (SQLException exception) {
+            plugin.getLogger().log(Level.SEVERE, "Could not start transaction on " + database, exception);
+            return false;
         }
     }
 

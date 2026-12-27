@@ -3,4 +3,4 @@ version: 1.0.0
 main: com.kartersanamo.economy.EconomyPlugin
 author: Karter Sanamo
 description: A full feature economy plugin
-depend: [ Core ]
+depend: [ Core, Database ]

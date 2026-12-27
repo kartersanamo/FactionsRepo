@@ -44,6 +44,14 @@ public final class Database {
         return manager.query(database, sql, params);
     }
 
+    /**
+     * Runs {@code work} in a single SQL transaction. Rolls back on failure.
+     */
+    public static boolean transaction(String database, DatabaseTransaction work) {
+        DatabaseManager manager = manager();
+        return manager != null && manager.transaction(database, work);
+    }
+
     private static DatabaseManager manager() {
         DatabasePlugin plugin = DatabasePlugin.getInstance();
         if (plugin == null) {
