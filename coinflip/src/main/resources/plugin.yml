@@ -3,4 +3,4 @@ version: 1.0.0
 main: com.kartersanamo.coinflip.CoinFlipPlugin
 author: Karter Sanamo
 description: Simply flip a coin between heads and tails
-depend: [ Core ]
+depend: [ Core, Economy, Database ]

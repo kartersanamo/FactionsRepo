@@ -10,9 +10,12 @@ public class CoinFlipPlugin extends JavaPlugin {
     private static CoinFlipPlugin plugin;
     @Getter
     private final CoinFlipManager coinFlipManager;
+    @Getter
+    private final CoinFlipStatsStore statsStore;
 
     public CoinFlipPlugin() {
         this.coinFlipManager = new CoinFlipManager();
+        this.statsStore = new CoinFlipStatsStore();
     }
 
     public static CoinFlipPlugin getInstance() {
@@ -26,6 +29,11 @@ public class CoinFlipPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         plugin = this;
+        if (!statsStore.setup()) {
+            getLogger().severe("Could not create the coinflip database. Disabling CoinFlip.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         BukkitCommandManager commandManager = new BukkitCommandManager(this);
         commandManager.registerCommand(new CoinFlipCommand(this.coinFlipManager));
     }

@@ -1,0 +1,8 @@
+mysql:
+  host: localhost
+  port: 3306
+  username: root
+  password: ""
+  # Optional prefix applied to every plugin database name, e.g. "mc_" -> mc_coinflip
+  database-prefix: ""
+  pool-size: 10

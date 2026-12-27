@@ -28,6 +28,7 @@ public class QueueMenu extends Menu {
                 return;
             }
             Player creator = coinFlip.getCreator();
+            CoinFlipStats stats = CoinFlipPlugin.getInstance().getStatsStore().getStats(creator.getUniqueId());
             ItemStack item = new ItemBuilder(Material.SKULL_ITEM)
                     .name("&f" + creator.getDisguisedName())
                     .lore("&f",
@@ -37,11 +38,11 @@ public class QueueMenu extends Menu {
                             "&e&lChosen Coin Flip Side",
                             " &7" + StringUtil.title(coinFlip.getCoinFlipSide().name()),
                             "&8",
-                            "&e&lWin/Loss Ratio", // TODO: Implement W/L Ratio
-                            " &70.00 (&a0&7:&c0&f)",
+                            "&e&lWin/Loss Ratio",
+                            " &7" + stats.formattedRatio() + " (&a" + stats.wins() + "&7:&c" + stats.losses() + "&f)",
                             "&9",
                             "&e&lWin/Loss Amount",
-                            " &a0&7/&c0",
+                            " &a" + Economy.format(stats.wonAmount()) + "&7/&c" + Economy.format(stats.lostAmount()),
                             "&7",
                             "&7Click me to accept this coin flip wager.")
                     .texture(creator.getSkin())

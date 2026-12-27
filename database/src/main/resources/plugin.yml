@@ -1,0 +1,6 @@
+name: Database
+version: 1.0.0
+main: com.kartersanamo.database.DatabasePlugin
+author: Karter Sanamo
+description: Shared MySQL access for Factions plugins.
+depend: [ Core ]

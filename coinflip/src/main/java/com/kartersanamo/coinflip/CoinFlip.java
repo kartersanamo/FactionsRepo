@@ -55,6 +55,7 @@ public class CoinFlip {
             this.creator.sendMessage(CoinFlipPlugin.prefix("Sorry you have lost the coin flip against &f%s&7. for a total of &c%s&7.", this.opponent.getDisguisedName(), Economy.format(winnings)));
             SoundUtil.play(this.creator, Sound.VILLAGER_NO);
         }
+        CoinFlipPlugin.getInstance().getStatsStore().record(this);
     }
 
     public boolean isAccepted() {

@@ -5,6 +5,8 @@ import co.aikar.commands.annotation.*;
 import com.kartersanamo.economy.Economy;
 import org.bukkit.entity.Player;
 
+import java.util.UUID;
+
 @CommandAlias("coinflip|cf")
 @CommandPermission("coinflip.commands.coinflip")
 public class CoinFlipCommand extends BaseCommand {
@@ -62,5 +64,29 @@ public class CoinFlipCommand extends BaseCommand {
             return;
         }
         player.sendMessage(CoinFlipPlugin.prefix("You have canceled your coin flip of '&a%s&7'.", Economy.format(amount)));
+    }
+
+    @Subcommand("stats")
+    @Syntax("[player]")
+    public void onStats(Player player, @Optional String targetName) {
+        CoinFlipStatsStore statsStore = CoinFlipPlugin.getInstance().getStatsStore();
+        UUID uuid = player.getUniqueId();
+        String displayName = player.getName();
+
+        if (targetName != null && !targetName.isBlank()) {
+            uuid = statsStore.resolvePlayer(targetName);
+            if (uuid == null) {
+                player.sendMessage(CoinFlipPlugin.prefix("Could not find a player named '&c%s&7'.", targetName));
+                return;
+            }
+            displayName = statsStore.resolveName(uuid);
+        }
+
+        CoinFlipStats stats = statsStore.getStats(uuid);
+        player.sendMessage(CoinFlipPlugin.prefix("&f%s&7's coinflip stats:", displayName));
+        player.sendMessage(CoinFlipPlugin.prefix("Wins: &a%s &7Losses: &c%s &7Ratio: &f%s &7(&a%s&7:&c%s&7)",
+                stats.wins(), stats.losses(), stats.formattedRatio(), stats.wins(), stats.losses()));
+        player.sendMessage(CoinFlipPlugin.prefix("Won: &a%s &7Lost: &c%s",
+                Economy.format(stats.wonAmount()), Economy.format(stats.lostAmount())));
     }
 }
