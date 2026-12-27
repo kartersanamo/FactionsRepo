@@ -3,6 +3,7 @@ package com.kartersanamo.faction.commands.faction.economy;
 import co.aikar.commands.annotation.Optional;
 import co.aikar.commands.annotation.Subcommand;
 import com.kartersanamo.faction.commands.FactionSubCommand;
+import com.kartersanamo.faction.menu.BasePointsMenu;
 import com.kartersanamo.faction.model.Faction;
 import com.kartersanamo.faction.model.FactionResult;
 import com.kartersanamo.faction.systems.FactionSystem;
@@ -29,9 +30,18 @@ public class PointsSubCommand extends FactionSubCommand {
             }
             return;
         }
-        Faction faction = factionName == null || factionName.isEmpty()
-                ? factionSystem.getFaction(player.getUniqueId())
-                : factionSystem.getFactionByName(factionName);
+        if (factionName == null || factionName.isEmpty()) {
+            Faction faction = factionSystem.getFaction(player.getUniqueId());
+            if (faction != null) {
+                msg(player, "points.info", "faction", faction.getName(), "points", Faction.formatPoints(faction.getPoints()));
+                if (!faction.hasCorePlaced()) {
+                    msg(player, "points.missing-core");
+                }
+            }
+            new BasePointsMenu(factionSystem).openFor(player);
+            return;
+        }
+        Faction faction = factionSystem.getFactionByName(factionName);
         if (faction == null) { msg(player, "general.faction-not-found"); return; }
         msg(player, "points.info", "faction", faction.getName(), "points", Faction.formatPoints(faction.getPoints()));
         if (!faction.hasCorePlaced()) {

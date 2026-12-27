@@ -40,6 +40,7 @@ public class PointAwardService {
 
     private final FactionRegistry registry;
     private final Map<String, Double> awards = new LinkedHashMap<>();
+    private final Map<String, Integer> intervals = new LinkedHashMap<>();
     private BukkitTask valueTopTask;
 
     public PointAwardService(FactionRegistry registry) {
@@ -62,6 +63,13 @@ public class PointAwardService {
         awards.put(DEAD_MANS_CHEST, 10D);
         awards.put(BOSSES, 0.2D);
         awards.put(MINI_GAMES, 2D);
+
+        intervals.put(RAID_OUTPOST, 30);
+        intervals.put(HAVOC_OUTPOST, 30);
+        intervals.put(SUNKEN_OUTPOST, 60);
+        intervals.put(STRONGHOLDS, 60);
+        intervals.put(OUTPOSTS, 60);
+        intervals.put(LMS, 45);
     }
 
     public void start() {
@@ -79,6 +87,21 @@ public class PointAwardService {
 
     public double pointsFor(String sourceId) {
         return awards.getOrDefault(sourceId, 0D);
+    }
+
+    public int intervalMinutes(String sourceId) {
+        return intervals.getOrDefault(sourceId, 0);
+    }
+
+    public int valueTopIntervalMinutes() {
+        return 15;
+    }
+
+    public double valueTopPointsForRank(int rank) {
+        if (rank < 1 || rank > VALUE_TOP_POINTS.length) {
+            return 0D;
+        }
+        return VALUE_TOP_POINTS[rank - 1];
     }
 
     public boolean awardConfigured(Player player, String sourceId) {
