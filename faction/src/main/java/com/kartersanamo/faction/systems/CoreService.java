@@ -85,10 +85,11 @@ public class CoreService {
             return FactionResult.NOT_YOUR_CLAIM;
         }
 
-        block.setType(Material.BEACON);
         faction.setCoreLocation(NamedLocation.from(block.getLocation()));
         faction.setCorePlacedAt(System.currentTimeMillis());
-        removeCoreItems(player);
+        if (block.getType() != Material.BEACON) {
+            block.setType(Material.BEACON);
+        }
         registry.save();
         return FactionResult.SUCCESS;
     }

@@ -7,7 +7,6 @@ import com.kartersanamo.faction.model.Faction;
 import com.kartersanamo.faction.model.FactionResult;
 import com.kartersanamo.faction.systems.FactionSystem;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -82,13 +81,11 @@ public class FactionCoreListener implements Listener {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK || event.getClickedBlock() == null) {
             return;
         }
-        if (event.getClickedBlock().getType() != Material.BEACON) {
-            return;
-        }
         Faction owner = factionSystem.getFactionByCore(event.getClickedBlock().getLocation());
         if (owner == null) {
             return;
         }
+        factionSystem.restoreCore(owner);
         event.setCancelled(true);
         Faction viewer = factionSystem.getFaction(event.getPlayer().getUniqueId());
         if (viewer != null && viewer.getId().equals(owner.getId())) {
@@ -112,16 +109,33 @@ public class FactionCoreListener implements Listener {
         if (!factionSystem.isCoreItem(event.getItemInHand())) {
             return;
         }
-        event.setCancelled(true);
         FactionResult result = factionSystem.placeCore(event.getPlayer(), event.getBlock());
         switch (result) {
-            case SUCCESS -> factionSystem.getMessages().send(event.getPlayer(), "core.placed");
-            case NOT_IN_FACTION -> factionSystem.getMessages().send(event.getPlayer(), "general.not-in-faction");
-            case NOT_LEADER -> factionSystem.getMessages().send(event.getPlayer(), "core.leader-only");
-            case CORE_ALREADY_PLACED -> factionSystem.getMessages().send(event.getPlayer(), "core.already-placed");
-            case CORE_NOT_IN_BASE, NOT_YOUR_CLAIM ->
-                    factionSystem.getMessages().send(event.getPlayer(), "core.need-base-place");
-            default -> factionSystem.getMessages().send(event.getPlayer(), "general.could-not");
+            case SUCCESS -> {
+                factionSystem.getMessages().send(event.getPlayer(), "core.placed");
+                Bukkit.getScheduler().runTask(factionSystem.getPlugin(), () ->
+                        factionSystem.removeCoreItems(event.getPlayer()));
+            }
+            case NOT_IN_FACTION -> {
+                event.setCancelled(true);
+                factionSystem.getMessages().send(event.getPlayer(), "general.not-in-faction");
+            }
+            case NOT_LEADER -> {
+                event.setCancelled(true);
+                factionSystem.getMessages().send(event.getPlayer(), "core.leader-only");
+            }
+            case CORE_ALREADY_PLACED -> {
+                event.setCancelled(true);
+                factionSystem.getMessages().send(event.getPlayer(), "core.already-placed");
+            }
+            case CORE_NOT_IN_BASE, NOT_YOUR_CLAIM -> {
+                event.setCancelled(true);
+                factionSystem.getMessages().send(event.getPlayer(), "core.need-base-place");
+            }
+            default -> {
+                event.setCancelled(true);
+                factionSystem.getMessages().send(event.getPlayer(), "general.could-not");
+            }
         }
     }
 
