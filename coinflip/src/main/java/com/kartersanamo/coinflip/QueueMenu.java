@@ -29,7 +29,7 @@ public class QueueMenu extends Menu {
                             "&e&lWager Amount",
                             " &7$" + coinFlip.getWager(),
                             "&7",
-                            "&e&lChosen CoinFlipSide",
+                            "&e&lChosen Coin Flip Side",
                             " &7" + coinFlip.getCoinFlipSide().name(),
                             "&8",
                             "&e&lWin/Loss Ratio", // TODO: Implement W/L Ratio
