@@ -57,7 +57,8 @@ Relations: `ally`, `enemy`, `truce`, `peaceful`
 
 Relation colors (via `FactionSystem.getRelation` / `getRelationColor`): self green, ally light purple, truce aqua, enemy red, neutral white.
 
-Claims: `claim`, `unclaim`, `unclaimall`, `autoclaim`, `map`, `showclaims`, `seechunk`, `setbase`, `setcore`, `core`,
+Claims: `claim [radius]`, `unclaim [radius]`, `unclaimall`, `autoclaim`, `map`, `showclaims`, `seechunk`, `setbase`,
+`setcore`, `core`,
 `corner`, `safeunclaimall`, `warzoneunclaimall`
 
 Teleport: `sethome`, `Home`, `delhome`, `setwarp`, `warp`, `stuck`, `wild`, `fly`, `near`, `coords`

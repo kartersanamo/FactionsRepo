@@ -1,5 +1,6 @@
 package com.kartersanamo.faction.commands.faction.claim;
 
+import co.aikar.commands.annotation.Optional;
 import co.aikar.commands.annotation.Subcommand;
 import com.kartersanamo.faction.commands.FactionSubCommand;
 import com.kartersanamo.faction.model.ChunkClaim;
@@ -15,8 +16,27 @@ public class UnclaimSubCommand extends FactionSubCommand {
     }
 
     @Subcommand("unclaim")
-    public void onUnclaimCommand(Player player) {
-        ChunkClaim claim = ChunkClaim.from(player.getLocation());
+    public void onUnclaimCommand(Player player, @Optional Integer radius) {
+        if (radius == null || radius == 1) {
+            performUnclaim(ChunkClaim.from(player.getLocation()), player);
+            return;
+        }
+
+        if (radius <= 0) {
+            msg(player, "claim.unclaim-radius-zero");
+            return;
+        }
+
+        radius = radius - 1; // center chunk is included in the radius loop
+        for (int x = -radius; x <= radius; x++) {
+            for (int z = -radius; z <= radius; z++) {
+                ChunkClaim claim = ChunkClaim.from(player.getLocation().add(x * 16, 0, z * 16));
+                performUnclaim(claim, player);
+            }
+        }
+    }
+
+    private void performUnclaim(ChunkClaim claim, Player player) {
         FactionResult result = factionSystem.unclaimChunk(player, claim);
         switch (result) {
             case SUCCESS:
