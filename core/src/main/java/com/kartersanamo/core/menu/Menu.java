@@ -96,4 +96,10 @@ public class Menu {
             inventory.setItem(entry.getKey(), entry.getValue());
         }
     }
+
+    public void clear() {
+        items.clear();
+        clickHandlers.clear();
+        inventory.clear();
+    }
 }

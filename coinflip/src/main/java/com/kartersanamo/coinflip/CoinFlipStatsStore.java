@@ -5,6 +5,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -58,6 +59,33 @@ public class CoinFlipStatsStore {
             UNION ALL
             SELECT opponent_name AS name FROM matches WHERE opponent_uuid = ?
             LIMIT 1
+            """;
+
+    private static final String ALL_MATCHES = """
+            SELECT id, creator_uuid, creator_name, opponent_uuid, opponent_name, wager, creator_side, winner_uuid, played_at
+            FROM matches
+            ORDER BY played_at DESC, id DESC
+            """;
+
+    private static final String PLAYER_MATCHES = """
+            SELECT id, creator_uuid, creator_name, opponent_uuid, opponent_name, wager, creator_side, winner_uuid, played_at
+            FROM matches
+            WHERE creator_uuid = ? OR opponent_uuid = ?
+            ORDER BY played_at DESC, id DESC
+            """;
+
+    private static final String PLAYER_WINS = """
+            SELECT id, creator_uuid, creator_name, opponent_uuid, opponent_name, wager, creator_side, winner_uuid, played_at
+            FROM matches
+            WHERE (creator_uuid = ? OR opponent_uuid = ?) AND winner_uuid = ?
+            ORDER BY played_at DESC, id DESC
+            """;
+
+    private static final String PLAYER_LOSSES = """
+            SELECT id, creator_uuid, creator_name, opponent_uuid, opponent_name, wager, creator_side, winner_uuid, played_at
+            FROM matches
+            WHERE (creator_uuid = ? OR opponent_uuid = ?) AND winner_uuid <> ?
+            ORDER BY played_at DESC, id DESC
             """;
 
     private static int asInt(Object value) {
@@ -161,5 +189,48 @@ public class CoinFlipStatsStore {
             return offlinePlayer.getName();
         }
         return uuid.toString();
+    }
+
+    private static long asLong(Object value) {
+        if (value instanceof Number number) {
+            return number.longValue();
+        }
+        return 0L;
+    }
+
+    private static String asString(Object value) {
+        return value == null ? "" : value.toString();
+    }
+
+    public List<CoinFlipMatch> listMatches(UUID uuid, String result) {
+        List<Map<String, Object>> rows;
+        if (uuid == null) {
+            rows = Database.query(DATABASE, ALL_MATCHES);
+        } else {
+            String id = uuid.toString();
+            if ("won".equalsIgnoreCase(result)) {
+                rows = Database.query(DATABASE, PLAYER_WINS, id, id, id);
+            } else if ("lost".equalsIgnoreCase(result)) {
+                rows = Database.query(DATABASE, PLAYER_LOSSES, id, id, id);
+            } else {
+                rows = Database.query(DATABASE, PLAYER_MATCHES, id, id);
+            }
+        }
+
+        List<CoinFlipMatch> matches = new ArrayList<>(rows.size());
+        for (Map<String, Object> row : rows) {
+            matches.add(new CoinFlipMatch(
+                    asLong(row.get("id")),
+                    asString(row.get("creator_uuid")),
+                    asString(row.get("creator_name")),
+                    asString(row.get("opponent_uuid")),
+                    asString(row.get("opponent_name")),
+                    asInt(row.get("wager")),
+                    asString(row.get("creator_side")),
+                    asString(row.get("winner_uuid")),
+                    row.get("played_at")
+            ));
+        }
+        return matches;
     }
 }

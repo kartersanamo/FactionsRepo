@@ -2,9 +2,18 @@ package com.kartersanamo.coinflip;
 
 import co.aikar.commands.BaseCommand;
 import co.aikar.commands.annotation.*;
+import com.kartersanamo.core.menu.LogMenu;
+import com.kartersanamo.core.util.StringUtil;
+import com.kartersanamo.core.util.TimeUtil;
 import com.kartersanamo.economy.Economy;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
 @CommandAlias("coinflip|cf")
@@ -88,5 +97,89 @@ public class CoinFlipCommand extends BaseCommand {
                 stats.wins(), stats.losses(), stats.formattedRatio(), stats.wins(), stats.losses()));
         player.sendMessage(CoinFlipPlugin.prefix("Won: &a%s &7Lost: &c%s",
                 Economy.format(stats.wonAmount()), Economy.format(stats.lostAmount())));
+    }
+
+    private static void addMatch(LogMenu menu, CoinFlipMatch match, String playerId) {
+        String when = formatTime(match.playedAt());
+        String side = StringUtil.title(match.creatorSide());
+        if (playerId == null) {
+            menu.add(
+                    Material.PAPER,
+                    "&f" + match.creatorName() + " &7vs &f" + match.opponentName(),
+                    "&eWager: &a" + Economy.format(match.wager()),
+                    "&eWinner: &a" + match.winnerName(),
+                    "&eLoser: &c" + match.loserName(),
+                    "&eCreator Side: &7" + side,
+                    "&ePlayed: &7" + when
+            );
+            return;
+        }
+
+        boolean won = match.wonBy(playerId);
+        menu.add(
+                won ? Material.EMERALD : Material.REDSTONE,
+                (won ? "&aWon" : "&cLost") + " &7vs &f" + match.opponentNameFor(playerId),
+                "&eWager: &a" + Economy.format(match.wager()),
+                "&eWinner: &a" + match.winnerName(),
+                "&eCreator Side: &7" + side,
+                "&ePlayed: &7" + when
+        );
+    }
+
+    private static String formatTime(Object value) {
+        if (value instanceof Timestamp timestamp) {
+            return TimeUtil.formatUnix(timestamp.getTime());
+        }
+        if (value instanceof Date date) {
+            return TimeUtil.formatUnix(date.getTime());
+        }
+        if (value instanceof LocalDateTime localDateTime) {
+            return TimeUtil.formatUnix(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli());
+        }
+        return value == null ? "Unknown" : value.toString();
+    }
+
+    @Subcommand("logs")
+    @CommandPermission("coinflip.admin.logs")
+    @Syntax("[ign] [won|lost]")
+    @CommandCompletion("@players won|lost")
+    public void onLogs(Player player, @Optional String ign, @Optional String result) {
+        CoinFlipStatsStore statsStore = CoinFlipPlugin.getInstance().getStatsStore();
+        UUID uuid = null;
+        String displayName = null;
+
+        if (result != null && !result.isBlank() && (ign == null || ign.isBlank())) {
+            player.sendMessage(CoinFlipPlugin.prefix("Provide a player name to filter by '&c%s&7'.", result));
+            return;
+        }
+
+        if (result != null && !result.isBlank()
+                && !result.equalsIgnoreCase("won")
+                && !result.equalsIgnoreCase("lost")) {
+            player.sendMessage(CoinFlipPlugin.prefix("Filter must be '&awon&7' or '&clost&7'."));
+            return;
+        }
+
+        if (ign != null && !ign.isBlank()) {
+            uuid = statsStore.resolvePlayer(ign);
+            if (uuid == null) {
+                player.sendMessage(CoinFlipPlugin.prefix("Could not find a player named '&c%s&7'.", ign));
+                return;
+            }
+            displayName = statsStore.resolveName(uuid);
+        }
+
+        List<CoinFlipMatch> matches = statsStore.listMatches(uuid, result);
+        String title = displayName == null ? "Coinflip Logs" : displayName + "'s CF Logs";
+        if (title.length() > 32) {
+            title = title.substring(0, 32);
+        }
+
+        LogMenu menu = new LogMenu(title);
+        String playerId = uuid == null ? null : uuid.toString();
+        for (CoinFlipMatch match : matches) {
+            addMatch(menu, match, playerId);
+        }
+        menu.open(player);
     }
 }
