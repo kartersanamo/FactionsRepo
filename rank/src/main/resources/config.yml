@@ -4,7 +4,7 @@ default-rank: member
 
 # Rank ids are lowercase. inherit must name another rank in this list.
 # Permission nodes live in the Permission plugin and follow this inherit chain.
-# prefix is the nametag/chat tag. Keep it short; 1.8 nametags clip long prefixes.
+# prefix is the nametag/chat tag. 1.8 clients reject prefixes longer than 16 characters, including color codes.
 ranks:
   member:
     display-name: Member
@@ -58,7 +58,7 @@ ranks:
     group: player
     weight: 55
     inherit: sequoia
-    prefix: "&c[Sequoia&4+&c] "
+    prefix: "&c[Sequoia&4+] "
     color: "&c"
     material: GOLDEN_APPLE
     aliases:

@@ -45,6 +45,8 @@ Each rank inherits the one below it. Permission nodes follow that chain. New pla
 - Config: `plugins/Rank/config.yml`
 - Player ranks: `rank` MySQL database
 - Chat, display names, and nametag prefixes update when a rank changes
+- Nametag prefixes must stay within 16 characters, including color codes, because 1.8 clients disconnect on longer team
+  prefixes
 
 ## Commands
 

@@ -85,11 +85,8 @@ public final class RankDisplay {
         for (int i = 0; i < ranks.size(); i++) {
             Rank rank = ranks.get(i);
             Team team = team(board, teamName(i));
-            String prefix = ColorUtil.translate(rank.prefix());
-            if (prefix != null && prefix.length() > 32) {
-                prefix = prefix.substring(0, 32);
-            }
-            team.setPrefix(prefix == null ? "" : prefix);
+            String prefix = RankManager.clipPrefix(ColorUtil.translate(rank.prefix()));
+            team.setPrefix(prefix);
             team.setSuffix("");
         }
 

@@ -11,7 +11,7 @@ import java.util.*;
 
 public final class RankManager {
 
-    private static final int MAX_PREFIX_LENGTH = 32;
+    private static final int MAX_PREFIX_LENGTH = 16;
 
     private final RankPlugin plugin;
     private final RankStore store;
@@ -38,6 +38,20 @@ public final class RankManager {
 
     String defaultRank() {
         return defaultRank;
+    }
+
+    static String clipPrefix(String prefix) {
+        if (prefix == null || prefix.isEmpty()) {
+            return "";
+        }
+        if (prefix.length() <= MAX_PREFIX_LENGTH) {
+            return prefix;
+        }
+        int end = MAX_PREFIX_LENGTH;
+        if (prefix.charAt(end - 1) == org.bukkit.ChatColor.COLOR_CHAR) {
+            end--;
+        }
+        return prefix.substring(0, end);
     }
 
     private static Material parseMaterial(String value) {
@@ -70,9 +84,10 @@ public final class RankManager {
                     inherit = normalizeKey(inherit);
                 }
                 String prefix = rankSection.getString("prefix", "");
-                if (prefix != null && prefix.length() > MAX_PREFIX_LENGTH) {
+                String translatedPrefix = prefix == null ? "" : org.bukkit.ChatColor.translateAlternateColorCodes('&', prefix);
+                if (translatedPrefix.length() > MAX_PREFIX_LENGTH) {
                     plugin.getLogger().warning("Rank " + id + " prefix is longer than " + MAX_PREFIX_LENGTH + " characters.");
-                    prefix = prefix.substring(0, MAX_PREFIX_LENGTH);
+                    prefix = clipPrefix(translatedPrefix);
                 }
                 boolean staff = rankSection.getBoolean("staff", false);
                 Rank rank = new Rank(
