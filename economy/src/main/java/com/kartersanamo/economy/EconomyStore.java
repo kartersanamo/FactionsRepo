@@ -1,6 +1,9 @@
 package com.kartersanamo.economy;
 
 import com.kartersanamo.database.Database;
+import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -107,6 +110,69 @@ final class EconomyStore {
         if (created) {
             balances.put(uuid, start);
         }
+    }
+
+    UUID resolveUuid(String name) {
+        if (name == null || name.isBlank()) {
+            return null;
+        }
+
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (player.getName().equalsIgnoreCase(name)) {
+                return player.getUniqueId();
+            }
+        }
+
+        for (Map.Entry<UUID, String> entry : names.entrySet()) {
+            if (entry.getValue() != null && entry.getValue().equalsIgnoreCase(name)) {
+                return entry.getKey();
+            }
+        }
+
+        List<Map<String, Object>> rows = Database.query(
+                DATABASE,
+                "SELECT uuid FROM accounts WHERE LOWER(name) = LOWER(?) LIMIT 1",
+                name
+        );
+        if (!rows.isEmpty() && rows.getFirst().get("uuid") != null) {
+            try {
+                return UUID.fromString(rows.getFirst().get("uuid").toString());
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+
+        OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(name);
+        if (offlinePlayer != null && (offlinePlayer.isOnline() || offlinePlayer.hasPlayedBefore())) {
+            return offlinePlayer.getUniqueId();
+        }
+        return null;
+    }
+
+    String resolveName(UUID uuid) {
+        if (uuid == null) {
+            return "Unknown";
+        }
+        Player online = Bukkit.getPlayer(uuid);
+        if (online != null) {
+            return online.getName();
+        }
+        String cached = names.get(uuid);
+        if (cached != null && !cached.isBlank()) {
+            return cached;
+        }
+        List<Map<String, Object>> rows = Database.query(
+                DATABASE,
+                "SELECT name FROM accounts WHERE uuid = ? LIMIT 1",
+                uuid.toString()
+        );
+        if (!rows.isEmpty() && rows.getFirst().get("name") != null) {
+            return rows.getFirst().get("name").toString();
+        }
+        OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(uuid);
+        if (offlinePlayer.getName() != null) {
+            return offlinePlayer.getName();
+        }
+        return uuid.toString();
     }
 
     long getBalance(UUID uuid) {
