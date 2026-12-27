@@ -7,3 +7,5 @@ depend: [ Core, Database ]
 permissions:
   economy.commands.balance:
     default: true
+  economy.commands.pay:
+    default: true

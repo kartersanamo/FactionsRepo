@@ -1,6 +1,7 @@
 package com.kartersanamo.economy;
 
 import com.kartersanamo.database.Database;
+import com.kartersanamo.database.DatabaseSession;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -201,6 +202,91 @@ final class EconomyStore {
         }
         ensureAccount(uuid, name);
         return change(uuid, name, amount, "REMOVE", reason, true);
+    }
+
+    private static long readBalance(DatabaseSession session, UUID uuid) throws Exception {
+        List<Map<String, Object>> rows = session.query(
+                "SELECT balance FROM accounts WHERE uuid = ?",
+                uuid.toString()
+        );
+        if (rows.isEmpty()) {
+            throw new IllegalStateException("Account missing after update");
+        }
+        return asLong(rows.getFirst().get("balance"));
+    }
+
+    private static void insertLog(
+            DatabaseSession session,
+            UUID uuid,
+            String name,
+            String type,
+            long amount,
+            long balanceAfter,
+            String reason
+    ) throws Exception {
+        session.execute(
+                """
+                        INSERT INTO logs (uuid, name, type, amount, balance_after, reason)
+                        VALUES (?, ?, ?, ?, ?, ?)
+                        """,
+                uuid.toString(),
+                name,
+                type,
+                amount,
+                balanceAfter,
+                cleanReason(reason)
+        );
+    }
+
+    boolean pay(UUID fromUuid, String fromName, UUID toUuid, String toName, long amount) {
+        if (fromUuid == null || toUuid == null || amount <= 0L || fromUuid.equals(toUuid)) {
+            return false;
+        }
+        ensureAccount(fromUuid, fromName);
+        ensureAccount(toUuid, toName);
+
+        String senderName = fromName == null || fromName.isBlank()
+                ? names.getOrDefault(fromUuid, fromUuid.toString())
+                : fromName;
+        String receiverName = toName == null || toName.isBlank()
+                ? names.getOrDefault(toUuid, toUuid.toString())
+                : toName;
+
+        boolean success = Database.transaction(DATABASE, session -> {
+            int withdrawn = session.execute(
+                    "UPDATE accounts SET balance = balance - ?, name = ? WHERE uuid = ? AND balance >= ?",
+                    amount,
+                    senderName,
+                    fromUuid.toString(),
+                    amount
+            );
+            if (withdrawn != 1) {
+                throw new IllegalStateException("Sender cannot afford payment");
+            }
+
+            int deposited = session.execute(
+                    "UPDATE accounts SET balance = balance + ?, name = ? WHERE uuid = ?",
+                    amount,
+                    receiverName,
+                    toUuid.toString()
+            );
+            if (deposited != 1) {
+                throw new IllegalStateException("Receiver account missing");
+            }
+
+            long senderBalance = readBalance(session, fromUuid);
+            long receiverBalance = readBalance(session, toUuid);
+            insertLog(session, fromUuid, senderName, "REMOVE", amount, senderBalance, "pay to " + receiverName);
+            insertLog(session, toUuid, receiverName, "ADD", amount, receiverBalance, "pay from " + senderName);
+            balances.put(fromUuid, senderBalance);
+            balances.put(toUuid, receiverBalance);
+        });
+
+        if (!success) {
+            balances.remove(fromUuid);
+            balances.remove(toUuid);
+        }
+        return success;
     }
 
     List<EconomyLog> logs(UUID uuid) {

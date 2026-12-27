@@ -55,6 +55,13 @@ public final class Economy {
         return store != null && store.remove(uuid, name, amount, reason);
     }
 
+    public static boolean pay(Player from, UUID toUuid, String toName, long amount) {
+        EconomyStore store = store();
+        return from != null
+                && store != null
+                && store.pay(from.getUniqueId(), from.getName(), toUuid, toName, amount);
+    }
+
     public static List<EconomyLog> logs() {
         EconomyStore store = store();
         return store == null ? Collections.emptyList() : store.logs(null);

@@ -44,6 +44,7 @@ public class EconomyPlugin extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(this, this);
         BukkitCommandManager commandManager = new BukkitCommandManager(this);
         commandManager.registerCommand(new BalanceCommand());
+        commandManager.registerCommand(new PayCommand());
         for (Player player : getServer().getOnlinePlayers()) {
             store.ensureAccount(player.getUniqueId(), player.getName());
         }
