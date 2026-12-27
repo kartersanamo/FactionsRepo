@@ -42,11 +42,12 @@ public class CoinFlip {
     public void doPayout() {
         int winnings = this.wager * 2;
         Economy.add(this.winner, winnings);
-        this.winner.sendMessage(CoinFlipPlugin.prefix("Congratulations you have won a coin flip for a total of &a%s&7!", winnings));
         if (this.winner.getUniqueId().equals(this.creator.getUniqueId())) {
-            this.opponent.sendMessage(CoinFlipPlugin.prefix("Sorry you have lost the coin flip against &f%s&7.", this.creator.getDisguisedName()));
+            this.creator.sendMessage(CoinFlipPlugin.prefix("Congratulations you beat &f%s in a coin flip for a total of &a%s&7!", this.opponent.getDisguisedName(), Economy.format(winnings)));
+            this.opponent.sendMessage(CoinFlipPlugin.prefix("Sorry you have lost the coin flip against &f%s&7 for a total of &c%s&7.", this.creator.getDisguisedName(), Economy.format(winnings)));
         } else {
-            this.creator.sendMessage(CoinFlipPlugin.prefix("Sorry you have lost the coin flip against &f%s&7.", this.opponent.getDisguisedName()));
+            this.opponent.sendMessage(CoinFlipPlugin.prefix("Congratulations you beat &f%s in a coin flip for a total of &a%s&7!", this.creator.getDisguisedName(), Economy.format(winnings)));
+            this.creator.sendMessage(CoinFlipPlugin.prefix("Sorry you have lost the coin flip against &f%s&7. for a total of &c%s&7.", this.opponent.getDisguisedName(), Economy.format(winnings)));
         }
     }
 }
