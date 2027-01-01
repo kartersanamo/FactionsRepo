@@ -24,9 +24,7 @@ public class DisplayPlugin extends JavaPlugin {
         }
 
         getServer().getPluginManager().registerEvents(new DisplayListener(this), this);
-        if (getServer().getPluginManager().isPluginEnabled("Rank")) {
-            getServer().getPluginManager().registerEvents(new RankListener(), this);
-        }
+        getServer().getPluginManager().registerEvents(new RankListener(), this);
 
         for (Player player : getServer().getOnlinePlayers()) {
             apply(player);

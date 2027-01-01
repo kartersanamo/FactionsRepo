@@ -1,6 +1,6 @@
 package com.kartersanamo.display;
 
-import org.bukkit.Bukkit;
+import com.kartersanamo.rank.RankAPI;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -32,11 +32,8 @@ final class DisplayListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {
-        if (!Bukkit.getPluginManager().isPluginEnabled("Rank")) {
-            return;
-        }
         Player player = event.getPlayer();
-        String formatted = RankHook.formattedName(player);
+        String formatted = RankAPI.getFormattedName(player);
         String message = event.getMessage().replace("%", "%%");
         event.setFormat(formatted + "§7: §f" + message);
     }

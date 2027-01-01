@@ -8,8 +8,9 @@ Scoreboard, tab list, chat, and nametags.
 mvn -pl display -am package
 ```
 
-Install `core/target/Core.jar` and `display/target/Display.jar`. Also install Rank, Economy, Faction, and FactionsRealm
-when those plugins should fill in live values.
+Install `core/target/Core.jar`, `rank/target/Rank.jar`, `economy/target/Economy.jar`, `faction/target/Faction.jar`,
+`factionsrealm/target/FactionsRealm.jar`, and `display/target/Display.jar`. Display depends on those plugins at runtime
+(`plugin.yml` `depend: [Core, Rank, Economy, Faction, FactionsRealm]`).
 
 Main class: `com.kartersanamo.display.DisplayPlugin`.
 
@@ -38,7 +39,7 @@ play.kartersanamo.com
 
 Without a faction, the lower box tells the player to `/f create` or join a faction.
 
-When Rank is enabled, public chat, tab names, display names, and nametags use the player's rank format, for example
+Public chat, tab names, display names, and nametags use the player's rank format, for example
 `&4&lOwner &r&fsanamomc`. Nametag prefixes stay within 16 characters, including color codes.
 
 Hub already owns its own sidebar and tab header, so Display leaves those to Hub. Chat, tab names, and nametags still

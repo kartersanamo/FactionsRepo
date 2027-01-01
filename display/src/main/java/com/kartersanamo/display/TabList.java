@@ -18,7 +18,7 @@ final class TabList {
 
         ChatColor primary = Brand.getPrimaryColor();
         ChatColor secondary = Brand.getSecondaryColor();
-        String header = primary + "" + ChatColor.BOLD + title()
+        String header = primary + "" + ChatColor.BOLD + Sidebar.realmTitle()
                 + "\n" + ChatColor.GRAY + Brand.getServerIP();
 
         int ping = player.spigot().getPing();
@@ -31,12 +31,5 @@ final class TabList {
                 TextComponent.fromLegacyText(header),
                 TextComponent.fromLegacyText(footer)
         );
-    }
-
-    private static String title() {
-        if (!Bukkit.getPluginManager().isPluginEnabled("FactionsRealm")) {
-            return "Factions: " + Brand.getServerName();
-        }
-        return RealmHook.title();
     }
 }

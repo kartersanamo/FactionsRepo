@@ -1,6 +1,11 @@
 package com.kartersanamo.display;
 
 import com.kartersanamo.core.util.Brand;
+import com.kartersanamo.economy.Economy;
+import com.kartersanamo.faction.FactionPlugin;
+import com.kartersanamo.faction.model.Faction;
+import com.kartersanamo.faction.systems.FactionSystem;
+import com.kartersanamo.factionsrealm.FactionsRealmPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Statistic;
@@ -128,16 +133,18 @@ final class Sidebar {
                 + ChatColor.GRAY + "| " + tpsColor() + tps());
         lines.add(box + "└");
 
-        FactionSnapshot faction = faction(player);
+        Faction faction = faction(player);
         if (faction == null) {
             lines.add(box + "┌ " + primary + "Faction");
             lines.add(box + "│ " + secondary + "Type /f create.");
             lines.add(box + "│ " + secondary + "Or join a faction.");
             lines.add(box + "└");
         } else {
-            lines.add(box + "┌ " + primary + faction.name);
-            lines.add(box + "│ " + primary + "Online: " + ChatColor.WHITE + faction.online);
-            lines.add(box + "│ " + primary + "Rank: " + ChatColor.WHITE + "#" + faction.rank);
+            FactionSystem system = FactionPlugin.getInstance().getFactionSystem();
+            lines.add(box + "┌ " + primary + faction.getName());
+            lines.add(box + "│ " + primary + "Online: " + ChatColor.WHITE
+                    + (faction.getOnlineMembers().size() + faction.getOnlineAlts().size()));
+            lines.add(box + "│ " + primary + "Rank: " + ChatColor.WHITE + "#" + factionRank(system, faction));
             lines.add(box + "└");
         }
 
@@ -149,29 +156,35 @@ final class Sidebar {
         return Brand.getPrimaryColor() + "" + ChatColor.BOLD + realmTitle();
     }
 
-    private static String realmTitle() {
-        if (!Bukkit.getPluginManager().isPluginEnabled("FactionsRealm")) {
-            return "Factions: " + Brand.getServerName();
-        }
-        return RealmHook.title();
+    static String realmTitle() {
+        FactionsRealmPlugin plugin = FactionsRealmPlugin.getInstance();
+        String game = plugin.getGame() == null || plugin.getGame().isBlank() ? "Factions" : plugin.getGame();
+        String theme = plugin.getTheme() == null || plugin.getTheme().isBlank()
+                ? Brand.getServerName()
+                : plugin.getTheme();
+        return game + ": " + theme;
     }
 
     private static long money(Player player) {
-        if (!Bukkit.getPluginManager().isPluginEnabled("Economy")) {
-            return 0L;
-        }
-        return EconomyHook.balance(player);
+        return Economy.getBalance(player);
     }
 
     private static long gold(Player player) {
         return 0L;
     }
 
-    private static FactionSnapshot faction(Player player) {
-        if (!Bukkit.getPluginManager().isPluginEnabled("Faction")) {
-            return null;
+    private static Faction faction(Player player) {
+        return FactionPlugin.getInstance().getFactionSystem().getFaction(player.getUniqueId());
+    }
+
+    private static int factionRank(FactionSystem system, Faction faction) {
+        List<Faction> ranked = system.listFactionsSortedByPoints();
+        for (int i = 0; i < ranked.size(); i++) {
+            if (ranked.get(i).getId().equals(faction.getId())) {
+                return i + 1;
+            }
         }
-        return FactionHook.snapshot(player);
+        return ranked.size() + 1;
     }
 
     private static String kdr(Player player) {
@@ -265,8 +278,5 @@ final class Sidebar {
 
     private static String teamName(int line) {
         return "sb" + line;
-    }
-
-    record FactionSnapshot(String name, int online, int rank) {
     }
 }
