@@ -84,11 +84,6 @@ public final class RankManager {
                     inherit = normalizeKey(inherit);
                 }
                 String prefix = rankSection.getString("prefix", "");
-                String translatedPrefix = prefix == null ? "" : org.bukkit.ChatColor.translateAlternateColorCodes('&', prefix);
-                if (translatedPrefix.length() > MAX_PREFIX_LENGTH) {
-                    plugin.getLogger().warning("Rank " + id + " prefix is longer than " + MAX_PREFIX_LENGTH + " characters.");
-                    prefix = clipPrefix(translatedPrefix);
-                }
                 boolean staff = rankSection.getBoolean("staff", false);
                 Rank rank = new Rank(
                         id,

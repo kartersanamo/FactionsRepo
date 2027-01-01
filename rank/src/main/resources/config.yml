@@ -4,18 +4,18 @@ default-rank: member
 
 # Rank ids are lowercase. inherit must name another rank in this list.
 # Permission nodes live in the Permission plugin and follow this inherit chain.
-# prefix is the nametag/chat tag. 1.8 clients reject prefixes longer than 16 characters, including color codes.
+# Display format is {color}&l{display-name} &r&f{ign}. prefix is unused for chat/tab; nametags are built from color and display-name.
 # perks and commands are shown on /ranks. Higher player ranks inherit every perk below them.
 ranks:
   member:
     display-name: Member
     group: player
     weight: 0
-    prefix: "&7"
+    prefix: "&7&lMember "
     color: "&7"
     material: PAPER
     perks:
-      - "&7Gray name in chat and tab"
+      - "&7&lMember &r&fname display"
       - "&73 homes"
       - "&7Access to /home, /sethome, and /homes"
     commands:
@@ -29,11 +29,11 @@ ranks:
     group: player
     weight: 10
     inherit: member
-    prefix: "&a[Sprout] "
+    prefix: "&a&lSprout "
     color: "&a"
     material: SAPLING
     perks:
-      - "&aSprout Tag &8(&a[Sprout]&8)"
+      - "&a&lSprout &r&fname display"
       - "&a4 homes"
       - "&aGreen chat and tab color"
       - "&aSprout kit once per day"
@@ -44,11 +44,11 @@ ranks:
     group: player
     weight: 20
     inherit: sprout
-    prefix: "&d[Bloom] "
+    prefix: "&d&lBloom "
     color: "&d"
     material: RED_ROSE
     perks:
-      - "&dBloom Tag &8(&d[Bloom]&8)"
+      - "&d&lBloom &r&fname display"
       - "&d5 homes"
       - "&d5% off Gold Shop purchases"
       - "&dBloom kit once per day"
@@ -59,11 +59,11 @@ ranks:
     group: player
     weight: 30
     inherit: bloom
-    prefix: "&2[Grove] "
+    prefix: "&2&lGrove "
     color: "&2"
     material: LOG
     perks:
-      - "&2Grove Tag &8(&2[Grove]&8)"
+      - "&2&lGrove &r&fname display"
       - "&26 homes"
       - "&2/feed once every 10 minutes"
       - "&210% off Gold Shop purchases"
@@ -76,11 +76,11 @@ ranks:
     group: player
     weight: 40
     inherit: grove
-    prefix: "&6[Cedar] "
+    prefix: "&6&lCedar "
     color: "&6"
     material: LOG_2
     perks:
-      - "&6Cedar Tag &8(&6[Cedar]&8)"
+      - "&6&lCedar &r&fname display"
       - "&68 homes"
       - "&6/heal once every 10 minutes"
       - "&61 extra /f vault"
@@ -93,11 +93,11 @@ ranks:
     group: player
     weight: 50
     inherit: cedar
-    prefix: "&c[Sequoia] "
+    prefix: "&c&lSequoia "
     color: "&c"
     material: LEAVES
     perks:
-      - "&cSequoia Tag &8(&c[Sequoia]&8)"
+      - "&c&lSequoia &r&fname display"
       - "&c10 homes"
       - "&c/ec portable enderchest"
       - "&c15% off Gold Shop purchases"
@@ -110,7 +110,7 @@ ranks:
     group: player
     weight: 55
     inherit: sequoia
-    prefix: "&c[Sequoia&4+] "
+    prefix: "&c&lSequoia+ "
     color: "&c"
     material: GOLDEN_APPLE
     aliases:
@@ -118,7 +118,7 @@ ranks:
       - sequoiaplus
       - sequoia_plus
     perks:
-      - "&cSequoia&4+ &cTag &8(&c[Sequoia&4+]&8)"
+      - "&c&lSequoia+ &r&fname display"
       - "&c12 homes"
       - "&c/fly in hub and claimed land"
       - "&c2 extra /f vaults"
@@ -132,11 +132,11 @@ ranks:
     group: player
     weight: 60
     inherit: sequoia-plus
-    prefix: "&5[Elder] "
+    prefix: "&5&lElder "
     color: "&5"
     material: NETHER_STAR
     perks:
-      - "&5Elder Tag &8(&5[Elder]&8)"
+      - "&5&lElder &r&fname display"
       - "&5Highest queue priority"
       - "&515 homes"
       - "&53 extra /f vaults"
@@ -154,7 +154,7 @@ ranks:
     weight: 100
     inherit: elder
     staff: true
-    prefix: "&9[Helper] "
+    prefix: "&9&lHelper "
     color: "&9"
     material: BOOK
   moderator:
@@ -163,7 +163,7 @@ ranks:
     weight: 110
     inherit: helper
     staff: true
-    prefix: "&2[Mod] "
+    prefix: "&2&lModerator "
     color: "&2"
     material: IRON_SWORD
     aliases:
@@ -174,7 +174,7 @@ ranks:
     weight: 120
     inherit: moderator
     staff: true
-    prefix: "&2[SrMod] "
+    prefix: "&2&lSenior Moderator "
     color: "&2"
     material: DIAMOND_SWORD
     aliases:
@@ -188,7 +188,7 @@ ranks:
     weight: 130
     inherit: senior-moderator
     staff: true
-    prefix: "&c[JrAdmin] "
+    prefix: "&c&lJunior Administrator "
     color: "&c"
     material: GOLD_INGOT
     aliases:
@@ -201,7 +201,7 @@ ranks:
     weight: 140
     inherit: junior-administrator
     staff: true
-    prefix: "&c[Admin] "
+    prefix: "&c&lAdministrator "
     color: "&c"
     material: DIAMOND
     aliases:
@@ -212,7 +212,7 @@ ranks:
     weight: 150
     inherit: administrator
     staff: true
-    prefix: "&4[SrAdmin] "
+    prefix: "&4&lSenior Administrator "
     color: "&4"
     material: EMERALD
     aliases:
@@ -225,7 +225,7 @@ ranks:
     weight: 160
     inherit: senior-administrator
     staff: true
-    prefix: "&6[Manager] "
+    prefix: "&6&lManager "
     color: "&6"
     material: WATCH
   developer:
@@ -234,7 +234,7 @@ ranks:
     weight: 170
     inherit: manager
     staff: true
-    prefix: "&3[Dev] "
+    prefix: "&3&lDeveloper "
     color: "&3"
     material: COMMAND
     aliases:
@@ -245,6 +245,6 @@ ranks:
     weight: 180
     inherit: developer
     staff: true
-    prefix: "&4[Owner] "
+    prefix: "&4&lOwner "
     color: "&4"
     material: BEACON

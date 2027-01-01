@@ -2,7 +2,6 @@ package com.kartersanamo.rank;
 
 import com.kartersanamo.core.util.ColorUtil;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.Team;
@@ -39,9 +38,9 @@ public final class RankDisplay {
         if (rank == null) {
             return;
         }
-        String prefix = ColorUtil.translate(rank.prefix());
-        String color = ColorUtil.translate(rank.color());
-        player.setDisplayName(prefix + color + player.getName() + ChatColor.RESET);
+        String formatted = ColorUtil.translate(rank.formattedName(player.getName()));
+        player.setDisplayName(formatted);
+        player.setPlayerListName(formatted);
         refreshNametags();
     }
 
@@ -50,6 +49,7 @@ public final class RankDisplay {
             return;
         }
         player.setDisplayName(player.getName());
+        player.setPlayerListName(player.getName());
         refreshNametags();
     }
 
@@ -60,6 +60,12 @@ public final class RankDisplay {
             boards.add(main);
         }
         for (Player player : Bukkit.getOnlinePlayers()) {
+            Rank rank = rankManager.rankOf(player.getUniqueId());
+            if (rank != null) {
+                String formatted = ColorUtil.translate(rank.formattedName(player.getName()));
+                player.setDisplayName(formatted);
+                player.setPlayerListName(formatted);
+            }
             if (player.getScoreboard() != null) {
                 boards.add(player.getScoreboard());
             }
@@ -74,7 +80,7 @@ public final class RankDisplay {
         if (rank == null) {
             return "";
         }
-        return ColorUtil.translate(rank.prefix() + rank.color());
+        return ColorUtil.translate(rank.formattedName(player.getName()));
     }
 
     private void applyBoard(Scoreboard board) {
@@ -85,8 +91,7 @@ public final class RankDisplay {
         for (int i = 0; i < ranks.size(); i++) {
             Rank rank = ranks.get(i);
             Team team = team(board, teamName(i));
-            String prefix = RankManager.clipPrefix(ColorUtil.translate(rank.prefix()));
-            team.setPrefix(prefix);
+            team.setPrefix(rank.nametagPrefix());
             team.setSuffix("");
         }
 

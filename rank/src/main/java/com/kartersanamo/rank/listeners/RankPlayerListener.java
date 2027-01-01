@@ -48,8 +48,8 @@ public final class RankPlayerListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {
         Player player = event.getPlayer();
-        String prefix = display.chatPrefix(player);
+        String formatted = display.chatPrefix(player);
         String message = event.getMessage().replace("%", "%%");
-        event.setFormat(prefix + player.getName() + "§7: §f" + message);
+        event.setFormat(formatted + "§7: §f" + message);
     }
 }

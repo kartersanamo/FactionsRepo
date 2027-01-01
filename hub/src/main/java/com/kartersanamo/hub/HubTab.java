@@ -36,15 +36,6 @@ public final class HubTab {
                 TextComponent.fromLegacyText(footer)
         );
 
-        player.setPlayerListName(tabColor(player) + player.getName());
-    }
-
-    private static ChatColor tabColor(Player player) {
-        String translated = ChatColor.translateAlternateColorCodes('&', RankAPI.getColor(player.getUniqueId()));
-        if (translated.isEmpty()) {
-            return ChatColor.GREEN;
-        }
-        ChatColor color = ChatColor.getByChar(translated.charAt(translated.length() - 1));
-        return color == null ? ChatColor.GREEN : color;
+        player.setPlayerListName(RankAPI.getFormattedName(player));
     }
 }

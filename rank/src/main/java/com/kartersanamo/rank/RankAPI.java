@@ -79,9 +79,22 @@ public final class RankAPI {
         return rank == null ? defaultRank() : rank.displayName();
     }
 
+    public static String getFormattedName(UUID uuid) {
+        Rank rank = rankOf(uuid);
+        String ign = resolveName(uuid);
+        if (rank == null) {
+            return ign;
+        }
+        return org.bukkit.ChatColor.translateAlternateColorCodes('&', rank.formattedName(ign));
+    }
+
+    public static String getFormattedName(Player player) {
+        return player == null ? "Unknown" : getFormattedName(player.getUniqueId());
+    }
+
     public static String getPrefix(UUID uuid) {
         Rank rank = rankOf(uuid);
-        return rank == null ? "" : rank.prefix();
+        return rank == null ? "" : rank.tagFormat() + " &r&f";
     }
 
     public static String getColor(UUID uuid) {
