@@ -58,7 +58,12 @@ public final class RanksMenu extends Menu {
 
     private ItemStack header(Rank current) {
         String rankLine = current == null ? "&fMember" : current.coloredName();
-        String group = current != null && current.staff() ? "&cStaff" : "&aPlayer";
+        String group = "&aPlayer";
+        if (current != null && current.staff()) {
+            group = "&cStaff";
+        } else if (current != null && current.cosmetic()) {
+            group = "&5Cosmetic";
+        }
         return new ItemBuilder(Material.NETHER_STAR)
                 .name("&a&l" + Brand.getServerName() + " Ranks")
                 .lore(

@@ -22,6 +22,12 @@ public final class PromoteRankCommand extends BaseCommand {
             RankMessages.error(sender, "Could not find a player named '" + targetName + "'.");
             return;
         }
+        Rank current = RankAPI.rankOf(uuid);
+        if (current != null && current.cosmetic()) {
+            RankMessages.error(sender, RankAPI.resolveName(uuid) + " has the cosmetic " + current.displayName()
+                    + " rank. Use /setrank to change it.");
+            return;
+        }
         Rank next = RankAPI.nextRank(RankAPI.getRank(uuid));
         if (next == null) {
             RankMessages.error(sender, RankAPI.resolveName(uuid) + " is already the highest rank.");

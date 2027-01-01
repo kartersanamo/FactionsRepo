@@ -22,6 +22,12 @@ public final class DemoteRankCommand extends BaseCommand {
             RankMessages.error(sender, "Could not find a player named '" + targetName + "'.");
             return;
         }
+        Rank current = RankAPI.rankOf(uuid);
+        if (current != null && current.cosmetic()) {
+            RankMessages.error(sender, RankAPI.resolveName(uuid) + " has the cosmetic " + current.displayName()
+                    + " rank. Use /setrank to change it.");
+            return;
+        }
         Rank previous = RankAPI.previousRank(RankAPI.getRank(uuid));
         if (previous == null) {
             RankMessages.error(sender, RankAPI.resolveName(uuid) + " is already the lowest rank.");

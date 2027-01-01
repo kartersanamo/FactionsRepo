@@ -24,7 +24,11 @@ public record Rank(
 ) {
 
     public boolean playerRank() {
-        return !staff;
+        return "player".equalsIgnoreCase(group);
+    }
+
+    public boolean cosmetic() {
+        return "cosmetic".equalsIgnoreCase(group);
     }
 
     public String coloredName() {

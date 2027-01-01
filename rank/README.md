@@ -39,12 +39,18 @@ Staff ranks, lowest to highest:
 9. Developer
 10. Owner
 
+Cosmetic ranks:
+
+1. Streamer
+
 Player ranks and Helper-and-above staff ranks inherit the rank below them. Builder is cosmetic staff: it sits under
-Helper, inherits nothing, and grants no extra permissions. Permission nodes follow the inherit chain. New players
-start as Member.
+Helper, inherits nothing, and grants no extra permissions. Streamer is a cosmetic display rank: it is not staff, not
+on the player progression ladder, inherits nothing, and grants no extra permissions. Permission nodes follow the
+inherit chain. New players start as Member.
 
 `/ranks` shows only the player ladder. Hover a rank to see its perks and commands. Those lines live under `perks` and
-`commands` in `plugins/Rank/config.yml`.
+`commands` in `plugins/Rank/config.yml`. Cosmetic ranks are assigned with `/setrank` and skipped by `/promoterank`
+and `/demoterank`.
 
 ## Runtime
 

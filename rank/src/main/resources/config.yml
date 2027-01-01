@@ -1,8 +1,9 @@
 # Players with no stored rank receive this rank.
-config-version: 3
+config-version: 4
 default-rank: member
 
 # Rank ids are lowercase. inherit must name another rank in this list, or be omitted.
+# Groups: player (progression), staff, cosmetic (display only; not on /ranks or promote/demote).
 # Permission nodes live in the Permission plugin and follow this inherit chain.
 # Display format is {color}&l{display-name} &r&f{ign}. prefix is unused for chat/tab; nametags are built from color and display-name.
 # perks and commands are shown on /ranks. Higher player ranks inherit every perk below them.
@@ -148,6 +149,13 @@ ranks:
       - "&f/repair &8- &7Repair the item in hand"
       - "&f/repair all &8- &7Repair your inventory"
       - "&f/kit elder &8- &7Claim the Elder kit"
+  streamer:
+    display-name: Streamer
+    group: cosmetic
+    weight: 70
+    prefix: "&5&lStreamer "
+    color: "&5"
+    material: JUKEBOX
   builder:
     display-name: Builder
     group: staff

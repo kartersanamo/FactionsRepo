@@ -243,7 +243,7 @@ public final class RankManager {
     }
 
     Rank nextRank(String rankId) {
-        List<Rank> ordered = getRanks();
+        List<Rank> ordered = ladderRanks();
         String current = resolveId(rankId);
         for (int i = 0; i < ordered.size(); i++) {
             if (ordered.get(i).id().equals(current) && i + 1 < ordered.size()) {
@@ -254,7 +254,7 @@ public final class RankManager {
     }
 
     Rank previousRank(String rankId) {
-        List<Rank> ordered = getRanks();
+        List<Rank> ordered = ladderRanks();
         String current = resolveId(rankId);
         for (int i = 0; i < ordered.size(); i++) {
             if (ordered.get(i).id().equals(current) && i > 0) {
@@ -262,6 +262,10 @@ public final class RankManager {
             }
         }
         return null;
+    }
+
+    private List<Rank> ladderRanks() {
+        return getRanks().stream().filter(rank -> !rank.cosmetic()).toList();
     }
 
     private void index(String raw, String id) {
