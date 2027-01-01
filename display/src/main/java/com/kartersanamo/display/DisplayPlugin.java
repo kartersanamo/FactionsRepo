@@ -1,5 +1,8 @@
 package com.kartersanamo.display;
 
+import com.kartersanamo.display.listener.ChatListener;
+import com.kartersanamo.display.listener.DisplayListener;
+import com.kartersanamo.display.listener.RankListener;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -26,6 +29,7 @@ public class DisplayPlugin extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(new DisplayListener(this), this);
         getServer().getPluginManager().registerEvents(new RankListener(), this);
+        getServer().getPluginManager().registerEvents(new ChatListener(), this);
 
         for (Player player : getServer().getOnlinePlayers()) {
             apply(player);
@@ -44,7 +48,7 @@ public class DisplayPlugin extends JavaPlugin {
         getLogger().info("Display has been disabled!");
     }
 
-    void apply(Player player) {
+    public void apply(Player player) {
         if (player == null || !player.isOnline()) {
             return;
         }
@@ -59,7 +63,7 @@ public class DisplayPlugin extends JavaPlugin {
         Nametags.refresh();
     }
 
-    void hide(Player player) {
+    public void hide(Player player) {
         if (hub) {
             HubSidebar.hide(player);
         } else {

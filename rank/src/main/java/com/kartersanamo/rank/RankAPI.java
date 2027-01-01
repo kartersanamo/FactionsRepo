@@ -1,5 +1,6 @@
 package com.kartersanamo.rank;
 
+import com.kartersanamo.core.util.ColorUtil;
 import org.bukkit.entity.Player;
 
 import java.util.List;
@@ -85,7 +86,7 @@ public final class RankAPI {
         if (rank == null) {
             return ign;
         }
-        return org.bukkit.ChatColor.translateAlternateColorCodes('&', rank.formattedName(ign));
+        return ColorUtil.translate(rank.formattedName(ign));
     }
 
     public static String getFormattedName(Player player) {

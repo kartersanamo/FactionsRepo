@@ -1,10 +1,10 @@
 package com.kartersanamo.faction.messages;
 
+import com.kartersanamo.core.util.ColorUtil;
 import com.kartersanamo.faction.model.Faction;
 import com.kartersanamo.faction.model.FactionPlayer;
 import lombok.Getter;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -400,7 +400,7 @@ public class Messages {
         if (input == null) {
             return "";
         }
-        return ChatColor.translateAlternateColorCodes('&', input);
+        return ColorUtil.translate(input);
     }
 
     private String apply(String template, Object... placeholders) {

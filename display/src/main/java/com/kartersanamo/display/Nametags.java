@@ -11,12 +11,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-final class Nametags {
+public final class Nametags {
 
     private Nametags() {
     }
 
-    static void apply(Player player) {
+    public static void apply(Player player) {
         if (player == null || !player.isOnline()) {
             return;
         }
@@ -25,7 +25,7 @@ final class Nametags {
         player.setPlayerListName(formatted);
     }
 
-    static void clear(Player player) {
+    public static void clear(Player player) {
         if (player == null) {
             return;
         }
@@ -33,7 +33,7 @@ final class Nametags {
         player.setPlayerListName(player.getName());
     }
 
-    static void refresh() {
+    public static void refresh() {
         for (Player player : Bukkit.getOnlinePlayers()) {
             apply(player);
         }

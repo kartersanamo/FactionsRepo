@@ -1,5 +1,6 @@
 package com.kartersanamo.home.managers;
 
+import com.kartersanamo.core.util.ColorUtil;
 import com.kartersanamo.core.util.LocationUtil;
 import com.kartersanamo.core.util.TimeUtil;
 import com.kartersanamo.home.HomeMessages;
@@ -137,7 +138,7 @@ public class HomeManager {
     }
 
     public boolean homeNameHasColor(String homeName) {
-        return !ChatColor.stripColor(ChatColor.translateAlternateColorCodes('&', homeName)).equals(homeName);
+        return !ChatColor.stripColor(ColorUtil.translate(homeName)).equals(homeName);
     }
 
     public void sendInfo(Home home, Player player) {

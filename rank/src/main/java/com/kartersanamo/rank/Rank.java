@@ -1,5 +1,6 @@
 package com.kartersanamo.rank;
 
+import com.kartersanamo.core.util.ColorUtil;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 
@@ -43,18 +44,18 @@ public record Rank(
         if (prefix != null && !prefix.isBlank()) {
             return prefix.stripTrailing();
         }
-        return (color == null ? "&f" : color) + "&l" + (displayName == null ? id : displayName);
+        return "&8&l<" + (color == null ? "&f" : color) + "&l" + (displayName == null ? id : displayName) + "&8&l>";
     }
 
     public String formattedName(String ign) {
-        return tagFormat() + " &r&f" + ign;
+        return tagFormat() + " &r" + color + ign;
     }
 
     public String nametagPrefix() {
         String raw = (prefix != null && !prefix.isBlank())
                 ? prefix
                 : tagFormat() + " ";
-        String translated = ChatColor.translateAlternateColorCodes('&', raw);
+        String translated = ColorUtil.translate(raw);
         if (!translated.endsWith(" ")) {
             translated += " ";
         }
