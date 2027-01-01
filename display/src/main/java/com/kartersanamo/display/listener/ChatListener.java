@@ -19,7 +19,7 @@ public class ChatListener implements Listener {
         String prefix = factionTag == null || factionTag.isEmpty()
                 ? rankName
                 : factionTag + " " + rankName;
-        return ColorUtil.translate(prefix + "&r&8&l» " + chatColor) + message;
+        return ColorUtil.translate(prefix + " &r&8&l» " + chatColor) + message;
     }
 
     private static String factionTag(Player speaker, Player viewer) {
