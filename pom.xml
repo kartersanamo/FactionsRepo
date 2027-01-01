@@ -152,6 +152,7 @@
         <module>pet</module>
         <module>toggles</module>
         <module>rules</module>
+        <module>dashboard</module>
     </modules>
 
     <properties>
