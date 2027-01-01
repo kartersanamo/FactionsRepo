@@ -28,17 +28,20 @@ Player ranks, lowest to highest:
 
 Staff ranks, lowest to highest:
 
-1. Helper
-2. Moderator
-3. Senior Moderator
-4. Junior Administrator
-5. Administrator
-6. Senior Administrator
-7. Manager
-8. Developer
-9. Owner
+1. Builder
+2. Helper
+3. Moderator
+4. Senior Moderator
+5. Junior Administrator
+6. Administrator
+7. Senior Administrator
+8. Manager
+9. Developer
+10. Owner
 
-Each rank inherits the one below it. Permission nodes follow that chain. New players start as Member.
+Player ranks and Helper-and-above staff ranks inherit the rank below them. Builder is cosmetic staff: it sits under
+Helper, inherits nothing, and grants no extra permissions. Permission nodes follow the inherit chain. New players
+start as Member.
 
 `/ranks` shows only the player ladder. Hover a rank to see its perks and commands. Those lines live under `perks` and
 `commands` in `plugins/Rank/config.yml`.

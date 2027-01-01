@@ -36,7 +36,7 @@ public class RankPlugin extends JavaPlugin {
                 || !ranks.contains("sequoia-plus")
                 || !ranks.contains("elder")
                 || !ranks.contains("owner");
-        if (version >= 2 && !legacy) {
+        if (version >= 3 && !legacy && ranks.contains("builder")) {
             return;
         }
         saveResource("config.yml", true);
