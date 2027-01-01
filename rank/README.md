@@ -58,8 +58,9 @@ and `/demoterank`.
 
 - Config: `plugins/Rank/config.yml`
 - Player ranks: `rank` MySQL database
-- Rank formats used by Display are `{prefix}&r&f{ign}`, for example `&4&lOwner &r&fsanamomc`
-- Youtuber uses `&c&lYou&f&lTube &r&f{ign}`
+- Tab and display names use `{prefix}&r{color}{ign}`, for example `&4&lOwner &r&4sanamomc`
+- Public chat uses `&8&l<{color}&l{display-name}&8&l> {color}{ign}`, for example `&8&l<&4&lOwner&8&l> &4sanamomc`
+- Youtuber tab and display names use `&c&lYou&f&lTube &r&c{ign}`
 - Nametag prefixes stay within 16 characters, including color codes, because 1.8 clients disconnect on longer team
   prefixes. Long staff rank names are shortened on the nametag only.
 - Display applies chat, tab names, display names, and nametags from these rank formats.
@@ -84,6 +85,9 @@ and `/demoterank`.
 ```java
 RankAPI.getRank(uuid);
 RankAPI.getDisplayName(uuid);
+RankAPI.
+
+getChatName(uuid);
 RankAPI.getRanks();
 RankAPI.inheritChain("sequoia-plus");
 RankAPI.setRank(uuid, name, "elder");

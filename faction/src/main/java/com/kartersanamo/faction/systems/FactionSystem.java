@@ -325,6 +325,29 @@ public class FactionSystem {
         return relations.getRelationColor(viewer, other);
     }
 
+    /**
+     * Public-chat faction tag for {@code speakerId} as seen by {@code viewerId}.
+     * Empty when the speaker is not in a faction. A null viewer is treated as
+     * neutral. Example: {@code &8&l[&a***Hello&8&l]}.
+     */
+    public String getChatTag(UUID speakerId, UUID viewerId) {
+        if (speakerId == null) {
+            return "";
+        }
+        Faction speakerFaction = getFaction(speakerId);
+        if (speakerFaction == null) {
+            return "";
+        }
+        Faction viewerFaction = viewerId == null ? null : getFaction(viewerId);
+        ChatColor color = getRelationColor(viewerFaction, speakerFaction);
+        String rolePrefix = "";
+        FactionPlayer member = speakerFaction.getMember(speakerId);
+        if (member != null && member.getRole() != null) {
+            rolePrefix = member.getRole().prefix();
+        }
+        return "&8&l[&" + color.getChar() + rolePrefix + speakerFaction.getName() + "&8&l]";
+    }
+
     public FactionResult setPeaceful(Player player, boolean peaceful) {
         return relations.setPeaceful(player, peaceful);
     }

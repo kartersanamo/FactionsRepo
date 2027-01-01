@@ -44,11 +44,22 @@ public record Rank(
         if (prefix != null && !prefix.isBlank()) {
             return prefix.stripTrailing();
         }
-        return "&8&l<" + (color == null ? "&f" : color) + "&l" + (displayName == null ? id : displayName) + "&8&l>";
+        return chatTag();
     }
 
     public String formattedName(String ign) {
         return tagFormat() + " &r" + color + ign;
+    }
+
+    public String chatTag() {
+        String rankColor = color == null || color.isBlank() ? "&f" : color;
+        String name = displayName == null || displayName.isBlank() ? id : displayName;
+        return "&8&l<" + rankColor + "&l" + name + "&8&l>";
+    }
+
+    public String chatName(String ign) {
+        String rankColor = color == null || color.isBlank() ? "&f" : color;
+        return chatTag() + " " + rankColor + ign;
     }
 
     public String nametagPrefix() {

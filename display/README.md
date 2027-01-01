@@ -14,12 +14,19 @@ Rank at runtime (`plugin.yml` `depend: [Core, Rank]`).
 On factions, also install Economy, Faction, and FactionsRealm. On hub, also install Hub. Display loads after those
 plugins when they are present.
 
+When Faction is enabled, public chat prefixes the speaker's faction tag, colored by the viewer's relation:
+own faction green, ally light purple, truce aqua, enemy red, and neutral white. The tag includes the speaker's
+faction role prefix, for example `&8&l[&a***BHello&8&l] &8&l<&4&lOwner&8&l> &4sanamomc &8&l» &fTest message`.
+Players with no faction omit the brackets.
+
 Main class: `com.kartersanamo.display.DisplayPlugin`.
 
 ## Runtime
 
-Public chat, tab names, display names, and nametags use the player's rank format, for example
-`&4&lOwner &r&fsanamomc`. Nametag prefixes stay within 16 characters, including color codes.
+Tab names, display names, and nametags use the player's rank format, for example
+`&4&lOwner &r&4sanamomc`. Public chat uses the bracketed rank format from Rank, for example
+`&8&l<&4&lOwner&8&l> &4sanamomc &8&l» &fTest message`. Nametag prefixes stay within 16 characters,
+including color codes.
 
 ### Factions
 

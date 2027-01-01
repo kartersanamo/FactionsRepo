@@ -5,7 +5,8 @@ default-rank: member
 # Rank ids are lowercase. inherit must name another rank in this list, or be omitted.
 # Groups: player (progression), staff, media (display only; not on /ranks or promote/demote).
 # Permission nodes live in the Permission plugin and follow this inherit chain.
-# Display format is {prefix}&r&f{ign}. Nametags use prefix and stay within 16 characters.
+# Tab and display names use {prefix}&r{color}{ign}. Public chat uses &8&l<{color}&l{display-name}&8&l> {color}{ign}.
+# Nametags use prefix and stay within 16 characters.
 # perks and commands are shown on /ranks. Higher player ranks inherit every perk below them.
 ranks:
   member:

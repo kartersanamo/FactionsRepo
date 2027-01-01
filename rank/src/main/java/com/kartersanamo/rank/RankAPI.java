@@ -93,6 +93,23 @@ public final class RankAPI {
         return player == null ? "Unknown" : getFormattedName(player.getUniqueId());
     }
 
+    /**
+     * Bracketed rank tag and name used in public chat, for example
+     * {@code &8&l<&4&lOwner&8&l> &4sanamomc}.
+     */
+    public static String getChatName(UUID uuid) {
+        Rank rank = rankOf(uuid);
+        String ign = resolveName(uuid);
+        if (rank == null) {
+            return ign;
+        }
+        return ColorUtil.translate(rank.chatName(ign));
+    }
+
+    public static String getChatName(Player player) {
+        return player == null ? "Unknown" : getChatName(player.getUniqueId());
+    }
+
     public static String getPrefix(UUID uuid) {
         Rank rank = rankOf(uuid);
         return rank == null ? "" : rank.tagFormat() + " &r&f";

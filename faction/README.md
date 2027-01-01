@@ -58,7 +58,9 @@ Roles: `kick`, `ban`, `promote`, `coleader`, `mod`, `owner`, `ownerlist`, `defau
 
 Relations: `ally`, `enemy`, `truce`, `peaceful`
 
-Relation colors (via `FactionSystem.getRelation` / `getRelationColor`): self green, ally light purple, truce aqua, enemy red, neutral white.
+Relation colors (via `FactionSystem.getRelation` / `getRelationColor`): self green, ally light purple, truce aqua, enemy
+red, neutral white. Public chat tags come from `FactionSystem.getChatTag`, for example `&8&l[&a***Hello&8&l]`, including
+the speaker's role prefix.
 
 Claims: `claim [radius]`, `unclaim [radius]`, `unclaimall`, `autoclaim`, `map`, `showclaims`, `seechunk`, `setbase`,
 `shield [time]`, `setcore`, `core`,
