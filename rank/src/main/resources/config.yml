@@ -1,5 +1,5 @@
 # Players with no stored rank receive this rank.
-config-version: 5
+config-version: 6
 default-rank: member
 
 # Rank ids are lowercase. inherit must name another rank in this list, or be omitted.
@@ -166,6 +166,13 @@ ranks:
     aliases:
       - youtube
       - yt
+  partner:
+    display-name: Partner
+    group: media
+    weight: 80
+    prefix: "&d&lPartner "
+    color: "&d"
+    material: NAME_TAG
   builder:
     display-name: Builder
     group: staff

@@ -39,10 +39,11 @@ Staff ranks, lowest to highest:
 9. Developer
 10. Owner
 
-Media ranks:
+Media ranks, lowest to highest:
 
 1. Streamer
 2. Youtuber
+3. Partner
 
 Player ranks and Helper-and-above staff ranks inherit the rank below them. Builder is cosmetic staff: it sits under
 Helper, inherits nothing, and grants no extra permissions. Media ranks are display-only: they are not staff, not on
