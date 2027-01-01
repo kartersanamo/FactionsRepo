@@ -17,14 +17,21 @@ import org.bukkit.entity.Player;
 public final class RanksCommand extends BaseCommand {
 
     private static void list(CommandSender sender) {
-        RankMessages.info(sender, "Ranks:");
-        for (Rank rank : RankAPI.getRanks()) {
-            String inherit = rank.inherit() == null ? "none" : rank.inherit();
+        RankMessages.info(sender, "Player ranks:");
+        int number = 1;
+        for (Rank rank : RankAPI.getPlayerRanks()) {
             sender.sendMessage(RankMessages.color(
-                    "&8- " + rank.color() + rank.displayName()
-                            + " &7(" + rank.id() + ", " + rank.group()
-                            + ", inherit " + inherit + ")"
+                    "&8#" + number + " " + rank.color() + "&l" + rank.displayName()
             ));
+            for (String perk : rank.perks()) {
+                sender.sendMessage(RankMessages.color("  &8▸ " + perk));
+            }
+            if (rank.inherit() != null) {
+                Rank parent = RankAPI.getRankData(rank.inherit());
+                String parentName = parent == null ? rank.inherit() : parent.displayName();
+                sender.sendMessage(RankMessages.color("  &7Includes every perk from " + parentName + "."));
+            }
+            number++;
         }
     }
 

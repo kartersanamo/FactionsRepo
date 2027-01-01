@@ -47,6 +47,10 @@ public final class RankAPI {
         return manager == null ? List.of() : manager.getRanks();
     }
 
+    public static List<Rank> getPlayerRanks() {
+        return getRanks().stream().filter(Rank::playerRank).toList();
+    }
+
     public static List<String> rankIds() {
         RankManager manager = manager();
         return manager == null ? List.of() : manager.rankIds();

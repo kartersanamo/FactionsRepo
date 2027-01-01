@@ -5,6 +5,7 @@ default-rank: member
 # Rank ids are lowercase. inherit must name another rank in this list.
 # Permission nodes live in the Permission plugin and follow this inherit chain.
 # prefix is the nametag/chat tag. 1.8 clients reject prefixes longer than 16 characters, including color codes.
+# perks and commands are shown on /ranks. Higher player ranks inherit every perk below them.
 ranks:
   member:
     display-name: Member
@@ -13,6 +14,16 @@ ranks:
     prefix: "&7"
     color: "&7"
     material: PAPER
+    perks:
+      - "&7Gray name in chat and tab"
+      - "&73 homes"
+      - "&7Access to /home, /sethome, and /homes"
+    commands:
+      - "&f/home &8- &7Teleport to a home"
+      - "&f/sethome &8- &7Create a home"
+      - "&f/homes &8- &7Open the homes menu"
+      - "&f/pay &8- &7Send money to a player"
+      - "&f/bal &8- &7Check your balance"
   sprout:
     display-name: Sprout
     group: player
@@ -21,6 +32,13 @@ ranks:
     prefix: "&a[Sprout] "
     color: "&a"
     material: SAPLING
+    perks:
+      - "&aSprout Tag &8(&a[Sprout]&8)"
+      - "&a4 homes"
+      - "&aGreen chat and tab color"
+      - "&aSprout kit once per day"
+    commands:
+      - "&f/kit sprout &8- &7Claim the Sprout kit"
   bloom:
     display-name: Bloom
     group: player
@@ -29,6 +47,13 @@ ranks:
     prefix: "&d[Bloom] "
     color: "&d"
     material: RED_ROSE
+    perks:
+      - "&dBloom Tag &8(&d[Bloom]&8)"
+      - "&d5 homes"
+      - "&d5% off Gold Shop purchases"
+      - "&dBloom kit once per day"
+    commands:
+      - "&f/kit bloom &8- &7Claim the Bloom kit"
   grove:
     display-name: Grove
     group: player
@@ -37,6 +62,15 @@ ranks:
     prefix: "&2[Grove] "
     color: "&2"
     material: LOG
+    perks:
+      - "&2Grove Tag &8(&2[Grove]&8)"
+      - "&26 homes"
+      - "&2/feed once every 10 minutes"
+      - "&210% off Gold Shop purchases"
+      - "&2Grove kit once per day"
+    commands:
+      - "&f/feed &8- &7Restore hunger"
+      - "&f/kit grove &8- &7Claim the Grove kit"
   cedar:
     display-name: Cedar
     group: player
@@ -45,6 +79,15 @@ ranks:
     prefix: "&6[Cedar] "
     color: "&6"
     material: LOG_2
+    perks:
+      - "&6Cedar Tag &8(&6[Cedar]&8)"
+      - "&68 homes"
+      - "&6/heal once every 10 minutes"
+      - "&61 extra /f vault"
+      - "&6Cedar kit once per day"
+    commands:
+      - "&f/heal &8- &7Restore health"
+      - "&f/kit cedar &8- &7Claim the Cedar kit"
   sequoia:
     display-name: Sequoia
     group: player
@@ -53,6 +96,15 @@ ranks:
     prefix: "&c[Sequoia] "
     color: "&c"
     material: LEAVES
+    perks:
+      - "&cSequoia Tag &8(&c[Sequoia]&8)"
+      - "&c10 homes"
+      - "&c/ec portable enderchest"
+      - "&c15% off Gold Shop purchases"
+      - "&cSequoia kit once per day"
+    commands:
+      - "&f/ec &8- &7Open your enderchest"
+      - "&f/kit sequoia &8- &7Claim the Sequoia kit"
   sequoia-plus:
     display-name: Sequoia+
     group: player
@@ -65,6 +117,16 @@ ranks:
       - sequoia+
       - sequoiaplus
       - sequoia_plus
+    perks:
+      - "&cSequoia&4+ &cTag &8(&c[Sequoia&4+]&8)"
+      - "&c12 homes"
+      - "&c/fly in hub and claimed land"
+      - "&c2 extra /f vaults"
+      - "&c20% off Gold Shop purchases"
+      - "&cSequoia+ kit once per day"
+    commands:
+      - "&f/fly &8- &7Toggle flight"
+      - "&f/kit sequoia+ &8- &7Claim the Sequoia+ kit"
   elder:
     display-name: Elder
     group: player
@@ -73,6 +135,19 @@ ranks:
     prefix: "&5[Elder] "
     color: "&5"
     material: NETHER_STAR
+    perks:
+      - "&5Elder Tag &8(&5[Elder]&8)"
+      - "&5Highest queue priority"
+      - "&515 homes"
+      - "&53 extra /f vaults"
+      - "&5/repair and /repair all"
+      - "&525% off Gold Shop purchases"
+      - "&5Elder kit once per day"
+      - "&5Priority /f help queue"
+    commands:
+      - "&f/repair &8- &7Repair the item in hand"
+      - "&f/repair all &8- &7Repair your inventory"
+      - "&f/kit elder &8- &7Claim the Elder kit"
   helper:
     display-name: Helper
     group: staff

@@ -40,6 +40,9 @@ Staff ranks, lowest to highest:
 
 Each rank inherits the one below it. Permission nodes follow that chain. New players start as Member.
 
+`/ranks` shows only the player ladder. Hover a rank to see its perks and commands. Those lines live under `perks` and
+`commands` in `plugins/Rank/config.yml`.
+
 ## Runtime
 
 - Config: `plugins/Rank/config.yml`
@@ -54,8 +57,8 @@ Each rank inherits the one below it. Permission nodes follow that chain. New pla
 |----------------------------|---------------------------------------------|
 | `/rank [player]`           | Open the ranks GUI, or show a player's rank |
 | `/rank info [player]`      | Show a player's rank                        |
-| `/ranks`                   | Open the ranks GUI                          |
-| `/ranks list`              | List ranks in chat                          |
+| `/ranks`                   | Open the player ranks GUI with perks        |
+| `/ranks list`              | List player ranks and perks in chat         |
 | `/setrank <player> <rank>` | Set a player's rank (`rank.admin`)          |
 | `/promoterank <player>`    | Move a player up one rank (`rank.admin`)    |
 | `/demoterank <player>`     | Move a player down one rank (`rank.admin`)  |

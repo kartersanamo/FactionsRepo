@@ -100,7 +100,9 @@ public final class RankManager {
                         prefix == null ? "" : prefix,
                         rankSection.getString("color", "&f"),
                         parseMaterial(rankSection.getString("material", "PAPER")),
-                        rankSection.getStringList("aliases")
+                        rankSection.getStringList("aliases"),
+                        rankSection.getStringList("perks"),
+                        rankSection.getStringList("commands")
                 );
                 ranks.put(id, rank);
                 index(id, id);

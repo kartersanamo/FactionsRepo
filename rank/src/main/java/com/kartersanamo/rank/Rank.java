@@ -17,7 +17,9 @@ public record Rank(
         String prefix,
         String color,
         Material material,
-        List<String> aliases
+        List<String> aliases,
+        List<String> perks,
+        List<String> commands
 ) {
 
     public boolean playerRank() {
