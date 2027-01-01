@@ -1,4 +1,4 @@
-package com.kartersanamo.scoreboard;
+package com.kartersanamo.display;
 
 import com.kartersanamo.core.util.Brand;
 import com.kartersanamo.factionsrealm.FactionsRealmPlugin;

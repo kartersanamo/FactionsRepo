@@ -1,6 +1,6 @@
 # rank
 
-Server ranks for chat, nametags, tab color, the `/ranks` GUI, and Permission.
+Server ranks for Display, the `/ranks` GUI, and Permission.
 
 ## Build
 
@@ -58,10 +58,11 @@ and `/demoterank`.
 
 - Config: `plugins/Rank/config.yml`
 - Player ranks: `rank` MySQL database
-- Chat, tab, display names, and nametags use `{prefix}&r&f{ign}`, for example `&4&lOwner &r&fsanamomc`
+- Rank formats used by Display are `{prefix}&r&f{ign}`, for example `&4&lOwner &r&fsanamomc`
 - Youtuber uses `&c&lYou&f&lTube &r&f{ign}`
 - Nametag prefixes stay within 16 characters, including color codes, because 1.8 clients disconnect on longer team
   prefixes. Long staff rank names are shortened on the nametag only.
+- Display applies chat, tab names, display names, and nametags from these rank formats.
 
 ## Commands
 
@@ -88,4 +89,4 @@ RankAPI.inheritChain("sequoia-plus");
 RankAPI.setRank(uuid, name, "elder");
 ```
 
-`PlayerRankChangeEvent` fires after a rank change so Permission can refresh that player.
+`PlayerRankChangeEvent` fires after a rank change so Permission and Display can refresh that player.

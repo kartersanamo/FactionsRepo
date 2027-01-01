@@ -1,4 +1,4 @@
-package com.kartersanamo.scoreboard;
+package com.kartersanamo.display;
 
 import com.kartersanamo.faction.FactionPlugin;
 import com.kartersanamo.faction.model.Faction;

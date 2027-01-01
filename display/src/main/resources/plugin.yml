@@ -1,0 +1,7 @@
+name: Display
+version: 1.0.0
+main: com.kartersanamo.display.DisplayPlugin
+author: Karter Sanamo
+description: Scoreboard, tab list, chat, and nametags.
+depend: [ Core ]
+softdepend: [ Economy, Faction, FactionsRealm, Rank, Hub ]

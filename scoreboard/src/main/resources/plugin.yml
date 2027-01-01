@@ -1,7 +1,0 @@
-name: Scoreboard
-version: 1.0.0
-main: com.kartersanamo.scoreboard.ScoreboardPlugin
-author: Karter Sanamo
-description: Per-player factions sidebar that stays up to date.
-depend: [ Core ]
-softdepend: [ Economy, Faction, FactionsRealm ]

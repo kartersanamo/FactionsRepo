@@ -56,7 +56,6 @@
         <module>itemflip</module>
         <module>quest</module>
         <module>display</module>
-        <module>scoreboard</module>
         <module>color</module>
         <module>patch</module>
         <module>captcha</module>
@@ -131,7 +130,6 @@
         <module>spawner</module>
         <module>profile</module>
         <module>alt</module>
-        <module>chat</module>
         <module>logger</module>
         <module>database</module>
         <module>home</module>

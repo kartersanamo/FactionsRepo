@@ -1,4 +1,4 @@
-package com.kartersanamo.scoreboard;
+package com.kartersanamo.display;
 
 import com.kartersanamo.economy.Economy;
 import org.bukkit.entity.Player;

@@ -227,10 +227,6 @@ public final class RankManager {
         if (!previous.equals(next)) {
             Bukkit.getPluginManager().callEvent(new PlayerRankChangeEvent(uuid, previous, next));
         }
-        Player online = Bukkit.getPlayer(uuid);
-        if (online != null) {
-            plugin.getDisplay().apply(online);
-        }
         return true;
     }
 

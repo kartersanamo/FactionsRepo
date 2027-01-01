@@ -15,7 +15,6 @@ public class RankPlugin extends JavaPlugin {
     private static RankPlugin plugin;
     private PluginConfig pluginConfig;
     private RankManager rankManager;
-    private RankDisplay display;
 
     public static RankPlugin getInstance() {
         return plugin;
@@ -62,16 +61,13 @@ public class RankPlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        display = new RankDisplay(rankManager);
 
-        getServer().getPluginManager().registerEvents(new RankPlayerListener(rankManager, display), this);
+        getServer().getPluginManager().registerEvents(new RankPlayerListener(rankManager), this);
         registerCommands();
 
         for (Player player : getServer().getOnlinePlayers()) {
             rankManager.load(player);
-            display.apply(player);
         }
-        getServer().getScheduler().runTaskTimer(this, display::refreshNametags, 20L, 20L);
 
         getLogger().info("RankPlugin has been enabled with " + RankAPI.getRanks().size() + " ranks.");
     }
@@ -80,9 +76,6 @@ public class RankPlugin extends JavaPlugin {
     public void onDisable() {
         if (rankManager != null) {
             for (Player player : getServer().getOnlinePlayers()) {
-                if (display != null) {
-                    display.clear(player);
-                }
                 rankManager.unload(player.getUniqueId());
             }
         }
@@ -94,7 +87,6 @@ public class RankPlugin extends JavaPlugin {
         rankManager.reloadRanks();
         for (Player player : getServer().getOnlinePlayers()) {
             rankManager.load(player);
-            display.apply(player);
         }
         getServer().getPluginManager().callEvent(new RankReloadEvent());
     }
