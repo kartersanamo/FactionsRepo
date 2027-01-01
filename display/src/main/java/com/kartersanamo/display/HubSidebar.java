@@ -1,4 +1,4 @@
-package com.kartersanamo.hub;
+package com.kartersanamo.display;
 
 import com.kartersanamo.core.util.Brand;
 import com.kartersanamo.core.util.BungeeUtil;
@@ -9,7 +9,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.*;
 
-public class HubScoreboard {
+final class HubSidebar {
 
     private static final String OBJECTIVE_NAME = "hubBoard";
     private static final int LINE_COUNT = 10;
@@ -28,13 +28,16 @@ public class HubScoreboard {
             ChatColor.BLUE.toString()
     };
 
-    public static void setScoreboard(Player player) {
+    private HubSidebar() {
+    }
+
+    static void show(Player player) {
         if (player == null || !player.isOnline()) {
             return;
         }
 
         Scoreboard board = player.getScoreboard();
-        if (isHubBoard(board)) {
+        if (isOurBoard(board)) {
             updateLines(player, board);
             return;
         }
@@ -42,20 +45,30 @@ public class HubScoreboard {
         player.setScoreboard(createBoard(player));
     }
 
-    public static void updateScoreboard(Player player) {
+    static void update(Player player) {
         if (player == null || !player.isOnline()) {
             return;
         }
 
         Scoreboard board = player.getScoreboard();
-        if (!isHubBoard(board)) {
-            setScoreboard(player);
+        if (!isOurBoard(board)) {
+            show(player);
             return;
         }
         updateLines(player, board);
     }
 
-    private static boolean isHubBoard(Scoreboard board) {
+    static void hide(Player player) {
+        if (player == null) {
+            return;
+        }
+        ScoreboardManager manager = Bukkit.getScoreboardManager();
+        if (manager != null && isOurBoard(player.getScoreboard())) {
+            player.setScoreboard(manager.getMainScoreboard());
+        }
+    }
+
+    private static boolean isOurBoard(Scoreboard board) {
         ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
         if (board == null || scoreboardManager == null || board.equals(scoreboardManager.getMainScoreboard())) {
             return false;
@@ -143,7 +156,7 @@ public class HubScoreboard {
             split--;
         }
 
-        return new String[]{text.substring(0, Math.min(TEAM_TEXT_LIMIT, text.length())), ""};
+        return new String[]{text.substring(0, TEAM_TEXT_LIMIT), ""};
     }
 
     private static String teamName(int line) {

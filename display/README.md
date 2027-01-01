@@ -8,13 +8,20 @@ Scoreboard, tab list, chat, and nametags.
 mvn -pl display -am package
 ```
 
-Install `core/target/Core.jar`, `rank/target/Rank.jar`, `economy/target/Economy.jar`, `faction/target/Faction.jar`,
-`factionsrealm/target/FactionsRealm.jar`, and `display/target/Display.jar`. Display depends on those plugins at runtime
-(`plugin.yml` `depend: [Core, Rank, Economy, Faction, FactionsRealm]`).
+Install `core/target/Core.jar`, `rank/target/Rank.jar`, and `display/target/Display.jar`. Display depends on Core and
+Rank at runtime (`plugin.yml` `depend: [Core, Rank]`).
+
+On factions, also install Economy, Faction, and FactionsRealm. On hub, also install Hub. Display loads after those
+plugins when they are present.
 
 Main class: `com.kartersanamo.display.DisplayPlugin`.
 
 ## Runtime
+
+Public chat, tab names, display names, and nametags use the player's rank format, for example
+`&4&lOwner &r&fsanamomc`. Nametag prefixes stay within 16 characters, including color codes.
+
+### Factions
 
 The sidebar uses Core branding: primary/secondary colors, and `play.kartersanamo.com`. Title comes from FactionsRealm
 identity (`Factions: Nature` by default). The tab header and footer use the same title, IP, ping, TPS, and online count.
@@ -39,8 +46,7 @@ play.kartersanamo.com
 
 Without a faction, the lower box tells the player to `/f create` or join a faction.
 
-Public chat, tab names, display names, and nametags use the player's rank format, for example
-`&4&lOwner &r&fsanamomc`. Nametag prefixes stay within 16 characters, including color codes.
+### Hub
 
-Hub already owns its own sidebar and tab header, so Display leaves those to Hub. Chat, tab names, and nametags still
-apply on Hub.
+When Hub is enabled, Display uses the hub sidebar and tab list: player name, rank, network counts, and per-server
+online status. The factions sidebar is not shown on hub.

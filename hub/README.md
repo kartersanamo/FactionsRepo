@@ -8,8 +8,9 @@ Lobby plugin: join inventory and clickable hub items.
 mvn -pl hub -am package
 ```
 
-Install `core/target/Core.jar`, `database/target/Database.jar`, `rank/target/Rank.jar`, and `hub/target/Hub.jar`. Hub
-depends on Core, Database, and Rank at runtime (`plugin.yml` `depend: [Core, Database, Rank]`).
+Install `core/target/Core.jar`, `database/target/Database.jar`, `rank/target/Rank.jar`, `display/target/Display.jar`,
+and `hub/target/Hub.jar`. Hub depends on Core, Database, and Rank at runtime (`plugin.yml`
+`depend: [Core, Database, Rank]`). Display draws the hub sidebar and tab list.
 
 Main class: `com.kartersanamo.hub.HubPlugin`.
 

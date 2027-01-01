@@ -12,7 +12,6 @@ import com.kartersanamo.hub.realm.RealmClient;
 import com.kartersanamo.hub.server.ServerStatus;
 import lombok.Getter;
 import org.bukkit.World;
-import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 @Getter
@@ -53,7 +52,6 @@ public class HubPlugin extends JavaPlugin {
         getServer().getWorlds().forEach(this::correctWeather);
         RealmClient.start(this);
         ServerStatus.start(this);
-        getServer().getScheduler().runTaskTimer(this, this::refreshScoreboards, 40L, 40L);
 
         getLogger().info("Hub has been enabled!");
     }
@@ -68,12 +66,5 @@ public class HubPlugin extends JavaPlugin {
         world.setThundering(false);
         world.setGameRuleValue("doDaylightCycle", "false");
         world.setTime(0L);
-    }
-
-    private void refreshScoreboards() {
-        for (Player player : getServer().getOnlinePlayers()) {
-            HubScoreboard.updateScoreboard(player);
-            HubTab.update(player);
-        }
     }
 }

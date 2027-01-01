@@ -6,21 +6,22 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class DisplayPlugin extends JavaPlugin {
 
     private static DisplayPlugin plugin;
-    private boolean sidebarEnabled;
-    private boolean tabHeaderEnabled;
+    private boolean hub;
 
     public static DisplayPlugin getInstance() {
         return plugin;
     }
 
+    boolean hub() {
+        return hub;
+    }
+
     @Override
     public void onEnable() {
         plugin = this;
-        boolean hub = getServer().getPluginManager().isPluginEnabled("Hub");
-        sidebarEnabled = !hub;
-        tabHeaderEnabled = !hub;
+        hub = getServer().getPluginManager().isPluginEnabled("Hub");
         if (hub) {
-            getLogger().info("Hub is enabled. Display will leave the sidebar and tab header to Hub.");
+            getLogger().info("Hub is enabled. Display will use the hub sidebar and tab list.");
         }
 
         getServer().getPluginManager().registerEvents(new DisplayListener(this), this);
@@ -36,7 +37,7 @@ public class DisplayPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         for (Player player : getServer().getOnlinePlayers()) {
-            Sidebar.hide(player);
+            hide(player);
             Nametags.clear(player);
         }
         plugin = null;
@@ -48,22 +49,32 @@ public class DisplayPlugin extends JavaPlugin {
             return;
         }
         Nametags.apply(player);
-        if (sidebarEnabled) {
+        if (hub) {
+            HubSidebar.show(player);
+            TabList.updateHub(player);
+        } else {
             Sidebar.show(player);
-        }
-        if (tabHeaderEnabled) {
             TabList.update(player);
         }
         Nametags.refresh();
     }
 
+    void hide(Player player) {
+        if (hub) {
+            HubSidebar.hide(player);
+        } else {
+            Sidebar.hide(player);
+        }
+    }
+
     private void refresh() {
         for (Player player : getServer().getOnlinePlayers()) {
             Nametags.apply(player);
-            if (sidebarEnabled) {
+            if (hub) {
+                HubSidebar.update(player);
+                TabList.updateHub(player);
+            } else {
                 Sidebar.update(player);
-            }
-            if (tabHeaderEnabled) {
                 TabList.update(player);
             }
         }

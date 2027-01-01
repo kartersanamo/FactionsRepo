@@ -2,8 +2,6 @@ package com.kartersanamo.hub.listeners;
 
 import com.kartersanamo.core.util.*;
 import com.kartersanamo.hub.HubPlugin;
-import com.kartersanamo.hub.HubScoreboard;
-import com.kartersanamo.hub.HubTab;
 import com.kartersanamo.hub.item.HubItems;
 import com.kartersanamo.hub.realm.RealmClient;
 import com.kartersanamo.hub.server.ServerStatus;
@@ -57,8 +55,6 @@ public class PlayerJoinListener implements Listener {
 
         player.getInventory().clear();
 
-        HubScoreboard.setScoreboard(player);
-        HubTab.update(player);
         HubPlugin.getInstance().getServer().getScheduler().runTaskLater(
                 HubPlugin.getInstance(),
                 () -> {

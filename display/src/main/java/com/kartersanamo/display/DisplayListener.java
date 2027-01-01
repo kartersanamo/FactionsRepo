@@ -25,7 +25,7 @@ final class DisplayListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
-        Sidebar.hide(player);
+        plugin.hide(player);
         Nametags.clear(player);
         Nametags.refresh();
     }
