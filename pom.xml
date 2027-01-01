@@ -113,7 +113,7 @@
         <module>skilltree</module>
         <module>superioritem</module>
         <module>systemban</module>
-        <module>tags</module>
+        <module>tag</module>
         <module>trade</module>
         <module>wildpvp</module>
         <module>aprilfools</module>
@@ -137,6 +137,23 @@
         <module>home</module>
         <module>hub</module>
         <module>factionsrealm</module>
+        <module>punishment</module>
+        <module>wiki</module>
+        <module>staff</module>
+        <module>lootbox</module>
+        <module>vkit</module>
+        <module>reputation</module>
+        <module>anticheat</module>
+        <module>jail</module>
+        <module>shop</module>
+        <module>auctionhouse</module>
+        <module>stronghold</module>
+        <module>citadel</module>
+        <module>bounty</module>
+        <module>mask</module>
+        <module>pet</module>
+        <module>toggles</module>
+        <module>rules</module>
     </modules>
 
     <properties>
