@@ -61,8 +61,8 @@ public final class RanksMenu extends Menu {
         String group = "&aPlayer";
         if (current != null && current.staff()) {
             group = "&cStaff";
-        } else if (current != null && current.cosmetic()) {
-            group = "&5Cosmetic";
+        } else if (current != null && current.media()) {
+            group = "&cMedia";
         }
         return new ItemBuilder(Material.NETHER_STAR)
                 .name("&a&l" + Brand.getServerName() + " Ranks")

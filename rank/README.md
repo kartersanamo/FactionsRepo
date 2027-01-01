@@ -39,24 +39,26 @@ Staff ranks, lowest to highest:
 9. Developer
 10. Owner
 
-Cosmetic ranks:
+Media ranks:
 
 1. Streamer
+2. Youtuber
 
 Player ranks and Helper-and-above staff ranks inherit the rank below them. Builder is cosmetic staff: it sits under
-Helper, inherits nothing, and grants no extra permissions. Streamer is a cosmetic display rank: it is not staff, not
-on the player progression ladder, inherits nothing, and grants no extra permissions. Permission nodes follow the
-inherit chain. New players start as Member.
+Helper, inherits nothing, and grants no extra permissions. Media ranks are display-only: they are not staff, not on
+the player progression ladder, inherit nothing, and grant no extra permissions. Youtuber shows as `&c&lYou&f&lTube`.
+Permission nodes follow the inherit chain. New players start as Member.
 
 `/ranks` shows only the player ladder. Hover a rank to see its perks and commands. Those lines live under `perks` and
-`commands` in `plugins/Rank/config.yml`. Cosmetic ranks are assigned with `/setrank` and skipped by `/promoterank`
+`commands` in `plugins/Rank/config.yml`. Media ranks are assigned with `/setrank` and skipped by `/promoterank`
 and `/demoterank`.
 
 ## Runtime
 
 - Config: `plugins/Rank/config.yml`
 - Player ranks: `rank` MySQL database
-- Chat, tab, display names, and nametags use `{color}&l{Rank} &r&f{ign}`, for example `&4&lOwner &r&fsanamomc`
+- Chat, tab, display names, and nametags use `{prefix}&r&f{ign}`, for example `&4&lOwner &r&fsanamomc`
+- Youtuber uses `&c&lYou&f&lTube &r&f{ign}`
 - Nametag prefixes stay within 16 characters, including color codes, because 1.8 clients disconnect on longer team
   prefixes. Long staff rank names are shortened on the nametag only.
 
@@ -73,7 +75,7 @@ and `/demoterank`.
 | `/demoterank <player>`     | Move a player down one rank (`rank.admin`)  |
 | `/rankplugin reload`       | Reload rank config (`rank.admin`)           |
 
-`/setrank` accepts ids, display names, and aliases such as `sequoia+`, `mod`, and `admin`.
+`/setrank` accepts ids, display names, and aliases such as `sequoia+`, `mod`, `admin`, and `yt`.
 
 ## API
 

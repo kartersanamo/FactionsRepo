@@ -28,15 +28,22 @@ public record Rank(
     }
 
     public boolean cosmetic() {
-        return "cosmetic".equalsIgnoreCase(group);
+        return media();
+    }
+
+    public boolean media() {
+        return "media".equalsIgnoreCase(group) || "cosmetic".equalsIgnoreCase(group);
     }
 
     public String coloredName() {
-        return color + displayName;
+        return tagFormat();
     }
 
     public String tagFormat() {
-        return color + "&l" + displayName;
+        if (prefix != null && !prefix.isBlank()) {
+            return prefix.stripTrailing();
+        }
+        return (color == null ? "&f" : color) + "&l" + (displayName == null ? id : displayName);
     }
 
     public String formattedName(String ign) {
@@ -44,18 +51,27 @@ public record Rank(
     }
 
     public String nametagPrefix() {
-        String translatedColor = ChatColor.translateAlternateColorCodes('&', color == null ? "&f" : color);
-        String name = displayName == null ? id : displayName;
-        String full = translatedColor + ChatColor.BOLD + name + " " + ChatColor.RESET + ChatColor.WHITE;
-        if (full.length() <= 16) {
-            return full;
+        String raw = (prefix != null && !prefix.isBlank())
+                ? prefix
+                : tagFormat() + " ";
+        String translated = ChatColor.translateAlternateColorCodes('&', raw);
+        if (!translated.endsWith(" ")) {
+            translated += " ";
         }
-        String noBold = translatedColor + name + " " + ChatColor.RESET + ChatColor.WHITE;
+        String resetWhite = String.valueOf(ChatColor.RESET) + ChatColor.WHITE;
+        if (translated.length() + resetWhite.length() <= 16) {
+            return translated + resetWhite;
+        }
+        if (translated.length() <= 16) {
+            return translated;
+        }
+        String noBold = translated.replace(String.valueOf(ChatColor.BOLD), "");
+        if (noBold.length() + resetWhite.length() <= 16) {
+            return noBold + resetWhite;
+        }
         if (noBold.length() <= 16) {
             return noBold;
         }
-        int room = 16 - translatedColor.length() - 5;
-        String clipped = name.substring(0, Math.min(name.length(), Math.max(0, room)));
-        return RankManager.clipPrefix(translatedColor + clipped + " " + ChatColor.RESET + ChatColor.WHITE);
+        return RankManager.clipPrefix(noBold);
     }
 }

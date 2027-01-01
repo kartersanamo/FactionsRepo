@@ -1,11 +1,11 @@
 # Players with no stored rank receive this rank.
-config-version: 4
+config-version: 5
 default-rank: member
 
 # Rank ids are lowercase. inherit must name another rank in this list, or be omitted.
-# Groups: player (progression), staff, cosmetic (display only; not on /ranks or promote/demote).
+# Groups: player (progression), staff, media (display only; not on /ranks or promote/demote).
 # Permission nodes live in the Permission plugin and follow this inherit chain.
-# Display format is {color}&l{display-name} &r&f{ign}. prefix is unused for chat/tab; nametags are built from color and display-name.
+# Display format is {prefix}&r&f{ign}. Nametags use prefix and stay within 16 characters.
 # perks and commands are shown on /ranks. Higher player ranks inherit every perk below them.
 ranks:
   member:
@@ -151,11 +151,21 @@ ranks:
       - "&f/kit elder &8- &7Claim the Elder kit"
   streamer:
     display-name: Streamer
-    group: cosmetic
+    group: media
     weight: 70
     prefix: "&5&lStreamer "
     color: "&5"
     material: JUKEBOX
+  youtuber:
+    display-name: Youtuber
+    group: media
+    weight: 75
+    prefix: "&c&lYou&f&lTube "
+    color: "&c"
+    material: MAP
+    aliases:
+      - youtube
+      - yt
   builder:
     display-name: Builder
     group: staff

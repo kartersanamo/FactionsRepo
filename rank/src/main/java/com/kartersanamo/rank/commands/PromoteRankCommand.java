@@ -24,7 +24,7 @@ public final class PromoteRankCommand extends BaseCommand {
         }
         Rank current = RankAPI.rankOf(uuid);
         if (current != null && current.cosmetic()) {
-            RankMessages.error(sender, RankAPI.resolveName(uuid) + " has the cosmetic " + current.displayName()
+            RankMessages.error(sender, RankAPI.resolveName(uuid) + " has the media " + current.displayName()
                     + " rank. Use /setrank to change it.");
             return;
         }
