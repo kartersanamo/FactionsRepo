@@ -9,7 +9,7 @@
         <version>1.0.0</version>
     </parent>
 
-    <artifactId>ops</artifactId>
+    <artifactId>balloon</artifactId>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
@@ -18,6 +18,6 @@
     </properties>
 
     <build>
-        <finalName>Ops</finalName>
+        <finalName>Balloon</finalName>
     </build>
 </project>

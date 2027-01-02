@@ -19,7 +19,7 @@
         <module>event</module>
         <module>economy</module>
         <module>meta</module>
-        <module>ops</module>
+        <module>op</module>
         <module>core</module>
         <module>donor</module>
         <module>armorset</module>
@@ -27,7 +27,7 @@
         <module>trail</module>
         <module>playerboss</module>
         <module>end</module>
-        <module>balloons</module>
+        <module>balloon</module>
         <module>server</module>
         <module>enchant</module>
         <module>gkit</module>
@@ -64,7 +64,7 @@
         <module>network</module>
         <module>discord</module>
         <module>telegram</module>
-        <module>crews</module>
+        <module>crew</module>
         <module>arcade</module>
         <module>battlefield</module>
         <module>eventbenefit</module>
@@ -100,7 +100,6 @@
         <module>goldenknife</module>
         <module>grailitem</module>
         <module>heroicarmor</module>
-        <module>genbuckets</module>
         <module>itemfilter</module>
         <module>leaderboard</module>
         <module>lootbag</module>
@@ -115,7 +114,7 @@
         <module>tag</module>
         <module>trade</module>
         <module>wildpvp</module>
-        <module>aprilfools</module>
+        <module>aprilfool</module>
         <module>reboot</module>
         <module>blockedcommand</module>
         <module>bossbar</module>
@@ -150,9 +149,10 @@
         <module>bounty</module>
         <module>mask</module>
         <module>pet</module>
-        <module>toggles</module>
-        <module>rules</module>
+        <module>toggle</module>
+        <module>rule</module>
         <module>dashboard</module>
+        <module>statistic</module>
     </modules>
 
     <properties>

@@ -18,6 +18,6 @@
     </properties>
 
     <build>
-        <finalName>Tags</finalName>
+        <finalName>Tag</finalName>
     </build>
 </project>
