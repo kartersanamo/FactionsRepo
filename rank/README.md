@@ -91,6 +91,7 @@ getChatName(uuid);
 RankAPI.getRanks();
 RankAPI.inheritChain("sequoia-plus");
 RankAPI.setRank(uuid, name, "elder");
+RankAPI.storedPlayers();
 ```
 
 `PlayerRankChangeEvent` fires after a rank change so Permission and Display can refresh that player.

@@ -192,6 +192,24 @@ final class RankStore {
         return offline.getName() == null ? uuid.toString() : offline.getName();
     }
 
+    List<RankedPlayer> listPlayers() {
+        List<RankedPlayer> players = new java.util.ArrayList<>();
+        for (Map<String, Object> row : Database.query(
+                DATABASE,
+                "SELECT uuid, name, rank_id FROM players ORDER BY name"
+        )) {
+            UUID uuid = parseUuid(row.get("uuid"));
+            if (uuid == null) {
+                continue;
+            }
+            String name = asString(row.get("name"));
+            String rankId = asString(row.get("rank_id")).toLowerCase(Locale.ROOT);
+            rememberName(uuid, name);
+            players.add(new RankedPlayer(uuid, name.isBlank() ? uuid.toString() : name, rankId));
+        }
+        return players;
+    }
+
     String lookupStoredRank(UUID uuid, String defaultRank) {
         if (uuid == null) {
             return defaultRank;

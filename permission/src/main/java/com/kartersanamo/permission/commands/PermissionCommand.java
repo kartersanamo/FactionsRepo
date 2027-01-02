@@ -47,6 +47,7 @@ public final class PermissionCommand extends BaseCommand {
         sendHelp(sender, "/perm check <player|rank> <permission>", "Check a permission");
         sendHelp(sender, "/perm clear <rank>", "Clear a rank's permission nodes");
         sendHelp(sender, "/perm reload", "Reload permission data");
+        sendHelp(sender, "/permmanager", "Open the permission manager GUI");
     }
 
     @Subcommand("ranks")

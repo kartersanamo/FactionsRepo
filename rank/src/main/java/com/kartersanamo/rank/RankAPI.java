@@ -140,6 +140,11 @@ public final class RankAPI {
         return manager == null ? null : manager.previousRank(rankId);
     }
 
+    public static List<RankedPlayer> storedPlayers() {
+        RankManager manager = manager();
+        return manager == null ? List.of() : manager.storedPlayers();
+    }
+
     public static UUID resolveUuid(String name) {
         RankManager manager = manager();
         return manager == null ? null : manager.resolveUuid(name);

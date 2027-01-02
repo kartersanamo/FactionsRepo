@@ -230,6 +230,10 @@ public final class RankManager {
         return true;
     }
 
+    List<RankedPlayer> storedPlayers() {
+        return store.listPlayers();
+    }
+
     UUID resolveUuid(String name) {
         return store.resolveUuid(name);
     }

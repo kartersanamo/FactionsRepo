@@ -27,10 +27,13 @@ Main class: `com.kartersanamo.permission.PermissionPlugin`.
 ## Commands
 
 All `/perm` commands require `permission.admin` (op by default). Aliases: `/perms`, `/permission`.
+`/permmanager` opens the permission GUI. Owner rank can open it even without `permission.admin`.
+Aliases: `/pmanager`, `/permgui`.
 
 | Command                                   | Purpose                                  |
 |-------------------------------------------|------------------------------------------|
 | `/perm`                                   | Help                                     |
+| `/permmanager`                            | Open the permission manager GUI          |
 | `/perm ranks`                             | List ranks and node counts               |
 | `/perm list [rank]`                       | List a rank's nodes                      |
 | `/perm info <player>`                     | Show a player's rank and effective nodes |

@@ -2,6 +2,8 @@ package com.kartersanamo.permission;
 
 import co.aikar.commands.BukkitCommandManager;
 import com.kartersanamo.core.config.PluginConfig;
+import com.kartersanamo.core.managers.ChatInputManager;
+import com.kartersanamo.permission.commands.PermManagerCommand;
 import com.kartersanamo.permission.commands.PermissionCommand;
 import com.kartersanamo.permission.listeners.PermissionListener;
 import lombok.Getter;
@@ -15,6 +17,7 @@ public class PermissionPlugin extends JavaPlugin {
     private PluginConfig pluginConfig;
     private PermissionManager permissionManager;
     private PermissibleInjector injector;
+    private ChatInputManager chatInputManager;
 
     public static PermissionPlugin getInstance() {
         return plugin;
@@ -45,6 +48,7 @@ public class PermissionPlugin extends JavaPlugin {
         injector = new PermissibleInjector(this, permissionManager);
         permissionManager.bindInjector(injector);
 
+        chatInputManager = new ChatInputManager(this);
         getServer().getPluginManager().registerEvents(new PermissionListener(permissionManager), this);
         registerCommands();
 
@@ -81,5 +85,6 @@ public class PermissionPlugin extends JavaPlugin {
                 permissionManager.suggestedNodes()
         );
         commandManager.registerCommand(new PermissionCommand(this, permissionManager));
+        commandManager.registerCommand(new PermManagerCommand());
     }
 }
